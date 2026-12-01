@@ -421,6 +421,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .ps-add{display:flex;gap:8px;margin-top:12px;}
 .ps-add .setting-input{flex:1;font-family:var(--font-body);}
 .ps-note{font-size:11px;color:var(--text-muted);margin-top:8px;line-height:1.4;}
+/* Settings sections open like an FAQ: one at a time */
+.ps-acc{border-bottom:1px solid var(--border);}
+.ps-acc-head{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 24px;background:none;border:none;cursor:pointer;text-align:left;font-family:var(--font-body);}
+.ps-acc-head:hover{background:var(--navy-light);}
+.ps-acc-head .ps-sec-title{margin:0;}
+.ps-acc-sum{font-size:11px;color:var(--text-muted);display:flex;align-items:center;gap:8px;white-space:nowrap;}
+.ps-chev{display:inline-block;transition:transform .2s;font-size:12px;}
+.ps-acc.open .ps-chev{transform:rotate(180deg);}
+.ps-acc-body{display:none;padding:0 24px 18px;}
+.ps-acc.open .ps-acc-body{display:block;}
 </style>
 </head>
 <body>
@@ -450,17 +460,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div id="ps-people"></div>
 
-      <div style="padding:18px 24px;border-top:1px solid var(--border)">
-        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--steel-light);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px">
-          <span>👤</span> Payroll Admins
-        </div>
-        <div class="ps-meta">Only these @strongstandard.com accounts can open the Payroll and edit salaries.</div>
+      <div class="ps-acc" data-sec="admins" id="ps-admins-sec">
+        <button type="button" class="ps-acc-head" onclick="psToggleSection('admins')" aria-expanded="false">
+          <span class="ps-sec-title"><span>👤</span> Payroll Admins</span>
+          <span class="ps-acc-sum"><span id="ps-admins-count"></span><span class="ps-chev">▾</span></span>
+        </button>
+        <div class="ps-acc-body">
+        <div class="ps-meta" style="margin-top:0">Only these @strongstandard.com accounts can open the Payroll and edit salaries.</div>
         <div id="ps-admin-list"></div>
         <div style="display:flex;gap:8px;margin-top:10px">
           <input type="email" class="setting-input" style="flex:1" id="ps-admin-new" placeholder="name@strongstandard.com" onkeydown="if(event.key==='Enter')psAddAdmin()"/>
           <button class="btn-save" onclick="psAddAdmin()">Add</button>
         </div>
         <div class="ps-msg" id="ps-admin-msg"></div>
+        </div>
       </div>
 
     </div>
@@ -1033,6 +1046,7 @@ function buildSalaryGrid() {
   if(tA) tA.classList.toggle('active',psSettingsView==='active');
   if(tH){ tH.classList.toggle('active',psSettingsView==='hidden'); tH.textContent=`Hidden (${hiddenCount})`; }
   const btn=document.getElementById('settings-save-btn'); if(btn) btn.style.display=psSettingsView==='active'?'':'none';
+  const adm=document.getElementById('ps-admins-sec'); if(adm) adm.style.display=psSettingsView==='active'?'':'none';
   const amt=v=>v?fmtSal(v):'';
 
   if(psSettingsView==='hidden'){
@@ -1048,8 +1062,12 @@ function buildSalaryGrid() {
   const sal={closer:closerSalaries,setter:setterSalaries,admin:adminSalaries,coach:salaries};
   box.innerHTML=ROLES.map(r=>{
     const people=psAllPeople(r.role).filter(n=>!psIsHidden(r.role,n));
-    return `<div class="ps-sec">
-      <div class="ps-sec-title" ${r.color?`style="color:${r.color}"`:''}><span>${r.icon}</span> ${psEsc(r.title)}</div>
+    return `<div class="ps-acc" data-sec="${r.role}">
+      <button type="button" class="ps-acc-head" onclick="psToggleSection('${r.role}')" aria-expanded="false">
+        <span class="ps-sec-title" ${r.color?`style="color:${r.color}"`:''}><span>${r.icon}</span> ${psEsc(r.title)}</span>
+        <span class="ps-acc-sum">${people.length} ${people.length===1?'person':'people'}<span class="ps-chev">▾</span></span>
+      </button>
+      <div class="ps-acc-body">
       <div class="ps-meta" id="meta-${r.key}"></div>
       ${r.role==='setter'?'<div class="ps-meta" id="meta-setter_per_show"></div>':''}
       <div class="settings-grid">${people.map(n=>`
@@ -1061,10 +1079,27 @@ function buildSalaryGrid() {
         </div>`).join('')}</div>
       <div class="ps-add"><input type="text" class="setting-input" id="ps-add-${r.role}" placeholder="Add a ${ROLE_NAME[r.role]} by name" maxlength="60" onkeydown="if(event.key==='Enter')psAddPerson('${r.role}')"/><button type="button" class="btn-cancel" onclick="psAddPerson('${r.role}')">+ Add</button></div>
       <div class="ps-note">${psEsc(r.auto)}</div>
+      </div>
     </div>`;
   }).join('');
   psRestoreDraft(psDraft);
   psRenderMeta();
+  psApplySections();
+}
+
+// One section open at a time; clicking the open one closes it.
+let psOpenSec=null;
+function psApplySections(){
+  document.querySelectorAll('#settings-overlay .ps-acc').forEach(el=>{
+    const open=el.dataset.sec===psOpenSec;
+    el.classList.toggle('open',open);
+    el.querySelector('.ps-acc-head')?.setAttribute('aria-expanded',open?'true':'false');
+  });
+}
+function psToggleSection(sec){
+  psOpenSec=psOpenSec===sec?null:sec;
+  psApplySections();
+  if(psOpenSec) document.querySelector(`#settings-overlay .ps-acc[data-sec="${sec}"]`)?.scrollIntoView({block:'nearest'});
 }
 
 function psHidePerson(el){
@@ -1108,6 +1143,7 @@ function psRenderMeta(){
 }
 function psRenderAdmins(){
   const el=document.getElementById('ps-admin-list'); if(!el) return;
+  const cnt=document.getElementById('ps-admins-count'); if(cnt) cnt.textContent=`${psAdmins.length} ${psAdmins.length===1?'admin':'admins'}`;
   el.innerHTML=psAdmins.map(a=>`<div class="ps-admin-row"><span>${psEsc(a)}${a===psEmail?' (you)':''}</span>${a===psEmail?'':`<button type="button" class="ps-link" onclick="psRemoveAdmin('${psEsc(a)}')">Remove</button>`}</div>`).join('');
 }
 async function psAdminAction(action,email){
@@ -1171,7 +1207,7 @@ async function psRestore(key,i){
 }
 
 function openSettings() {
-  psSettingsView='active'; psDraft={};
+  psSettingsView='active'; psDraft={}; psOpenSec=null;
   buildSalaryGrid();
   psRenderAdmins();
   const msg=document.getElementById('settings-save-msg'); if(msg) msg.textContent='';
