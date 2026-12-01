@@ -635,6 +635,9 @@ let SETTERS       = [...BASE_PEOPLE.setter];
 let SETTER_PER_SHOW = { Lakisha:50, Joyce:50 };
 let PAID_SETTERS    = Object.keys(SETTER_PER_SHOW);
 let ADMIN_TEAM      = [...BASE_PEOPLE.admin];
+// Base salary for a coach who has no salary saved in Settings yet.
+const COACH_DEFAULT_BASE = 345;
+function coachBase(c){ return salaries[c]!==undefined ? (salaries[c]||0) : COACH_DEFAULT_BASE; }
 
 // Column maps
 const MS = { firstName:0,lastName:1,dealValue:4,saleDate:5,startDate:6,closer:12,refundFlag:24,cashCollected:25,payoutDate:26,refundDate:30 };
@@ -812,6 +815,7 @@ async function loadSetterData() {
   const rows=await apiFetch(CLOSER_SHEET,`'${laTab}'!A1:V3000`);
   raw.la=rows.slice(1).filter(r=>r&&r.length);
   dataLoaded.setter=true;
+  psRefreshPeople();
 }
 
 // Used when loading the Closer tab: the "21 DC Set Commission" needs raw.la, but a problem
@@ -965,14 +969,23 @@ function onCloserBaseInput(){
 // ── PEOPLE (who shows up in each role) ────────────────────────
 const ROLES = [
   { role:'closer', icon:'🎯', title:'Closers: Base Salary',                 key:'closer_salaries', auto:'New names in the Mastersheets show up here on their own.' },
-  { role:'setter', icon:'📞', title:'Setters: Base Salary and Pay per Show', key:'setter_salaries', auto:'Add setters by hand. Base salary is paid only to setters with a pay per show.' },
+  { role:'setter', icon:'📞', title:'Setters: Base Salary and Pay per Show', key:'setter_salaries', auto:'New setters in Leads Applied (Source column, last 90 days) show up here on their own. Base salary is paid only to setters with a pay per show.' },
   { role:'admin',  icon:'🗂', title:'Admin Team: Base Salary',               key:'admin_salaries',  auto:'Add team members by hand.' },
-  { role:'coach',  icon:'🎓', title:'Coaches: Base Salary',                  key:'coach_salaries',  auto:'New coaches in the Client Mastersheet show up here on their own.', color:'var(--purple)' },
+  { role:'coach',  icon:'🎓', title:'Coaches: Base Salary',                  key:'coach_salaries',  auto:'New coaches in the Client Mastersheet show up here on their own, with a $345 base salary until you change it.', color:'var(--purple)' },
 ];
 const ROLE_NAME = { closer:'closer', setter:'setter', admin:'team member', coach:'coach' };
+// The Leads Applied "Source" column mixes setters with marketing channels, so a source
+// counts as a setter only if it looks like a person's name and had a call in the last 90 days.
+const NOT_A_PERSON=/\b(email|emails|page|ad|ads|application|challenge|webinar|ig|instagram|facebook|tiktok|offer|sequence|study|funnel|setter|setters|referral|google|bing|yahoo|youtube|podcast|organic|educational|freebie|leadmagnet|lead|magnet|btc|libsyn|lybsin|fit4life|f4la|case|sale|sales|weekly|thank|dm|day|keys|birthday|explainer|website|form|direct|other|unknown|test)\b/i;
+function psLooksLikeName(v){ return /^[A-ZÀ-Ý][a-zà-ÿ'-]+( [A-ZÀ-Ý][a-zà-ÿ'-]+)?$/.test(v) && !NOT_A_PERSON.test(v); }
 function psDetected(role){
   if(role==='coach')  return dataLoaded.coaches ? raw.cm.map(r=>r[CM.coach]) : [];
   if(role==='closer') return dataLoaded.closer  ? raw.ms.map(r=>r[MS.closer]).concat(raw.gc.map(r=>r[GC.closer])) : [];
+  if(role==='setter'){
+    if(!dataLoaded.setter) return [];
+    const since=new Date(Date.now()-90*86400000);
+    return raw.la.filter(r=>{ const d=parseDate(r[LA.bookedDate]); return d&&d>=since; }).map(r=>(r[LA.source]||'').trim()).filter(psLooksLikeName);
+  }
   return [];
 }
 // Everyone known for a role (shown or hidden): defaults, people added in Settings, then names from the sheets.
@@ -1043,7 +1056,7 @@ function buildSalaryGrid() {
         <div class="setting-item">
           <div class="ps-person-head"><label class="setting-label">${psEsc(n)}</label>
             <label class="ps-hide" title="Hide from the Payroll"><input type="checkbox" data-role="${r.role}" data-name="${psEsc(n)}" onchange="psHidePerson(this)"> Hide</label></div>
-          <input type="text" class="setting-input" data-sal-key="${r.key}" data-name="${psEsc(n)}" placeholder="${r.role==='setter'?'Base $0.00':'$0.00'}" value="${amt(sal[r.role][n])}"/>
+          <input type="text" class="setting-input" data-sal-key="${r.key}" data-name="${psEsc(n)}" placeholder="${r.role==='setter'?'Base $0.00':'$0.00'}" value="${amt(r.role==='coach'?coachBase(n):sal[r.role][n])}"/>
           ${r.role==='setter'?`<input type="text" class="setting-input" data-sal-key="setter_per_show" data-name="${psEsc(n)}" placeholder="Pay per show $0.00" value="${amt((psShared.setter_per_show||{})[n])}"/>`:''}
         </div>`).join('')}</div>
       <div class="ps-add"><input type="text" class="setting-input" id="ps-add-${r.role}" placeholder="Add a ${ROLE_NAME[r.role]} by name" maxlength="60" onkeydown="if(event.key==='Enter')psAddPerson('${r.role}')"/><button type="button" class="btn-cancel" onclick="psAddPerson('${r.role}')">+ Add</button></div>
@@ -1165,8 +1178,8 @@ function openSettings() {
   document.getElementById('settings-overlay').classList.add('open');
   document.body.style.overflow = 'hidden';
   // New coaches/closers come from the sheets: load them if this tab hasn't yet, then redraw.
-  if(!dataLoaded.coaches||!dataLoaded.closer){
-    Promise.allSettled([loadCoachData(),loadCloserData()]).then(()=>{ if(document.getElementById('settings-overlay').classList.contains('open')) buildSalaryGrid(); });
+  if(!dataLoaded.coaches||!dataLoaded.closer||!dataLoaded.setter){
+    Promise.allSettled([loadCoachData(),loadCloserData(),loadSetterData()]).then(()=>{ if(document.getElementById('settings-overlay').classList.contains('open')) buildSalaryGrid(); });
   }
 }
 function closeSettings() {
@@ -1184,7 +1197,9 @@ async function saveAllSettings() {
   let changed=0;
   for(const k in next){
     const cur=SAL_KEYS[k].get(), diff={};
-    for(const n in next[k]) if(cur[n]!==next[k][n] && !(cur[n]===undefined && next[k][n]===0)) diff[n]=next[k][n];
+    // A box showing the default (never saved) is skipped unless it was changed.
+    const def=k==='coach_salaries'?COACH_DEFAULT_BASE:0;
+    for(const n in next[k]) if(cur[n]!==next[k][n] && !(cur[n]===undefined && next[k][n]===def)) diff[n]=next[k][n];
     if(Object.keys(diff).length){ Object.assign(cur,diff); psPatch(k,diff,0); changed++; }
   }
   psApplyPeople();
@@ -1506,7 +1521,7 @@ function renderCoach() {
 
   const activeClientPay  = activeClients.reduce((s,r)=>s+parseAmt(r[CM.coachPay]),0);
   const retCommPay       = retClients.reduce((s,r)=>s+parseAmt(r[CM.retComm]),0);
-  const baseSalary       = salaries[coach]||0;
+  const baseSalary       = coachBase(coach);
   const customItemsArr   = getCustomItems(coach,pd);
   const customTotal      = customItemsArr.reduce((s,it)=>s+parseAmt(it.amount),0);
   const totalPayment     = activeClientPay+retCommPay+baseSalary+customTotal;
