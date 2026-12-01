@@ -1340,11 +1340,17 @@ function renderCloser() {
     if(c.deal>0&&c.cc>c.deal) clAlerts.push(`<b>${c.name}</b>: Cash Collected ${money(c.cc)} is higher than Deal Value ${money(c.deal)}.`);
   });
   // Every deal on this slip (this period's deals and Future Commissions) must have Cash Collected.
-  const cashSeen=new Set();
-  [...checkRows,...futureEntries.map(f=>({name:f.name,sale:f.saleDate,cc:f.cc}))].forEach(c=>{
+  // Dates must also be possible: a typo like year 46342 or a payout before the close date.
+  const cashSeen=new Set(), thisYear=new Date().getFullYear();
+  const badYear=d=>d&&(d.getFullYear()<2020||d.getFullYear()>thisYear+2);
+  [...checkRows,...futureEntries.map(f=>({name:f.name,sale:f.saleDate,start:f.startDate,pay:f.payoutDate,cc:f.cc}))].forEach(c=>{
     const k=`${c.name.toLowerCase()}|${c.sale?c.sale.getTime():''}`;
     if(cashSeen.has(k)) return; cashSeen.add(k);
     if(!(c.cc>0)) clAlerts.push(`<b>${c.name}</b> (closed ${fmtDate(c.sale)}) has $0 Cash Collected. Every deal must have cash collected; fix it in the sheet.`);
+    [['Payout Date',c.pay],['Close Date',c.sale],['Contract Start',c.start]].forEach(([label,d])=>{
+      if(badYear(d)) clAlerts.push(`<b>${c.name}</b>: ${label} ${fmtDate(d)} is not a possible date. Fix it in the sheet.`);
+    });
+    if(c.pay&&c.sale&&!badYear(c.pay)&&!badYear(c.sale)&&c.pay<c.sale) clAlerts.push(`<b>${c.name}</b>: Payout Date ${fmtDate(c.pay)} is before the Close Date ${fmtDate(c.sale)}. Fix it in the sheet.`);
   });
   const dupC={}; clients.forEach(c=>{const k=c.name.toLowerCase(); dupC[k]=(dupC[k]||0)+1;});
   Object.entries(dupC).filter(([,n])=>n>1).forEach(([k,n])=>clAlerts.push(`<b>${clients.find(c=>c.name.toLowerCase()===k).name}</b> appears ${n} times in this period's commission.`));
