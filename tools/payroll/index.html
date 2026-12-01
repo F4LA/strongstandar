@@ -500,6 +500,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span style="font-size:11px;color:var(--text-dim);font-family:var(--font-display)" id="last-updated">—</span>
       <button class="hbtn" id="refresh-btn" onclick="refreshData()">🔄 Refresh Data</button>
       <button class="hbtn" onclick="openSettings()">⚙ Settings</button>
+      <a class="hbtn" href="/tools/pnl/" style="text-decoration:none">📈 P&amp;L</a>
       <a class="hbtn" href="https://docs.google.com/spreadsheets/d/133Md4lY1fZeNCNQ5PGLy62y4NbZsObmXvvtrzBvXgJo/edit?gid=101#gid=101" target="_blank" rel="noopener" style="text-decoration:none">📊 Payroll Sheet</a>
       <button class="hbtn theme-toggle" onclick="toggleTheme()"><span id="theme-icon">☀️</span> <span id="theme-label">Light</span></button>
       <button class="hbtn" onclick="location.href='closer dashboard.html'">← Dashboard</button>
@@ -709,7 +710,7 @@ async function psLoad(){
   salaries=v('coach_salaries',{}); setterSalaries=v('setter_salaries',{}); adminSalaries=v('admin_salaries',{}); closerSalaries=v('closer_salaries',{});
   approvedMap=v('approved',{}); customItems=v('custom_items',{});
   psShared={ paydate:(s.paydate&&typeof s.paydate.value==='string')?s.paydate.value:'', slack_map:v('slack_map',{}), slack_templates:v('slack_templates',{}), slack_sent:v('slack_sent',{}),
-    setter_per_show:v('setter_per_show',{ Lakisha:50, Joyce:50 }), people_added:v('people_added',{}), people_hidden:v('people_hidden',{}) };
+    setter_per_show:v('setter_per_show',{ Lakisha:50, Joyce:50 }), people_added:v('people_added',{}), people_hidden:v('people_hidden',{}), team_roster:v('team_roster',{}) };
   psApplyPeople();
 }
 
@@ -1033,6 +1034,18 @@ function psRefreshPeople(){
     sel.value=list.includes(cur)?cur:(list[0]||'');
   };
   fill('cl-closer-select',CLOSERS); fill('co-coach-select',COACHES); fill('st-setter-select',SETTERS); fill('ad-member-select',ADMIN_TEAM);
+  psSyncRoster();
+}
+// Saves who the Payroll currently shows (team_roster). The P&L uses it to know whose slip is still missing.
+// Only once every sheet is loaded, so people who come from the sheets aren't left out.
+function psSyncRoster(){
+  if(!(dataLoaded.closer&&dataLoaded.setter&&dataLoaded.coaches)) return;
+  const roster={};
+  [['coach',COACHES],['closer',CLOSERS],['setter',SETTERS],['admin',ADMIN_TEAM]].forEach(([r,list])=>list.forEach(n=>{ roster[r+':'+n]=true; }));
+  const same=JSON.stringify(Object.keys(roster).sort())===JSON.stringify(Object.keys(psShared.team_roster||{}).sort());
+  if(same) return;
+  psShared.team_roster=roster;
+  psSet('team_roster',roster,2000);
 }
 function psRerenderAll(){ syncCloserBaseInput(); renderCloser(); renderCoach(); renderSetter(); renderAdmin(); }
 
@@ -2287,6 +2300,8 @@ async function init() {
   showLoading(true);
   try{ await loadCloserData(); await loadSetterDataSafe(); renderCloser(); markUpdated(); }catch(e){ alert('Error: '+e.message); }
   showLoading(false);
+  // Coaches load in the background so the team list (for the P&L) is complete without opening that tab.
+  loadCoachData().catch(e=>console.error('Coach data failed to load in the background:',e));
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
