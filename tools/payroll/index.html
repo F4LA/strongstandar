@@ -411,6 +411,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .ps-blocker h2{margin:0 0 10px;font-family:var(--font-display);font-size:20px;}
 .ps-blocker p{color:var(--text-muted);font-size:14px;line-height:1.5;margin:0 0 18px;}
 @media print{.save-status{display:none !important;}}
+.ps-tabs{display:flex;gap:6px;padding:14px 24px 0;}
+.ps-tab{background:var(--navy-light);border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:12px;color:var(--text-muted);cursor:pointer;font-family:var(--font-body);}
+.ps-tab.active{border-color:var(--steel-mid);color:var(--text);font-weight:600;}
+.ps-sec{padding:18px 24px;border-bottom:1px solid var(--border);}
+.ps-sec-title{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--steel-light);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.ps-person-head{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.ps-hide{font-size:10px;color:var(--text-muted);display:flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap;}
+.ps-add{display:flex;gap:8px;margin-top:12px;}
+.ps-add .setting-input{flex:1;font-family:var(--font-body);}
+.ps-note{font-size:11px;color:var(--text-muted);margin-top:8px;line-height:1.4;}
 </style>
 </head>
 <body>
@@ -432,39 +442,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="settings-modal-title">⚙ Settings</span>
       <button class="settings-modal-close" onclick="closeSettings()">✕</button>
     </div>
-    <div class="settings-modal-body" style="padding:0;max-height:70vh;overflow-y:auto">
+    <div class="ps-tabs">
+      <button type="button" class="ps-tab active" id="ps-tab-active" onclick="psSettingsTab('active')">Active</button>
+      <button type="button" class="ps-tab" id="ps-tab-hidden" onclick="psSettingsTab('hidden')">Hidden</button>
+    </div>
+    <div class="settings-modal-body" style="padding:0;max-height:66vh;overflow-y:auto">
 
-      <div style="padding:18px 24px;border-bottom:1px solid var(--border)">
-        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--steel-light);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px">
-          <span>🎯</span> Closers: Base Salary
-        </div>
-        <div class="ps-meta" id="meta-closer_salaries"></div>
-        <div class="settings-grid" id="closer-salary-grid"></div>
-      </div>
-
-      <div style="padding:18px 24px;border-bottom:1px solid var(--border)">
-        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--steel-light);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px">
-          <span>📞</span> Setters: Base Salary
-        </div>
-        <div class="ps-meta" id="meta-setter_salaries"></div>
-        <div class="settings-grid" id="setter-salary-grid"></div>
-      </div>
-
-      <div style="padding:18px 24px;border-bottom:1px solid var(--border)">
-        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--steel-light);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px">
-          <span>🗂</span> Admin Team: Base Salary
-        </div>
-        <div class="ps-meta" id="meta-admin_salaries"></div>
-        <div class="settings-grid" id="admin-salary-grid"></div>
-      </div>
-
-      <div style="padding:18px 24px;border-bottom:1px solid var(--border)">
-        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--purple);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px">
-          <span>🎓</span> Coaches: Base Salary
-        </div>
-        <div class="ps-meta" id="meta-coach_salaries"></div>
-        <div class="settings-grid" id="salary-settings-grid"></div>
-      </div>
+      <div id="ps-people"></div>
 
       <div style="padding:18px 24px;border-top:1px solid var(--border)">
         <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--steel-light);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px">
@@ -633,13 +617,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 // ═══════════════════════════════════════════════════════════════
 const CLOSER_SHEET  = '1t19JjlIjliu1I5AEuxmDDM9EZQnKmkSFmZuk04c2foQ';
 const COACHES_SHEET = '1ctM6K8hQfh73bi7f-MtXkqW3BaPxU73NZf8xPJQUEOc';
-const COACHES       = ['Brent','Bernardo','Ceci','Miguel','Joey','Jackie','Mikari'];
-const CLOSERS       = ['Deniz','Alan','Boaz'];
-const SETTERS       = ['Emery','Lakisha','Joyce'];
+// People per role. These defaults always exist; Settings adds people by hand
+// (people_added), new names in the sheets show up on their own (coaches from the
+// Client Mastersheet, closers from the Mastersheets), and anyone can be hidden
+// (people_hidden). See psApplyPeople().
+const BASE_PEOPLE = {
+  coach:  ['Brent','Bernardo','Ceci','Miguel','Joey','Jackie','Mikari'],
+  closer: ['Deniz','Alan','Boaz'],
+  setter: ['Emery','Lakisha','Joyce'],
+  admin:  ['Miguel Salas','Gaby Pachón'],
+};
+let COACHES       = [...BASE_PEOPLE.coach];
+let CLOSERS       = [...BASE_PEOPLE.closer];
+let SETTERS       = [...BASE_PEOPLE.setter];
 // Setters paid per qualified (Show) call on top of their base salary
-const SETTER_PER_SHOW = { Lakisha:50, Joyce:50 };
-const PAID_SETTERS    = Object.keys(SETTER_PER_SHOW);
-const ADMIN_TEAM      = ['Miguel Salas','Gaby Pachón'];
+// $ per showed call, edited in Settings (setter_per_show). Base salary only applies to setters with a rate.
+let SETTER_PER_SHOW = { Lakisha:50, Joyce:50 };
+let PAID_SETTERS    = Object.keys(SETTER_PER_SHOW);
+let ADMIN_TEAM      = [...BASE_PEOPLE.admin];
 
 // Column maps
 const MS = { firstName:0,lastName:1,dealValue:4,saleDate:5,startDate:6,closer:12,refundFlag:24,cashCollected:25,payoutDate:26,refundDate:30 };
@@ -663,7 +658,7 @@ let customItems = {};
 // Salaries, approvals, custom items, pay date and Slack data are saved in Neon
 // through the Coach Portal (/api/payroll-settings), never in localStorage.
 // Only ss_theme and ss_cl_closer (personal UI choices) stay in the browser.
-let psShared = { paydate:'', slack_map:{}, slack_templates:{}, slack_sent:{} };
+let psShared = { paydate:'', slack_map:{}, slack_templates:{}, slack_sent:{}, setter_per_show:{ Lakisha:50, Joyce:50 }, people_added:{}, people_hidden:{} };
 let psMeta = {};           // key -> { updated_at, updated_by }
 let psAdmins = [], psEmail = '';
 const psPatches = {}, psValues = {}, psTimers = {}, psChain = {};
@@ -673,6 +668,7 @@ const SAL_KEYS = {
   setter_salaries:{ label:'Setters',    get:()=>setterSalaries, set:v=>{ setterSalaries=v; } },
   admin_salaries: { label:'Admin Team', get:()=>adminSalaries,  set:v=>{ adminSalaries=v; } },
   coach_salaries: { label:'Coaches',    get:()=>salaries,       set:v=>{ salaries=v; } },
+  setter_per_show:{ label:'Setters pay per show', get:()=>psShared.setter_per_show, set:v=>{ psShared.setter_per_show=v; psApplyPeople(); } },
 };
 function psEsc(v){ return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function psWhen(iso){ const d=new Date(iso); return isNaN(d)?'':d.toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}); }
@@ -690,7 +686,9 @@ async function psLoad(){
   psMeta={}; for(const k in s) psMeta[k]={updated_at:s[k].updated_at,updated_by:s[k].updated_by};
   salaries=v('coach_salaries',{}); setterSalaries=v('setter_salaries',{}); adminSalaries=v('admin_salaries',{}); closerSalaries=v('closer_salaries',{});
   approvedMap=v('approved',{}); customItems=v('custom_items',{});
-  psShared={ paydate:(s.paydate&&typeof s.paydate.value==='string')?s.paydate.value:'', slack_map:v('slack_map',{}), slack_templates:v('slack_templates',{}), slack_sent:v('slack_sent',{}) };
+  psShared={ paydate:(s.paydate&&typeof s.paydate.value==='string')?s.paydate.value:'', slack_map:v('slack_map',{}), slack_templates:v('slack_templates',{}), slack_sent:v('slack_sent',{}),
+    setter_per_show:v('setter_per_show',{ Lakisha:50, Joyce:50 }), people_added:v('people_added',{}), people_hidden:v('people_hidden',{}) };
+  psApplyPeople();
 }
 
 // Queue changes; they are sent after a short pause so typing doesn't flood the server.
@@ -786,6 +784,7 @@ async function loadCloserData() {
   raw.ms=msRows.slice(1).filter(r=>r&&r.length);
   raw.gc=gcRows.slice(1).filter(r=>r&&r.length);
   dataLoaded.closer=true;
+  psRefreshPeople();
 }
 
 async function loadCoachData() {
@@ -799,6 +798,7 @@ async function loadCoachData() {
   const rows=await apiFetch(COACHES_SHEET,`'${cmTab}'!A1:Z3000`);
   raw.cm=rows.slice(1).filter(r=>r&&r.length);
   dataLoaded.coaches=true;
+  psRefreshPeople();
 }
 
 async function loadSetterData() {
@@ -962,37 +962,127 @@ function onCloserBaseInput(){
 }
 
 // ── SALARY SETTINGS ───────────────────────────────────────────
+// ── PEOPLE (who shows up in each role) ────────────────────────
+const ROLES = [
+  { role:'closer', icon:'🎯', title:'Closers: Base Salary',                 key:'closer_salaries', auto:'New names in the Mastersheets show up here on their own.' },
+  { role:'setter', icon:'📞', title:'Setters: Base Salary and Pay per Show', key:'setter_salaries', auto:'Add setters by hand. Base salary is paid only to setters with a pay per show.' },
+  { role:'admin',  icon:'🗂', title:'Admin Team: Base Salary',               key:'admin_salaries',  auto:'Add team members by hand.' },
+  { role:'coach',  icon:'🎓', title:'Coaches: Base Salary',                  key:'coach_salaries',  auto:'New coaches in the Client Mastersheet show up here on their own.', color:'var(--purple)' },
+];
+const ROLE_NAME = { closer:'closer', setter:'setter', admin:'team member', coach:'coach' };
+function psDetected(role){
+  if(role==='coach')  return dataLoaded.coaches ? raw.cm.map(r=>r[CM.coach]) : [];
+  if(role==='closer') return dataLoaded.closer  ? raw.ms.map(r=>r[MS.closer]).concat(raw.gc.map(r=>r[GC.closer])) : [];
+  return [];
+}
+// Everyone known for a role (shown or hidden): defaults, people added in Settings, then names from the sheets.
+function psAllPeople(role){
+  const out=[], seen=new Set();
+  const add=n=>{ n=String(n||'').trim(); if(!n||n.length>60) return; const k=n.toLowerCase(); if(seen.has(k)) return; seen.add(k); out.push(n); };
+  BASE_PEOPLE[role].forEach(add);
+  Object.keys(psShared.people_added||{}).forEach(k=>{ const i=k.indexOf(':'); if(k.slice(0,i)===role) add(k.slice(i+1)); });
+  psDetected(role).forEach(add);
+  return out;
+}
+function psIsHidden(role,name){ return !!(psShared.people_hidden||{})[role+':'+name]; }
+function psApplyPeople(){
+  const active=r=>psAllPeople(r).filter(n=>!psIsHidden(r,n));
+  COACHES=active('coach'); CLOSERS=active('closer'); SETTERS=active('setter'); ADMIN_TEAM=active('admin');
+  SETTER_PER_SHOW=Object.assign({},psShared.setter_per_show||{});
+  PAID_SETTERS=Object.keys(SETTER_PER_SHOW).filter(n=>SETTER_PER_SHOW[n]>0);
+}
+// Recompute the lists and refill the person dropdowns, keeping the current choice when possible.
+function psRefreshPeople(){
+  psApplyPeople();
+  const fill=(id,list)=>{
+    const sel=document.getElementById(id); if(!sel) return;
+    const cur=sel.value;
+    sel.innerHTML=list.map(n=>`<option value="${psEsc(n)}">${psEsc(n)}</option>`).join('');
+    sel.value=list.includes(cur)?cur:(list[0]||'');
+  };
+  fill('cl-closer-select',CLOSERS); fill('co-coach-select',COACHES); fill('st-setter-select',SETTERS); fill('ad-member-select',ADMIN_TEAM);
+}
+function psRerenderAll(){ syncCloserBaseInput(); renderCloser(); renderCoach(); renderSetter(); renderAdmin(); }
+
+let psSettingsView='active';
+function psSettingsTab(view){ psSettingsView=view; buildSalaryGrid(); }
+// Keep what the admin typed (not saved yet) when the grid is redrawn.
+let psDraft={};
+function psReadDraft(){ const d={}; document.querySelectorAll('#ps-people [data-sal-key]').forEach(i=>{ d[i.dataset.salKey+'|'+i.dataset.name]=i.value; }); return d; }
+function psRestoreDraft(d){ document.querySelectorAll('#ps-people [data-sal-key]').forEach(i=>{ const k=i.dataset.salKey+'|'+i.dataset.name; if(k in d) i.value=d[k]; }); }
+
 function buildSalaryGrid() {
-  // Coaches
-  document.getElementById('salary-settings-grid').innerHTML = COACHES.map(c=>`
-    <div class="setting-item">
-      <label class="setting-label">${c}</label>
-      <input type="text" class="setting-input" id="sal-${c}" placeholder="$0.00"
-        value="${salaries[c] ? '$'+salaries[c].toLocaleString('en-US',{minimumFractionDigits:2}) : ''}"/>
-    </div>`).join('');
-  // Setters (paid per show)
-  const stGrid = document.getElementById('setter-salary-grid');
-  if (stGrid) stGrid.innerHTML = PAID_SETTERS.map(s=>`
-    <div class="setting-item">
-      <label class="setting-label">${s}</label>
-      <input type="text" class="setting-input" id="stsal-${s}" placeholder="$0.00"
-        value="${setterSalaries[s] ? '$'+setterSalaries[s].toLocaleString('en-US',{minimumFractionDigits:2}) : ''}"/>
-    </div>`).join('');
-  // Admin team
-  const adGrid = document.getElementById('admin-salary-grid');
-  if (adGrid) adGrid.innerHTML = ADMIN_TEAM.map((a,i)=>`
-    <div class="setting-item">
-      <label class="setting-label">${a}</label>
-      <input type="text" class="setting-input" id="adsal-${i}" placeholder="$0.00"
-        value="${adminSalaries[a] ? '$'+adminSalaries[a].toLocaleString('en-US',{minimumFractionDigits:2}) : ''}"/>
-    </div>`).join('');
-  // Closers
-  const clGrid = document.getElementById('closer-salary-grid');
-  if (clGrid) clGrid.innerHTML = CLOSERS.map(n=>`
-    <div class="setting-item">
-      <label class="setting-label">${n}</label>
-      <input type="text" class="setting-input" id="clsal-${n}" placeholder="$0.00" value="${fmtSal(closerSalaries[n]||0)}"/>
-    </div>`).join('');
+  const box=document.getElementById('ps-people'); if(!box) return;
+  Object.assign(psDraft,psReadDraft());
+  psApplyPeople();
+  const hiddenCount=ROLES.reduce((n,r)=>n+psAllPeople(r.role).filter(x=>psIsHidden(r.role,x)).length,0);
+  const tA=document.getElementById('ps-tab-active'), tH=document.getElementById('ps-tab-hidden');
+  if(tA) tA.classList.toggle('active',psSettingsView==='active');
+  if(tH){ tH.classList.toggle('active',psSettingsView==='hidden'); tH.textContent=`Hidden (${hiddenCount})`; }
+  const btn=document.getElementById('settings-save-btn'); if(btn) btn.style.display=psSettingsView==='active'?'':'none';
+  const amt=v=>v?fmtSal(v):'';
+
+  if(psSettingsView==='hidden'){
+    box.innerHTML=ROLES.map(r=>{
+      const list=psAllPeople(r.role).filter(n=>psIsHidden(r.role,n));
+      return `<div class="ps-sec"><div class="ps-sec-title" ${r.color?`style="color:${r.color}"`:''}><span>${r.icon}</span> ${psEsc(r.title.split(':')[0])}: Hidden</div>
+        ${list.length?list.map(n=>`<div class="ps-admin-row"><span>${psEsc(n)}</span><button type="button" class="ps-link" data-role="${r.role}" data-name="${psEsc(n)}" onclick="psShowPerson(this)">Show again</button></div>`).join(''):'<div class="ps-note">Nobody hidden.</div>'}
+      </div>`;
+    }).join('')+'<div class="ps-note" style="padding:0 24px 16px">Hidden people don\'t appear in the Payroll or in the Active list. Their saved salaries are kept.</div>';
+    return;
+  }
+
+  const sal={closer:closerSalaries,setter:setterSalaries,admin:adminSalaries,coach:salaries};
+  box.innerHTML=ROLES.map(r=>{
+    const people=psAllPeople(r.role).filter(n=>!psIsHidden(r.role,n));
+    return `<div class="ps-sec">
+      <div class="ps-sec-title" ${r.color?`style="color:${r.color}"`:''}><span>${r.icon}</span> ${psEsc(r.title)}</div>
+      <div class="ps-meta" id="meta-${r.key}"></div>
+      ${r.role==='setter'?'<div class="ps-meta" id="meta-setter_per_show"></div>':''}
+      <div class="settings-grid">${people.map(n=>`
+        <div class="setting-item">
+          <div class="ps-person-head"><label class="setting-label">${psEsc(n)}</label>
+            <label class="ps-hide" title="Hide from the Payroll"><input type="checkbox" data-role="${r.role}" data-name="${psEsc(n)}" onchange="psHidePerson(this)"> Hide</label></div>
+          <input type="text" class="setting-input" data-sal-key="${r.key}" data-name="${psEsc(n)}" placeholder="${r.role==='setter'?'Base $0.00':'$0.00'}" value="${amt(sal[r.role][n])}"/>
+          ${r.role==='setter'?`<input type="text" class="setting-input" data-sal-key="setter_per_show" data-name="${psEsc(n)}" placeholder="Pay per show $0.00" value="${amt((psShared.setter_per_show||{})[n])}"/>`:''}
+        </div>`).join('')}</div>
+      <div class="ps-add"><input type="text" class="setting-input" id="ps-add-${r.role}" placeholder="Add a ${ROLE_NAME[r.role]} by name" maxlength="60" onkeydown="if(event.key==='Enter')psAddPerson('${r.role}')"/><button type="button" class="btn-cancel" onclick="psAddPerson('${r.role}')">+ Add</button></div>
+      <div class="ps-note">${psEsc(r.auto)}</div>
+    </div>`;
+  }).join('');
+  psRestoreDraft(psDraft);
+  psRenderMeta();
+}
+
+function psHidePerson(el){
+  const role=el.dataset.role, name=el.dataset.name;
+  const active=psAllPeople(role).filter(n=>!psIsHidden(role,n));
+  if(active.length<=1){ el.checked=false; alert(`Keep at least one ${ROLE_NAME[role]} visible.`); return; }
+  psShared.people_hidden[role+':'+name]=true;
+  psPatch('people_hidden',{[role+':'+name]:true},0);
+  buildSalaryGrid(); psRefreshPeople(); psRerenderAll();
+}
+function psShowPerson(el){
+  const role=el.dataset.role, name=el.dataset.name;
+  delete psShared.people_hidden[role+':'+name];
+  psPatch('people_hidden',{[role+':'+name]:null},0);
+  buildSalaryGrid(); psRefreshPeople(); psRerenderAll();
+}
+function psAddPerson(role){
+  const inp=document.getElementById('ps-add-'+role);
+  const name=(inp.value||'').trim().replace(/\s+/g,' ');
+  if(!name) return;
+  if(name.length>60){ alert('Name is too long.'); return; }
+  const existing=psAllPeople(role).find(n=>n.toLowerCase()===name.toLowerCase());
+  if(existing){
+    if(psIsHidden(role,existing)){ delete psShared.people_hidden[role+':'+existing]; psPatch('people_hidden',{[role+':'+existing]:null},0); }
+    else { alert(`${existing} is already in the list.`); return; }
+  }else{
+    psShared.people_added[role+':'+name]=true;
+    psPatch('people_added',{[role+':'+name]:true},0);
+  }
+  inp.value='';
+  buildSalaryGrid(); psRefreshPeople(); psRerenderAll();
 }
 
 function psRenderMeta(){
@@ -1057,7 +1147,7 @@ async function psRestore(key,i){
   const st=document.getElementById('ps-history-status');
   st.style.color='var(--text-muted)'; st.textContent='Restoring…';
   try{
-    delete psPatches[key]; clearTimeout(psTimers[key]);
+    delete psPatches[key]; clearTimeout(psTimers[key]); psDraft={};
     const r=await psApi({key,value:h.value}); psRecord(r);
     cfg.set(Object.assign({},r.value));
     buildSalaryGrid(); psRenderMeta(); syncCloserBaseInput();
@@ -1068,11 +1158,16 @@ async function psRestore(key,i){
 }
 
 function openSettings() {
+  psSettingsView='active'; psDraft={};
   buildSalaryGrid();
-  psRenderMeta(); psRenderAdmins();
+  psRenderAdmins();
   const msg=document.getElementById('settings-save-msg'); if(msg) msg.textContent='';
   document.getElementById('settings-overlay').classList.add('open');
   document.body.style.overflow = 'hidden';
+  // New coaches/closers come from the sheets: load them if this tab hasn't yet, then redraw.
+  if(!dataLoaded.coaches||!dataLoaded.closer){
+    Promise.allSettled([loadCoachData(),loadCloserData()]).then(()=>{ if(document.getElementById('settings-overlay').classList.contains('open')) buildSalaryGrid(); });
+  }
 }
 function closeSettings() {
   document.getElementById('settings-overlay').classList.remove('open');
@@ -1080,28 +1175,27 @@ function closeSettings() {
 }
 async function saveAllSettings() {
   const btn=document.getElementById('settings-save-btn'), msg=document.getElementById('settings-save-msg');
-  const read=(names,idOf)=>{ const o={}; names.forEach((n,i)=>{ const inp=document.getElementById(idOf(n,i)); if(inp){ const v=parseAmt(inp.value); o[n]=isNaN(v)?0:v; } }); return o; };
-  const next={
-    closer_salaries: read(CLOSERS,      n=>'clsal-'+n),
-    setter_salaries: read(PAID_SETTERS, s=>'stsal-'+s),
-    admin_salaries:  read(ADMIN_TEAM,   (a,i)=>'adsal-'+i),
-    coach_salaries:  read(COACHES,      c=>'sal-'+c),
-  };
-  // Only send the people whose salary changed.
+  const next={};
+  document.querySelectorAll('#ps-people [data-sal-key]').forEach(inp=>{
+    const v=parseAmt(inp.value);
+    (next[inp.dataset.salKey]=next[inp.dataset.salKey]||{})[inp.dataset.name]=isNaN(v)?0:v;
+  });
+  // Only send the people whose amount changed (an empty box for someone never saved is skipped).
   let changed=0;
   for(const k in next){
     const cur=SAL_KEYS[k].get(), diff={};
-    for(const n in next[k]) if(cur[n]!==next[k][n]) diff[n]=next[k][n];
+    for(const n in next[k]) if(cur[n]!==next[k][n] && !(cur[n]===undefined && next[k][n]===0)) diff[n]=next[k][n];
     if(Object.keys(diff).length){ Object.assign(cur,diff); psPatch(k,diff,0); changed++; }
   }
-  syncCloserBaseInput();
-  renderCloser(); renderCoach(); renderSetter(); renderAdmin();
+  psApplyPeople();
+  psRerenderAll();
   if(!changed){ msg.style.color='var(--text-muted)'; msg.textContent='No changes to save.'; return; }
   btn.disabled=true; btn.textContent='Saving…';
   msg.style.color='var(--text-muted)'; msg.textContent='Saving…';
   try{
     await psFlushAll();
     psRenderMeta();
+    psDraft={};
     msg.style.color='var(--green)'; msg.textContent='✓ Saved for everyone';
     setTimeout(closeSettings,1200);
   }catch(e){
