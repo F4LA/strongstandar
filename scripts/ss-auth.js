@@ -178,7 +178,12 @@
       showLogin('Your session expired. Please sign in again.');
       throw new Error(body.error || 'Not signed in');
     }
-    if (!res.ok) throw new Error(body.error || ('HTTP ' + res.status));
+    if (!res.ok) {
+      var err = new Error(body.error || ('HTTP ' + res.status));
+      err.status = res.status; // lets pages tell "not allowed" (403) apart from other failures
+      err.body = body;
+      throw err;
+    }
     return body;
   }
 

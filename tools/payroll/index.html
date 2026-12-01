@@ -394,6 +394,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .slack-modal .status{margin-top:10px;font-size:12px;min-height:16px;}
 .slack-modal .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:14px;}
 @media print{.slack-overlay{display:none !important;}}
+/* Server-saved settings (Neon via Coach Portal) */
+.save-status{position:fixed;right:16px;bottom:16px;z-index:9998;max-width:min(420px,calc(100vw - 32px));padding:8px 14px;border-radius:999px;font-size:12px;font-family:var(--font-body);border:1px solid var(--border);background:var(--navy-mid,#1a1d27);color:var(--text-muted);box-shadow:0 4px 18px rgba(0,0,0,.25);}
+.save-status:empty{display:none;}
+.save-status.ok{color:var(--green);border-color:rgba(46,204,113,.45);}
+.save-status.error{color:#fff;background:var(--red);border-color:var(--red);border-radius:12px;font-weight:600;}
+.save-status.error button{margin-left:8px;background:#fff;color:var(--red);border:none;border-radius:6px;padding:3px 10px;font-weight:700;cursor:pointer;}
+.ps-meta{font-size:11px;color:var(--text-dim,var(--text-muted));margin:-6px 0 12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.ps-link{background:none;border:none;padding:0;color:var(--steel-light);font-size:11px;cursor:pointer;text-decoration:underline;font-family:var(--font-body);}
+.ps-hist-row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border);font-size:12px;}
+.ps-hist-row:last-child{border-bottom:none;}
+.ps-hist-vals{color:var(--text-muted);margin-top:3px;word-break:break-word;}
+.ps-admin-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;font-size:13px;}
+.ps-msg{font-size:12px;min-height:16px;margin-top:8px;}
+.ps-blocker{max-width:520px;margin:12vh auto;padding:28px;border:1px solid var(--border);border-radius:14px;background:var(--navy-mid,#1a1d27);color:var(--text);font-family:var(--font-body);text-align:center;}
+.ps-blocker h2{margin:0 0 10px;font-family:var(--font-display);font-size:20px;}
+.ps-blocker p{color:var(--text-muted);font-size:14px;line-height:1.5;margin:0 0 18px;}
+@media print{.save-status{display:none !important;}}
 </style>
 </head>
 <body>
@@ -408,54 +425,69 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="loading-bar"><div class="loading-progress"></div></div>
 </div>
 
-<!-- SETTINGS MODAL -->
+<!-- SETTINGS MODAL (saved in Neon via the Coach Portal; admins only) -->
 <div class="settings-overlay" id="settings-overlay" onclick="if(event.target===this)closeSettings()">
   <div class="settings-modal" style="width:560px">
     <div class="settings-modal-header">
-      <span class="settings-modal-title">⚙ Salary Settings</span>
+      <span class="settings-modal-title">⚙ Settings</span>
       <button class="settings-modal-close" onclick="closeSettings()">✕</button>
     </div>
-    <div class="settings-modal-body" style="padding:0">
+    <div class="settings-modal-body" style="padding:0;max-height:70vh;overflow-y:auto">
 
-      <!-- Closer Section -->
       <div style="padding:18px 24px;border-bottom:1px solid var(--border)">
         <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--steel-light);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px">
-          <span>🎯</span> Closer
+          <span>🎯</span> Closers: Base Salary
         </div>
+        <div class="ps-meta" id="meta-closer_salaries"></div>
         <div class="settings-grid" id="closer-salary-grid"></div>
       </div>
 
-      <!-- Setters Section -->
       <div style="padding:18px 24px;border-bottom:1px solid var(--border)">
         <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--steel-light);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px">
-          <span>📞</span> Setters — Base Salary
+          <span>📞</span> Setters: Base Salary
         </div>
+        <div class="ps-meta" id="meta-setter_salaries"></div>
         <div class="settings-grid" id="setter-salary-grid"></div>
       </div>
 
-      <!-- Admin Team Section -->
       <div style="padding:18px 24px;border-bottom:1px solid var(--border)">
         <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--steel-light);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px">
-          <span>🗂</span> Admin Team — Base Salary
+          <span>🗂</span> Admin Team: Base Salary
         </div>
+        <div class="ps-meta" id="meta-admin_salaries"></div>
         <div class="settings-grid" id="admin-salary-grid"></div>
       </div>
 
-      <!-- Coaches Section -->
-      <div style="padding:18px 24px">
+      <div style="padding:18px 24px;border-bottom:1px solid var(--border)">
         <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--purple);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px">
-          <span>🎓</span> Coaches — Base Salary
+          <span>🎓</span> Coaches: Base Salary
         </div>
+        <div class="ps-meta" id="meta-coach_salaries"></div>
         <div class="settings-grid" id="salary-settings-grid"></div>
       </div>
 
+      <div style="padding:18px 24px;border-top:1px solid var(--border)">
+        <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--steel-light);font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px">
+          <span>👤</span> Payroll Admins
+        </div>
+        <div class="ps-meta">Only these @strongstandard.com accounts can open the Payroll and edit salaries.</div>
+        <div id="ps-admin-list"></div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <input type="email" class="setting-input" style="flex:1" id="ps-admin-new" placeholder="name@strongstandard.com" onkeydown="if(event.key==='Enter')psAddAdmin()"/>
+          <button class="btn-save" onclick="psAddAdmin()">Add</button>
+        </div>
+        <div class="ps-msg" id="ps-admin-msg"></div>
+      </div>
+
     </div>
-    <div class="settings-modal-footer">
+    <div class="settings-modal-footer" style="align-items:center">
+      <span class="ps-msg" id="settings-save-msg" style="margin:0 auto 0 0"></span>
       <button class="btn-cancel" onclick="closeSettings()">Cancel</button>
-      <button class="btn-save"   onclick="saveAllSettings()">💾 Save All</button>
+      <button class="btn-save" id="settings-save-btn" onclick="saveAllSettings()">💾 Save Salaries</button>
     </div>
   </div>
 </div>
+<div class="save-status" id="save-status" role="status" aria-live="polite"></div>
 
 <!-- APP -->
 <div id="app" style="display:none">
@@ -626,6 +658,90 @@ let adminSalaries  = {};
 let closerSalaries = {};
 let coachSort   = 'name';
 let customItems = {};
+
+// ── SERVER SETTINGS ───────────────────────────────────────────
+// Salaries, approvals, custom items, pay date and Slack data are saved in Neon
+// through the Coach Portal (/api/payroll-settings), never in localStorage.
+// Only ss_theme and ss_cl_closer (personal UI choices) stay in the browser.
+let psShared = { paydate:'', slack_map:{}, slack_templates:{}, slack_sent:{} };
+let psMeta = {};           // key -> { updated_at, updated_by }
+let psAdmins = [], psEmail = '';
+const psPatches = {}, psValues = {}, psTimers = {}, psChain = {};
+let psBusy = 0;
+const SAL_KEYS = {
+  closer_salaries:{ label:'Closers',    get:()=>closerSalaries, set:v=>{ closerSalaries=v; } },
+  setter_salaries:{ label:'Setters',    get:()=>setterSalaries, set:v=>{ setterSalaries=v; } },
+  admin_salaries: { label:'Admin Team', get:()=>adminSalaries,  set:v=>{ adminSalaries=v; } },
+  coach_salaries: { label:'Coaches',    get:()=>salaries,       set:v=>{ salaries=v; } },
+};
+function psEsc(v){ return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function psWhen(iso){ const d=new Date(iso); return isNaN(d)?'':d.toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}); }
+function psStatus(cls,html){ const el=document.getElementById('save-status'); if(!el) return; el.className='save-status '+cls; el.innerHTML=html; }
+function psPending(){ return psBusy>0 || Object.keys(psPatches).length>0 || Object.keys(psValues).length>0; }
+function psApi(body){ return ssAuth.api('/api/payroll-settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); }
+function psRecord(r){ if(r&&r.key) psMeta[r.key]={updated_at:r.updated_at,updated_by:r.updated_by}; }
+
+// Load everything once, right after login.
+async function psLoad(){
+  if(!window.ssAuth) throw new Error('Login is not loaded. Reload the page and try again.');
+  const r=await ssAuth.api('/api/payroll-settings');
+  const s=r.settings||{}, v=(k,def)=>{ const x=s[k]&&s[k].value; return (x&&typeof x==='object'&&!Array.isArray(x))?x:def; };
+  psEmail=r.email||''; psAdmins=r.admins||[];
+  psMeta={}; for(const k in s) psMeta[k]={updated_at:s[k].updated_at,updated_by:s[k].updated_by};
+  salaries=v('coach_salaries',{}); setterSalaries=v('setter_salaries',{}); adminSalaries=v('admin_salaries',{}); closerSalaries=v('closer_salaries',{});
+  approvedMap=v('approved',{}); customItems=v('custom_items',{});
+  psShared={ paydate:(s.paydate&&typeof s.paydate.value==='string')?s.paydate.value:'', slack_map:v('slack_map',{}), slack_templates:v('slack_templates',{}), slack_sent:v('slack_sent',{}) };
+}
+
+// Queue changes; they are sent after a short pause so typing doesn't flood the server.
+// psPatch merges entries into a key (null removes an entry), psSet replaces the whole value.
+function psPatch(key,entries,delay=800){ psPatches[key]=Object.assign(psPatches[key]||{},entries); psSchedule(key,delay); }
+function psSet(key,value,delay=800){ psValues[key]=value; psSchedule(key,delay); }
+function psSchedule(key,delay){
+  clearTimeout(psTimers[key]);
+  psStatus('','Saving…');
+  psTimers[key]=setTimeout(()=>{ psFlush(key).catch(()=>{}); },delay);
+}
+// Sends one key now (one request at a time per key). Rejects if the save failed.
+function psFlush(key){
+  clearTimeout(psTimers[key]); delete psTimers[key];
+  const run=async()=>{
+    const hasValue=key in psValues, hasPatch=key in psPatches;
+    if(!hasValue&&!hasPatch) return;
+    const body=hasValue?{key,value:psValues[key]}:{key,patch:psPatches[key]};
+    if(hasValue) delete psValues[key]; else delete psPatches[key];
+    psBusy++;
+    try{ psRecord(await psApi(body)); }
+    catch(e){
+      // Keep the change queued so "Retry" can send it again.
+      if(hasValue){ if(!(key in psValues)) psValues[key]=body.value; }
+      else psPatches[key]=Object.assign({},body.patch,psPatches[key]||{});
+      throw e;
+    }
+    finally{ psBusy--; }
+    if(key in psValues||key in psPatches) return run();
+  };
+  const p=(psChain[key]||Promise.resolve()).catch(()=>{}).then(run);
+  psChain[key]=p;
+  p.then(()=>{ if(!psPending()) psStatus('ok','✓ All changes saved'); },e=>psShowError(e));
+  return p;
+}
+function psFlushAll(){ return Promise.all([...new Set([...Object.keys(psPatches),...Object.keys(psValues)])].map(k=>psFlush(k))); }
+function psShowError(e){
+  psStatus('error',`⚠ Changes NOT saved: ${psEsc(e&&e.message||'Unknown error')}<button type="button" onclick="psRetry()">Retry</button>`);
+}
+function psRetry(){ psStatus('','Saving…'); psFlushAll().catch(()=>{}); }
+window.addEventListener('beforeunload',e=>{ if(psPending()){ e.preventDefault(); e.returnValue=''; } });
+
+// Shown instead of the payroll when settings can't be loaded (never run payroll with missing salaries).
+function psBlock(e){
+  const notAdmin=e&&e.status===403;
+  const box=document.createElement('div'); box.className='ps-blocker';
+  box.innerHTML=notAdmin
+    ? `<h2>Payroll is for admins only</h2><p>${psEsc(e.message)}</p><button class="btn-cancel" type="button" onclick="ssAuth.signOut()">Sign in with another account</button>`
+    : `<h2>Couldn't load payroll settings</h2><p>${psEsc(e&&e.message||'Unknown error')}</p><button class="btn-save" type="button" onclick="location.reload()">Try again</button>`;
+  document.body.appendChild(box);
+}
 
 // ── THEME ─────────────────────────────────────────────────────
 function toggleTheme() {
@@ -810,15 +926,14 @@ function buildControls(tab) {
 }
 
 // One pay date shared by every tab (Closer, Coaches, Setter, Admin).
-// Falls back to the old per-tab keys so the last date used is not lost.
+// Saved on the server (paydate), so every admin and computer sees the same date.
 function getSharedPayDate(){
-  try{
-    const v=localStorage.getItem('ss_paydate')||localStorage.getItem('ss_cl_paydate')||localStorage.getItem('ss_co_paydate')||localStorage.getItem('ss_st_paydate')||localStorage.getItem('ss_ad_paydate');
-    if(v) return v;
-  }catch(e){}
-  return fmtDI(new Date(new Date().getFullYear(),new Date().getMonth(),1));
+  return psShared.paydate || fmtDI(new Date(new Date().getFullYear(),new Date().getMonth(),1));
 }
-function setSharedPayDate(v){ try{ localStorage.setItem('ss_paydate',v); }catch(e){} }
+function setSharedPayDate(v){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(v||'')) return;
+  psShared.paydate=v; psSet('paydate',v,1500);
+}
 function onCLPayDate(){ setSharedPayDate(document.getElementById('cl-pay-date').value); updatePeriodDisplay('cl'); renderCloser(); }
 function onCOPayDate(){ setSharedPayDate(document.getElementById('co-pay-date').value); updatePeriodDisplay('co'); renderCoach(); }
 function onADPayDate(){ setSharedPayDate(document.getElementById('ad-pay-date').value); updatePeriodDisplay('ad'); renderAdmin(); }
@@ -840,8 +955,9 @@ function syncCloserBaseInput(){ const inp=document.getElementById('cl-base-salar
 function onCloserChange(){ localStorage.setItem('ss_cl_closer',currentCloser()); syncCloserBaseInput(); renderCloser(); }
 function onCloserBaseInput(){
   const n=parseAmt(document.getElementById('cl-base-salary')?.value);
-  closerSalaries[currentCloser()]=isNaN(n)?0:n;
-  try{ localStorage.setItem('ss_closer_salaries',JSON.stringify(closerSalaries)); }catch(e){}
+  const who=currentCloser();
+  closerSalaries[who]=isNaN(n)?0:n;
+  psPatch('closer_salaries',{[who]:closerSalaries[who]});
   renderCloser();
 }
 
@@ -879,8 +995,82 @@ function buildSalaryGrid() {
     </div>`).join('');
 }
 
+function psRenderMeta(){
+  Object.keys(SAL_KEYS).forEach(k=>{
+    const el=document.getElementById('meta-'+k); if(!el) return;
+    const m=psMeta[k];
+    el.innerHTML=(m&&m.updated_by?`<span>Last edited by ${psEsc(m.updated_by)} on ${psEsc(psWhen(m.updated_at))}</span>`:'<span>Not saved yet</span>')
+      +`<button type="button" class="ps-link" onclick="psOpenHistory('${k}')">History</button>`;
+  });
+}
+function psRenderAdmins(){
+  const el=document.getElementById('ps-admin-list'); if(!el) return;
+  el.innerHTML=psAdmins.map(a=>`<div class="ps-admin-row"><span>${psEsc(a)}${a===psEmail?' (you)':''}</span>${a===psEmail?'':`<button type="button" class="ps-link" onclick="psRemoveAdmin('${psEsc(a)}')">Remove</button>`}</div>`).join('');
+}
+async function psAdminAction(action,email){
+  const msg=document.getElementById('ps-admin-msg');
+  msg.style.color='var(--text-muted)'; msg.textContent='Saving…';
+  try{
+    const r=await psApi({action,email});
+    psAdmins=r.admins||psAdmins; psRenderAdmins();
+    msg.style.color='var(--green)'; msg.textContent=action==='add_admin'?`✓ ${email} can now use the Payroll.`:`✓ ${email} was removed.`;
+    return true;
+  }catch(e){ msg.style.color='var(--red)'; msg.textContent='⚠ '+e.message; return false; }
+}
+async function psAddAdmin(){
+  const inp=document.getElementById('ps-admin-new'), email=(inp.value||'').trim().toLowerCase();
+  if(!email) return;
+  if(await psAdminAction('add_admin',email)) inp.value='';
+}
+async function psRemoveAdmin(email){
+  if(!confirm(`Remove ${email} as a Payroll admin? They won't be able to open the Payroll.`)) return;
+  await psAdminAction('remove_admin',email);
+}
+function psValuesText(v){
+  if(!v||typeof v!=='object') return psEsc(v);
+  const parts=Object.entries(v).map(([n,a])=>`${psEsc(n)} ${money(a)}`);
+  return parts.length?parts.join(', '):'(empty)';
+}
+let psHistoryRows=[];
+async function psOpenHistory(key){
+  const cfg=SAL_KEYS[key]; if(!cfg) return;
+  document.getElementById('ps-history')?.remove();
+  const ov=document.createElement('div'); ov.className='slack-overlay'; ov.id='ps-history';
+  ov.onclick=e=>{ if(e.target===ov) ov.remove(); };
+  ov.innerHTML=`<div class="slack-modal" style="max-width:560px"><h3>${psEsc(cfg.label)}: salary history</h3>
+    <div class="sub">Every saved version, newest first. Restore puts that version back for everyone.</div>
+    <div id="ps-history-list" style="max-height:55vh;overflow-y:auto">Loading…</div>
+    <div class="status" id="ps-history-status"></div>
+    <div class="actions"><button class="btn-cancel" type="button" onclick="document.getElementById('ps-history').remove()">Close</button></div></div>`;
+  document.body.appendChild(ov);
+  const list=document.getElementById('ps-history-list');
+  try{
+    const r=await ssAuth.api('/api/payroll-settings?history='+encodeURIComponent(key));
+    psHistoryRows=r.history||[];
+    list.innerHTML=psHistoryRows.length?psHistoryRows.map((h,i)=>`<div class="ps-hist-row"><div><div><b>${psEsc(psWhen(h.changed_at))}</b> by ${psEsc(h.changed_by||'unknown')}${i===0?' (current)':''}</div><div class="ps-hist-vals">${psValuesText(h.value)}</div></div>${i===0?'':`<button type="button" class="btn-cancel" onclick="psRestore('${key}',${i})">Restore</button>`}</div>`).join(''):'No saved versions yet.';
+  }catch(e){ list.innerHTML=`<span style="color:var(--red)">⚠ ${psEsc(e.message)}</span>`; }
+}
+async function psRestore(key,i){
+  const h=psHistoryRows[i], cfg=SAL_KEYS[key];
+  if(!h||!cfg) return;
+  if(!confirm(`Restore ${cfg.label} salaries to the version from ${psWhen(h.changed_at)}?`)) return;
+  const st=document.getElementById('ps-history-status');
+  st.style.color='var(--text-muted)'; st.textContent='Restoring…';
+  try{
+    delete psPatches[key]; clearTimeout(psTimers[key]);
+    const r=await psApi({key,value:h.value}); psRecord(r);
+    cfg.set(Object.assign({},r.value));
+    buildSalaryGrid(); psRenderMeta(); syncCloserBaseInput();
+    renderCloser(); renderCoach(); renderSetter(); renderAdmin();
+    st.style.color='var(--green)'; st.textContent='✓ Restored.';
+    setTimeout(()=>psOpenHistory(key),700);
+  }catch(e){ st.style.color='var(--red)'; st.textContent='⚠ Not restored: '+e.message; }
+}
+
 function openSettings() {
   buildSalaryGrid();
+  psRenderMeta(); psRenderAdmins();
+  const msg=document.getElementById('settings-save-msg'); if(msg) msg.textContent='';
   document.getElementById('settings-overlay').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -888,41 +1078,37 @@ function closeSettings() {
   document.getElementById('settings-overlay').classList.remove('open');
   document.body.style.overflow = '';
 }
-function saveAllSettings() {
-  // Save coaches
-  COACHES.forEach(c => {
-    const inp = document.getElementById('sal-'+c);
-    if (inp) { const n = parseAmt(inp.value); if (!isNaN(n)) salaries[c] = n; }
-  });
-  try { localStorage.setItem('ss_coach_salaries', JSON.stringify(salaries)); } catch(e) {}
-
-  // Save setter base salaries
-  PAID_SETTERS.forEach(s => {
-    const inp = document.getElementById('stsal-'+s);
-    if (inp) { const n = parseAmt(inp.value); setterSalaries[s] = isNaN(n) ? 0 : n; }
-  });
-  try { localStorage.setItem('ss_setter_salaries', JSON.stringify(setterSalaries)); } catch(e) {}
-
-  // Save admin team salaries
-  ADMIN_TEAM.forEach((a,i) => {
-    const inp = document.getElementById('adsal-'+i);
-    if (inp) { const n = parseAmt(inp.value); adminSalaries[a] = isNaN(n) ? 0 : n; }
-  });
-  try { localStorage.setItem('ss_admin_salaries', JSON.stringify(adminSalaries)); } catch(e) {}
-
-  // Save closer base salaries
-  CLOSERS.forEach(n => {
-    const inp = document.getElementById('clsal-'+n);
-    if (inp) { const v = parseAmt(inp.value); closerSalaries[n] = isNaN(v) ? 0 : v; }
-  });
-  try { localStorage.setItem('ss_closer_salaries', JSON.stringify(closerSalaries)); } catch(e) {}
+async function saveAllSettings() {
+  const btn=document.getElementById('settings-save-btn'), msg=document.getElementById('settings-save-msg');
+  const read=(names,idOf)=>{ const o={}; names.forEach((n,i)=>{ const inp=document.getElementById(idOf(n,i)); if(inp){ const v=parseAmt(inp.value); o[n]=isNaN(v)?0:v; } }); return o; };
+  const next={
+    closer_salaries: read(CLOSERS,      n=>'clsal-'+n),
+    setter_salaries: read(PAID_SETTERS, s=>'stsal-'+s),
+    admin_salaries:  read(ADMIN_TEAM,   (a,i)=>'adsal-'+i),
+    coach_salaries:  read(COACHES,      c=>'sal-'+c),
+  };
+  // Only send the people whose salary changed.
+  let changed=0;
+  for(const k in next){
+    const cur=SAL_KEYS[k].get(), diff={};
+    for(const n in next[k]) if(cur[n]!==next[k][n]) diff[n]=next[k][n];
+    if(Object.keys(diff).length){ Object.assign(cur,diff); psPatch(k,diff,0); changed++; }
+  }
   syncCloserBaseInput();
-
-  closeSettings();
-  renderCloser();
-  renderCoach();
-  renderSetter();
-  renderAdmin();
+  renderCloser(); renderCoach(); renderSetter(); renderAdmin();
+  if(!changed){ msg.style.color='var(--text-muted)'; msg.textContent='No changes to save.'; return; }
+  btn.disabled=true; btn.textContent='Saving…';
+  msg.style.color='var(--text-muted)'; msg.textContent='Saving…';
+  try{
+    await psFlushAll();
+    psRenderMeta();
+    msg.style.color='var(--green)'; msg.textContent='✓ Saved for everyone';
+    setTimeout(closeSettings,1200);
+  }catch(e){
+    msg.style.color='var(--red)'; msg.textContent='⚠ Not saved: '+e.message;
+  }finally{
+    btn.disabled=false; btn.textContent='💾 Save Salaries';
+  }
 }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape')closeSettings(); });
 
@@ -1121,8 +1307,8 @@ function renderCloser() {
 // ── CUSTOM ITEMS (all tabs) ────────────────────────────────────
 // Coach keys keep the original "Person|payDate" shape so existing saved items
 // still load; other tabs are namespaced ("cl:", "st:", "ad:") to avoid clashes.
-function loadCustomItems(){ try{ customItems=JSON.parse(localStorage.getItem('ss_co_custom_items')||'{}'); }catch(e){ customItems={}; } }
-function saveCustomItems(){ try{ localStorage.setItem('ss_co_custom_items',JSON.stringify(customItems)); }catch(e){} }
+// Saves one person+pay date entry on the server (an empty list deletes it).
+function saveCustomItems(key){ psPatch('custom_items',{[key]:(customItems[key]&&customItems[key].length)?customItems[key]:null},0); }
 function customKey(person,pd,prefix='co'){ return prefix==='co'?`${person}|${pd}`:`${prefix}:${person}|${pd}`; }
 function getCustomItems(person,pd,prefix='co'){ return (person&&pd&&customItems[customKey(person,pd,prefix)])||[]; }
 function customPerson(prefix){
@@ -1162,7 +1348,7 @@ function addCustomItem(prefix='co'){
   const key=customKey(person,pd,prefix);
   if(!customItems[key]) customItems[key]=[];
   customItems[key].push({concept,amount});
-  saveCustomItems();
+  saveCustomItems(key);
   conceptInp.value=''; amountInp.value='';
   customRerender(prefix);
 }
@@ -1173,7 +1359,7 @@ function removeCustomItem(i,prefix='co'){
   const key=customKey(person,pd,prefix);
   if(!customItems[key]) return;
   customItems[key].splice(i,1);
-  saveCustomItems();
+  saveCustomItems(key);
   customRerender(prefix);
 }
 
@@ -1713,8 +1899,9 @@ const SLACK_DEFAULT_TEMPLATES={
   admin:"Hey {first}! Here's your Payroll Slip for {period}. Let me know if you have any questions. Thanks!",
 };
 let slackMembers=null;
-function slackStore(k,def){ try{ return JSON.parse(localStorage.getItem(k)||'null')||def; }catch(e){ return def; } }
-function slackSave(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+// Shared Slack data (saved on the server): slack_map (person -> Slack member), slack_templates, slack_sent.
+function slackStore(k){ return psShared[k]||{}; }
+function slackSet(k,entry,val){ psShared[k]=psShared[k]||{}; psShared[k][entry]=val; psPatch(k,{[entry]:val},0); }
 function slackPerson(type){
   return type==='closer'?currentCloser()
     :type==='coach'?document.getElementById('co-coach-select')?.value
@@ -1738,9 +1925,9 @@ async function openSlackSend(type){
   if(!person||!slip){ alert('Generate the slip first.'); return; }
   if(!window.ssAuth){ alert('Login is not loaded. Reload the page and try again.'); return; }
   const period=(slip.querySelector('.slip-period')?.textContent||'').trim();
-  const templates=slackStore('ss_slack_templates',{});
+  const templates=slackStore('slack_templates');
   const msg=(templates[type]||SLACK_DEFAULT_TEMPLATES[type]).replace(/\{first\}/g,person.split(/\s+/)[0]).replace(/\{name\}/g,person).replace(/\{period\}/g,period);
-  const sent=slackStore('ss_slack_sent',{})[slackSentKey(type,person)];
+  const sent=slackStore('slack_sent')[slackSentKey(type,person)];
   const ov=document.createElement('div'); ov.className='slack-overlay'; ov.id='slack-overlay';
   ov.onclick=e=>{ if(e.target===ov) closeSlackSend(); };
   ov.innerHTML=`<div class="slack-modal">
@@ -1760,7 +1947,7 @@ async function openSlackSend(type){
   const sel=document.getElementById('slack-to'), status=document.getElementById('slack-status');
   try{
     if(!slackMembers) slackMembers=(await ssAuth.api('/api/payroll-slack')).members||[];
-    const saved=slackStore('ss_slack_map',{})[person];
+    const saved=slackStore('slack_map')[person];
     const guess=saved?slackMembers.find(m=>m.id===saved):slackGuess(person);
     sel.innerHTML='<option value="">Choose a member…</option>'+slackMembers.map(m=>`<option value="${m.id}" ${guess&&guess.id===m.id?'selected':''}>${slackEsc(m.realName)}${m.displayName&&m.displayName!==m.realName?' ('+slackEsc(m.displayName)+')':''}${m.email?' · '+slackEsc(m.email):''}</option>`).join('');
     if(!guess) status.innerHTML='<span style="color:#b07800">Couldn\'t match this person automatically. Pick them from the list (it will be remembered).</span>';
@@ -1809,13 +1996,13 @@ async function doSlackSend(type){
     const pdfBase64=await buildSlipPdfBase64(slip);
     status.textContent='Sending to Slack…';
     await ssAuth.api('/api/payroll-slack',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId,message,filename:`${typeName} ${person} - ${period}.pdf`,pdfBase64})});
-    const map=slackStore('ss_slack_map',{}); map[person]=userId; slackSave('ss_slack_map',map);
+    slackSet('slack_map',person,userId);
     if(document.getElementById('slack-save-tpl')?.checked){
       const first=person.split(/\s+/)[0];
       const tpl=message.split(first).join('{first}').split(period).join('{period}');
-      const t=slackStore('ss_slack_templates',{}); t[type]=tpl; slackSave('ss_slack_templates',t);
+      slackSet('slack_templates',type,tpl);
     }
-    const sent=slackStore('ss_slack_sent',{}); sent[slackSentKey(type,person)]=Date.now(); slackSave('ss_slack_sent',sent);
+    slackSet('slack_sent',slackSentKey(type,person),Date.now());
     status.innerHTML='<span style="color:var(--green)">✓ Sent!</span>';
     const b=document.getElementById('slack-btn-'+type); if(b) b.textContent='✓ Sent via Slack';
     setTimeout(closeSlackSend,1200);
@@ -1863,7 +2050,6 @@ async function doApprove(key, type) {
   }
   if(pendingAlerts[type]>0 && !confirm(`There ${pendingAlerts[type]>1?'are':'is'} ${pendingAlerts[type]} item${pendingAlerts[type]>1?'s':''} flagged for review on this slip.\n\nDid you already review ${pendingAlerts[type]>1?'them':'it'} and want to approve anyway?`)) return;
   approvedMap[key]=true;
-  try{ localStorage.setItem('ss_payroll_approved',JSON.stringify(approvedMap)); }catch(e){}
   const prefixMap = { closer:'cl', coach:'co', setter:'st', admin:'ad' };
   const paneMap   = { closer:'closer', coach:'coaches', setter:'setter', admin:'admin' };
   const prefix=prefixMap[type]||'co';
@@ -1876,11 +2062,11 @@ async function doApprove(key, type) {
     await saveToLedger(type);
   }catch(e){
     delete approvedMap[key];
-    try{ localStorage.setItem('ss_payroll_approved',JSON.stringify(approvedMap)); }catch(_){}
     if(btn){btn.textContent='✓ Approve & Send';btn.disabled=false;}
     alert('Could not save this slip to the Payroll Ledger, so it was not approved.\n\n'+e.message);
     return;
   }
+  psPatch('approved',{[key]:true},0);
   if(btn){btn.textContent='✓ Approved';btn.classList.add('approved');btn.disabled=false;}
   if(dot) dot.classList.add('approved');
   if(txt) txt.textContent='✓ Approved · Saved to Payroll Ledger';
@@ -1888,19 +2074,17 @@ async function doApprove(key, type) {
 
 // ── INIT ──────────────────────────────────────────────────────
 async function init() {
-  try{ salaries=JSON.parse(localStorage.getItem('ss_coach_salaries')||'{}'); }catch(e){}
-  try{ setterSalaries=JSON.parse(localStorage.getItem('ss_setter_salaries')||'{}'); }catch(e){}
-  try{ adminSalaries=JSON.parse(localStorage.getItem('ss_admin_salaries')||'{}'); }catch(e){}
-  try{ approvedMap=JSON.parse(localStorage.getItem('ss_payroll_approved')||'{}'); }catch(e){}
-  loadCustomItems();
+  // Salaries, approvals, custom items, pay date and Slack data come from the server.
+  // If they can't be loaded, stop here: never build slips with missing salaries.
+  showLoading(true);
+  try{ await psLoad(); }
+  catch(e){ showLoading(false); psBlock(e); return; }
+  showLoading(false);
   document.getElementById('app').style.display='block';
   // Load closer data first (default tab)
   buildControls('closer');
   // Restore base salary BEFORE rendering, so the first paint (and any PDF generated
   // without touching the page first) already reflects the saved value.
-  try{ closerSalaries=JSON.parse(localStorage.getItem('ss_closer_salaries')||'{}'); }catch(e){}
-  const savedSal=localStorage.getItem('ss_cl_base_salary');
-  if(savedSal && closerSalaries.Deniz===undefined){ const n=parseAmt(savedSal); if(!isNaN(n)) closerSalaries.Deniz=n; try{ localStorage.setItem('ss_closer_salaries',JSON.stringify(closerSalaries)); }catch(e){} }
   syncCloserBaseInput();
   showLoading(true);
   try{ await loadCloserData(); await loadSetterDataSafe(); renderCloser(); markUpdated(); }catch(e){ alert('Error: '+e.message); }
