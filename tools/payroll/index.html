@@ -1337,8 +1337,14 @@ function renderCloser() {
     // Commission is released 14 days after the CONTRACT START (not the close date).
     if(c.hasStartCol&&!c.start) clAlerts.push(`<b>${c.name}</b> (closed ${fmtDate(c.sale)}) has no Contract Start Date, so the Payout Date can't be checked.`);
     if(c.start&&c.pay){ const d=daysBetween(c.start,c.pay); if(d!==14) clAlerts.push(`<b>${c.name}</b>: Payout Date ${fmtDate(c.pay)} is ${d} days after Contract Start ${fmtDate(c.start)} (expected 14).`); }
-    if(c.pay&&inR(c.pay)&&!(c.cc>0)) clAlerts.push(`<b>${c.name}</b> is paid out this period but has no Cash Collected.`);
     if(c.deal>0&&c.cc>c.deal) clAlerts.push(`<b>${c.name}</b>: Cash Collected ${money(c.cc)} is higher than Deal Value ${money(c.deal)}.`);
+  });
+  // Every deal on this slip (this period's deals and Future Commissions) must have Cash Collected.
+  const cashSeen=new Set();
+  [...checkRows,...futureEntries.map(f=>({name:f.name,sale:f.saleDate,cc:f.cc}))].forEach(c=>{
+    const k=`${c.name.toLowerCase()}|${c.sale?c.sale.getTime():''}`;
+    if(cashSeen.has(k)) return; cashSeen.add(k);
+    if(!(c.cc>0)) clAlerts.push(`<b>${c.name}</b> (closed ${fmtDate(c.sale)}) has $0 Cash Collected. Every deal must have cash collected; fix it in the sheet.`);
   });
   const dupC={}; clients.forEach(c=>{const k=c.name.toLowerCase(); dupC[k]=(dupC[k]||0)+1;});
   Object.entries(dupC).filter(([,n])=>n>1).forEach(([k,n])=>clAlerts.push(`<b>${clients.find(c=>c.name.toLowerCase()===k).name}</b> appears ${n} times in this period's commission.`));
