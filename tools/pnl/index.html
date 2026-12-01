@@ -170,6 +170,7 @@ const when=iso=>{ const d=new Date(iso); return isNaN(d)?'':d.toLocaleString('en
 function toast(msg,kind='ok',ms=3500){ const t=document.getElementById('toast'); t.className='toast '+kind; t.innerHTML=msg; clearTimeout(toast._t); if(ms) toast._t=setTimeout(()=>{ t.innerHTML=''; },ms); }
 function showError(e){ toast('⚠ '+esc(e&&e.message||e||'Something went wrong')+' <button class="link" style="color:#fff;margin-left:8px" onclick="document.getElementById(\'toast\').innerHTML=\'\'">Dismiss</button>','err',0); }
 const isClosed=()=>D&&D.month.status==='closed';
+const manualSections=()=>D.sections.filter(s=>!s.auto); // payroll sections only fill from approved slips
 function monthLabel(p){ const [y,m]=p.split('-').map(Number); return new Date(Date.UTC(y,m-1,1)).toLocaleString('en-US',{month:'long',year:'numeric',timeZone:'UTC'}); }
 
 // ── THEME (personal preference, stays in this browser) ───────
@@ -288,7 +289,7 @@ function renderSections(){
     const total=D.totals.bySection[s.name]||0;
     const autoRows=auto.map(l=>`<tr><td>${esc(l.concept)} <span class="badge src payroll">Payroll</span></td><td class="note">${esc(l.note)}</td><td class="amt">${money(l.amount)}</td><td class="act"></td></tr>`).join('');
     const manualRows=rows.map(c=>editing===c.id?editRow(c):`<tr>
-      <td>${esc(c.concept)} ${c.recurring?'<span class="badge src monthly">Monthly</span>':''} ${c.source==='statement'?'<span class="badge src">Card</span>':''}</td>
+      <td>${esc(c.concept)} ${c.recurring?'<span class="badge src monthly">Monthly</span>':''} ${c.source==='statement'?'<span class="badge src">Card</span>':''}${s.auto?' <span class="badge src" style="color:var(--red)">Move to another section</span>':''}</td>
       <td class="note">${esc(c.note)}</td><td class="amt">${money(c.amount)}</td>
       <td class="act">${closed?'':`<button class="ibtn" onclick="startEdit('${c.id}')">✎ Edit</button><button class="ibtn del" onclick="deleteCharge('${c.id}')" title="Delete">✕</button>`}</td></tr>`).join('');
     const empty=!autoRows&&!manualRows?`<tr><td class="muted" colspan="4">${s.auto?'No approved slips in this section yet.':'No charges yet.'}</td></tr>`:'';
@@ -296,13 +297,13 @@ function renderSections(){
       <div class="sec-head" onclick="toggleSec(this.parentNode.dataset.sec)"><span class="t">${esc(s.name)}${s.auto?' <span class="badge src payroll">fills from Payroll</span>':''}</span>
         <span><span class="tot">${money(total)}</span><span class="chev">▾</span></span></div>
       <div class="sec-body"><table>${autoRows}${manualRows}${empty}</table>
-      ${closed?'':`<div class="addrow" data-add="${esc(s.name)}">
+      ${closed?'':s.auto?`<div class="muted" style="margin-top:8px">Fills itself from approved slips in the Payroll. Extra payments go in the person's slip (Custom Items).</div>`:`<div class="addrow" data-add="${esc(s.name)}">
         <input class="input concept" placeholder="Concept" onkeydown="if(event.key==='Enter')addCharge(this)">
         <input class="input money" placeholder="$0.00" onkeydown="if(event.key==='Enter')addCharge(this)">
         <input class="input note" placeholder="Note (optional)" onkeydown="if(event.key==='Enter')addCharge(this)">
         <label class="muted row" style="gap:4px"><input type="checkbox"> Monthly</label>
         <button class="btn ghost" onclick="addCharge(this)">+ Add</button>
-        ${s.auto?'':`<button class="link" style="margin-left:auto" onclick="deleteSection('${esc(s.name).replace(/'/g,'&#39;')}')">Delete section</button>`}</div>`}
+        <button class="link" style="margin-left:auto" onclick="deleteSection('${esc(s.name).replace(/'/g,'&#39;')}')">Delete section</button></div>`}
       </div></div>`;
   }).join('');
   document.getElementById('sections').innerHTML=out;
@@ -310,7 +311,7 @@ function renderSections(){
 }
 function editRow(c){
   return `<tr><td colspan="4"><div class="addrow" style="margin:0">
-    <select class="input" id="edit-section">${D.sections.map(s=>`<option ${s.name===c.section?'selected':''}>${esc(s.name)}</option>`).join('')}</select>
+    <select class="input" id="edit-section">${D.sections.find(s=>s.name===c.section&&s.auto)?'<option value="" selected>Choose a section…</option>':''}${manualSections().map(s=>`<option ${s.name===c.section?'selected':''}>${esc(s.name)}</option>`).join('')}</select>
     <input class="input concept" id="edit-concept" value="${esc(c.concept)}" onkeydown="editKey(event,'${c.id}')">
     <input class="input money" id="edit-amount" value="${esc(money(c.amount))}" onkeydown="editKey(event,'${c.id}')">
     <input class="input note" id="edit-note" value="${esc(c.note)}" placeholder="Note" onkeydown="editKey(event,'${c.id}')">
@@ -346,6 +347,7 @@ function startEdit(id){ editing=id; renderSections(); }
 function cancelEdit(){ editing=null; renderSections(); }
 function editKey(e,id){ if(e.key==='Enter') saveEdit(id); if(e.key==='Escape') cancelEdit(); }
 async function saveEdit(id){
+  if(!document.getElementById('edit-section').value){ showError('Choose a section for this charge.'); return; }
   const amount=parseMoney(document.getElementById('edit-amount').value);
   if(isNaN(amount)){ showError('Enter a valid amount.'); return; }
   const body={action:'update_charge',period:D.period,id,section:document.getElementById('edit-section').value,concept:document.getElementById('edit-concept').value,amount,note:document.getElementById('edit-note').value,recurring:document.getElementById('edit-recurring').checked};
@@ -411,7 +413,8 @@ function splitCells(line){
 const isAmountCell=c=>/^\(?-?\s*\$?\s*-?[\d,]+(\.\d+)?\)?$/.test(c.trim())&&/\d/.test(c);
 function matchSection(cell){
   const c=cell.trim().toLowerCase(); if(!c) return '';
-  return (D.sections.find(s=>s.name.toLowerCase()===c)||D.sections.find(s=>s.name.toLowerCase().startsWith(c)||c.startsWith(s.name.toLowerCase())))?.name||'';
+  const list=manualSections();
+  return (list.find(s=>s.name.toLowerCase()===c)||list.find(s=>s.name.toLowerCase().startsWith(c)||c.startsWith(s.name.toLowerCase())))?.name||'';
 }
 let pasteRows=[];
 function openPaste(){
@@ -443,7 +446,7 @@ function parsePaste(){
 function renderPasteReview(){
   const el=document.getElementById('paste-review');
   if(!pasteRows.length){ el.innerHTML='<p class="muted" style="margin-top:12px">No rows with an amount were found.</p>'; return; }
-  const opts=s=>`<option value="">Choose a section…</option>`+D.sections.map(x=>`<option ${x.name===s?'selected':''}>${esc(x.name)}</option>`).join('');
+  const opts=s=>`<option value="">Choose a section…</option>`+manualSections().map(x=>`<option ${x.name===s?'selected':''}>${esc(x.name)}</option>`).join('');
   const missing=pasteRows.filter(r=>r.include&&!r.section).length;
   const total=pasteRows.filter(r=>r.include).reduce((a,r)=>a+r.amount,0);
   el.innerHTML=`<table style="margin-top:14px"><tr><td class="muted">Add</td><td class="muted">Concept</td><td class="muted">Amount</td><td class="muted">Section</td></tr>
