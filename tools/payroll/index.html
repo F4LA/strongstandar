@@ -120,6 +120,11 @@ select:focus{border-color:var(--steel-mid);}
 .custom-item-amount{font-family:var(--font-display);font-size:14px;color:var(--gold);letter-spacing:.5px;white-space:nowrap;}
 .custom-item-remove{background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:14px;padding:2px 6px;border-radius:4px;transition:all .15s;line-height:1;}
 .custom-item-remove:hover{color:var(--red);background:var(--red-pale);}
+.custom-item-edit{background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:13px;padding:2px 6px;border-radius:4px;transition:all .15s;line-height:1;}
+.custom-item-edit:hover{color:var(--steel-light);background:var(--navy-light);}
+.custom-item-row.editing{gap:8px;padding:6px 8px;}
+.custom-item-row.editing .config-input{margin:0;}
+.custom-item-save{background:var(--green);border:none;color:#fff;cursor:pointer;font-size:13px;font-weight:700;padding:6px 10px;border-radius:6px;line-height:1;}
 .custom-empty{font-size:12px;color:var(--text-dim);padding:6px 2px;}
 .custom-panel-add{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
 
@@ -530,7 +535,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="custom-panel" id="cl-custom-panel">
         <div class="custom-panel-header">
           <span class="custom-panel-title">➕ Custom Items
-            <span class="custom-panel-sub">Reembolsos, bonos u otros pagos no estándar — se suman al total y salen en el PDF de esta persona para este periodo.</span>
+            <span class="custom-panel-sub">Reembolsos, bonos u otros pagos no estándar: se suman al total y salen en el PDF de esta persona para este periodo.</span>
           </span>
         </div>
         <div class="custom-panel-list" id="cl-custom-list"></div>
@@ -560,7 +565,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="custom-panel" id="co-custom-panel">
         <div class="custom-panel-header">
           <span class="custom-panel-title">➕ Custom Items
-            <span class="custom-panel-sub">Bonos, referidos u otros pagos no estándar — se suman al total y salen en el PDF de este coach para este periodo.</span>
+            <span class="custom-panel-sub">Bonos, referidos u otros pagos no estándar: se suman al total y salen en el PDF de este coach para este periodo.</span>
           </span>
         </div>
         <div class="custom-panel-list" id="co-custom-list"></div>
@@ -584,7 +589,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="custom-panel" id="st-custom-panel">
         <div class="custom-panel-header">
           <span class="custom-panel-title">➕ Custom Items
-            <span class="custom-panel-sub">Reembolsos, bonos u otros pagos no estándar — se suman al total y salen en el PDF de este setter para este periodo.</span>
+            <span class="custom-panel-sub">Reembolsos, bonos u otros pagos no estándar: se suman al total y salen en el PDF de este setter para este periodo.</span>
           </span>
         </div>
         <div class="custom-panel-list" id="st-custom-list"></div>
@@ -608,7 +613,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="custom-panel" id="ad-custom-panel">
         <div class="custom-panel-header">
           <span class="custom-panel-title">➕ Custom Items
-            <span class="custom-panel-sub">Reembolsos, bonos u otros pagos no estándar — se suman al total y salen en el PDF de esta persona para este periodo.</span>
+            <span class="custom-panel-sub">Reembolsos, bonos u otros pagos no estándar: se suman al total y salen en el PDF de esta persona para este periodo.</span>
           </span>
         </div>
         <div class="custom-panel-list" id="ad-custom-list"></div>
@@ -1484,12 +1489,46 @@ function renderCustomPanel(prefix='co'){
   if(!person||!pd){ list.innerHTML='<div class="custom-empty">Select a person and pay date first.</div>'; return; }
   const items=getCustomItems(person,pd,prefix);
   if(!items.length){ list.innerHTML='<div class="custom-empty">No custom items for this period.</div>'; return; }
-  list.innerHTML=items.map((it,i)=>`
+  const editing=customEditing&&customEditing.prefix===prefix&&customEditing.key===customKey(person,pd,prefix)?customEditing.i:-1;
+  list.innerHTML=items.map((it,i)=>i===editing?`
+    <div class="custom-item-row editing">
+      <input type="text" class="config-input" id="${prefix}-custom-edit-concept" style="flex:1;min-width:140px" value="${psEsc(it.concept)}" onkeydown="if(event.key==='Enter')saveCustomEdit('${prefix}');if(event.key==='Escape'){event.stopPropagation();cancelCustomEdit('${prefix}');}"/>
+      <input type="text" class="config-input" id="${prefix}-custom-edit-amount" style="width:110px" value="${psEsc(money(it.amount))}" onkeydown="if(event.key==='Enter')saveCustomEdit('${prefix}');if(event.key==='Escape'){event.stopPropagation();cancelCustomEdit('${prefix}');}"/>
+      <button class="custom-item-save" onclick="saveCustomEdit('${prefix}')" title="Save">✓</button>
+      <button class="custom-item-remove" onclick="cancelCustomEdit('${prefix}')" title="Cancel">Cancel</button>
+    </div>`:`
     <div class="custom-item-row">
-      <span class="custom-item-concept">${it.concept}</span>
+      <span class="custom-item-concept">${psEsc(it.concept)}</span>
       <span class="custom-item-amount">${money(it.amount)}</span>
+      <button class="custom-item-edit" onclick="editCustomItem(${i},'${prefix}')" title="Edit">✎ Edit</button>
       <button class="custom-item-remove" onclick="removeCustomItem(${i},'${prefix}')" title="Remove">✕</button>
     </div>`).join('');
+  if(editing>=0){ const inp=document.getElementById(prefix+'-custom-edit-concept'); if(inp){ inp.focus(); inp.setSelectionRange(inp.value.length,inp.value.length); } }
+}
+
+// ---- Edit a custom item in place ----
+let customEditing=null; // { prefix, key, i }
+function editCustomItem(i,prefix='co'){
+  const person=customPerson(prefix);
+  const pd=document.getElementById(prefix+'-pay-date')?.value;
+  if(!person||!pd) return;
+  customEditing={prefix,key:customKey(person,pd,prefix),i};
+  renderCustomPanel(prefix);
+}
+function cancelCustomEdit(prefix='co'){ customEditing=null; renderCustomPanel(prefix); }
+function saveCustomEdit(prefix='co'){
+  if(!customEditing||customEditing.prefix!==prefix) return;
+  const {key,i}=customEditing;
+  const item=customItems[key]&&customItems[key][i];
+  if(!item){ customEditing=null; renderCustomPanel(prefix); return; }
+  const concept=(document.getElementById(prefix+'-custom-edit-concept')?.value||'').trim();
+  const amount=parseAmt(document.getElementById(prefix+'-custom-edit-amount')?.value);
+  if(!concept){ alert('Enter a concept/description.'); return; }
+  if(!amount){ alert('Enter a valid amount.'); return; }
+  customItems[key][i]={...item,concept,amount};
+  customEditing=null;
+  saveCustomItems(key);
+  customRerender(prefix);
 }
 
 function addCustomItem(prefix='co'){
@@ -1515,6 +1554,7 @@ function removeCustomItem(i,prefix='co'){
   const pd=document.getElementById(prefix+'-pay-date')?.value;
   const key=customKey(person,pd,prefix);
   if(!customItems[key]) return;
+  customEditing=null;
   customItems[key].splice(i,1);
   saveCustomItems(key);
   customRerender(prefix);
