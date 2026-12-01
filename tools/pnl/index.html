@@ -429,7 +429,7 @@ function parsePaste(){
   const lines=document.getElementById('paste-text').value.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
   pasteRows=[];
   for(const line of lines){
-    const cells=splitCells(line).map(c=>c.trim()).filter(c=>c!=='');
+    const cells=splitCells(line).map(c=>c.trim().replace(/^"(.*)"$/,'$1').trim()).filter(c=>c!=='');
     const ai=cells.findIndex(isAmountCell); if(ai<0) continue;
     const amount=parseMoney(cells[ai]); if(isNaN(amount)) continue;
     const rest=cells.filter((_,i)=>i!==ai);
