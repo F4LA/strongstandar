@@ -1,114 +1,176 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Strong Standard Monthly P&amp;L</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+/* Strong Standard tools, design A (clean light) */
 :root{
-  --navy:#080D1A; --navy-mid:#0f1729; --navy-light:#1a2540;
-  --steel-mid:#2278AC; --steel-light:#3899CC;
-  --gold:#C9A84C; --green:#2ECC71; --green-pale:rgba(46,204,113,0.1);
-  --red:#E74C3C; --red-pale:rgba(231,76,60,0.1); --purple:#9B59B6; --amber:#E0A800;
-  --text:#E8EEF4; --text-muted:#6B85A0; --text-dim:#3d5570;
-  --border:rgba(56,153,204,0.15); --border-bright:rgba(56,153,204,0.35);
-  --card-bg:rgba(15,23,41,0.8); --header-bg:rgba(8,13,26,0.95);
-  --font-display:'Bebas Neue',sans-serif; --font-body:'DM Sans',sans-serif; --font-mono:'DM Mono',monospace;
-}
-[data-theme="light"]{
-  --navy:#F0F4FA; --navy-mid:#FFFFFF; --navy-light:#DDE4EF;
-  --steel-mid:#1a68a0; --steel-light:#2278AC;
-  --gold:#a07820; --green:#1a9e55; --green-pale:rgba(26,158,85,0.08);
-  --red:#c0392b; --red-pale:rgba(192,57,43,0.08); --purple:#7d3c98; --amber:#a87a00;
-  --text:#0D1B2A; --text-muted:#3d5a7a; --text-dim:#7a9ab8;
-  --border:rgba(34,120,172,0.18); --border-bright:rgba(34,120,172,0.40);
-  --card-bg:rgba(255,255,255,0.95); --header-bg:rgba(240,244,250,0.97);
+  --bg:#F4F6F9; --card:#FFFFFF; --border:#E3E8EF; --line:#F0F3F7; --field:#D5DCE5;
+  --text:#0F1A2A; --text-2:#3E4C5E; --muted:#5B6B80; --subtle:#6A7A8F;
+  --accent:#1F6FA8; --accent-dark:#174F78; --accent-soft:#EAF3FA;
+  --green:#127A4A; --green-soft:#ECF7F1; --green-text:#0E5C38;
+  --amber-soft:#FFF4E0; --amber-border:#F3D9A8; --amber-text:#8A4B00;
+  --red:#B42318; --red-soft:#FDF1F0; --red-text:#8C1D14;
+  --purple-soft:#F1ECFA; --purple-text:#5B3B8C;
+  --font:'Inter',system-ui,-apple-system,sans-serif; --mono:'DM Mono',ui-monospace,monospace;
+  --radius:14px;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
-body{background:var(--navy);color:var(--text);font-family:var(--font-body);min-height:100vh;font-size:14px;}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.45;min-height:100vh;}
 button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit;}
-.header{position:sticky;top:0;z-index:50;background:var(--header-bg);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;backdrop-filter:blur(8px);}
-.logo{font-family:var(--font-display);font-size:22px;letter-spacing:3px;color:var(--steel-light);}
-.logo span{color:var(--text-muted);font-size:14px;letter-spacing:2px;margin-left:8px;}
-.header-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
-.hbtn{background:var(--navy-light);border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-size:12px;color:var(--text);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
-.hbtn:hover{border-color:var(--border-bright);}
-select.month{background:var(--navy-light);border:1px solid var(--border-bright);border-radius:8px;padding:7px 10px;font-weight:600;}
-.main{max-width:1100px;margin:0 auto;padding:24px;}
-.card{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;padding:18px 22px;margin-bottom:18px;}
-.card h2{font-family:var(--font-display);letter-spacing:2px;font-size:20px;font-weight:400;margin-bottom:12px;color:var(--steel-light);}
-.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
-.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;}
-.badge.open{background:rgba(224,168,0,.15);color:var(--amber);border:1px solid rgba(224,168,0,.4);}
-.badge.closed{background:var(--green-pale);color:var(--green);border:1px solid rgba(46,204,113,.4);}
-.badge.src{background:var(--navy-light);color:var(--text-muted);font-weight:600;text-transform:none;letter-spacing:0;padding:2px 8px;}
-.badge.payroll{background:rgba(155,89,182,.15);color:var(--purple);}
-.badge.monthly{background:rgba(56,153,204,.15);color:var(--steel-light);}
-.check{list-style:none;display:flex;flex-direction:column;gap:8px;margin:6px 0 14px;}
-.check li{display:flex;gap:10px;align-items:flex-start;line-height:1.4;}
-.check .ic{width:20px;height:20px;border-radius:50%;flex:0 0 20px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;}
-.check .ok .ic{background:var(--green-pale);color:var(--green);}
-.check .no .ic{background:var(--red-pale);color:var(--red);}
-.input{background:var(--navy);border:1px solid var(--border);border-radius:8px;padding:8px 10px;outline:none;min-width:0;}
-.input:focus{border-color:var(--steel-mid);}
-.input.money{font-family:var(--font-mono);text-align:right;width:130px;}
-.btn{background:linear-gradient(135deg,var(--steel-mid),var(--steel-light));border:none;border-radius:8px;padding:8px 16px;color:#fff;font-weight:600;cursor:pointer;}
+a{color:var(--accent);} a:hover{color:var(--accent-dark);}
+svg{flex:none;}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;}
+
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding:12px 32px;background:var(--card);border-bottom:1px solid var(--border);}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand-mark{width:36px;height:36px;border-radius:9px;background:var(--text);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;letter-spacing:.5px;}
+.brand-name{display:flex;flex-direction:column;line-height:1.25;}
+.brand-name b{font-size:15px;} .brand-name span{font-size:12px;color:var(--muted);}
+.tool-nav{display:flex;gap:4px;background:var(--line);padding:4px;border-radius:10px;}
+.tool-nav a{padding:8px 14px;border-radius:7px;font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;}
+.tool-nav a[aria-current="page"]{background:var(--card);color:var(--text);font-weight:600;box-shadow:0 1px 2px rgba(15,26,42,.08);}
+.top-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+.top-actions label{font-size:12px;color:var(--muted);}
+
+/* Controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--field);background:var(--card);color:var(--text);font-weight:500;font-size:13px;cursor:pointer;text-decoration:none;white-space:nowrap;}
+.btn:hover{border-color:#B8C4D2;background:#FAFBFC;}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;}
+.btn.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark);}
+.btn.success{background:var(--green);border-color:var(--green);color:#fff;font-weight:600;}
+.btn.outline{color:var(--accent);border-color:var(--accent);font-weight:600;}
+.btn.lg{height:44px;padding:0 20px;border-radius:10px;font-size:14px;}
 .btn:disabled{opacity:.45;cursor:not-allowed;}
-.btn.green{background:linear-gradient(135deg,#1a9e55,#2ECC71);}
-.btn.ghost{background:var(--navy-light);border:1px solid var(--border);color:var(--text);}
-.btn.danger{background:var(--red-pale);border:1px solid var(--red);color:var(--red);}
-.link{background:none;border:none;color:var(--steel-light);cursor:pointer;text-decoration:underline;font-size:12px;padding:0;}
-.muted{color:var(--text-muted);font-size:12px;}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;}
-.kpi{background:var(--navy);border:1px solid var(--border);border-radius:10px;padding:12px 14px;}
-.kpi .l{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;}
-.kpi .v{font-family:var(--font-mono);font-size:18px;margin-top:4px;}
-.kpi .v.neg{color:var(--red);}
-.sec{background:var(--card-bg);border:1px solid var(--border);border-radius:14px;margin-bottom:14px;overflow:hidden;}
-.sec-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;background:var(--navy-light);cursor:pointer;user-select:none;}
-.sec-head .t{font-weight:700;letter-spacing:.5px;}
-.sec-head .tot{font-family:var(--font-mono);font-weight:600;}
-.sec-body{padding:6px 18px 14px;}
+.btn.success:disabled{background:#C9D3DF;border-color:#C9D3DF;opacity:1;color:#fff;}
+.link{background:none;border:none;padding:0;color:var(--accent);cursor:pointer;font-size:13px;font-weight:500;}
+.link:hover{text-decoration:underline;}
+.link.danger{color:var(--red);}
+.field{height:40px;border:1px solid var(--field);border-radius:8px;padding:0 12px;background:var(--card);outline:none;min-width:0;}
+.field:focus,.btn:focus-visible,.icon-btn:focus-visible,.sec-head:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
+.field.money{font-family:var(--mono);text-align:right;}
+select.field{padding-right:8px;font-weight:600;}
+.icon-btn{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:none;border-radius:7px;background:transparent;color:var(--muted);cursor:pointer;}
+.icon-btn:hover{background:var(--line);color:var(--text);}
+.icon-btn.danger:hover{background:var(--red-soft);color:var(--red);}
+.icon-btn:disabled{visibility:hidden;}
+.muted{color:var(--muted);font-size:13px;}
+
+/* Layout */
+.main{max-width:1360px;margin:0 auto;padding:24px 32px 56px;display:flex;flex-direction:column;gap:20px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);}
+.card-pad{padding:20px;}
+.card h2,.h2{font-size:15px;font-weight:700;}
+.cols{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;}
+.col-main{flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:12px;}
+.col-side{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px;}
+
+/* Month status */
+.status{padding:20px 24px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;}
+.status-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.status-title h1{font-size:24px;font-weight:700;letter-spacing:-.3px;}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap;}
+.pill.open{color:var(--amber-text);background:var(--amber-soft);border:1px solid var(--amber-border);}
+.pill.closed{color:var(--green-text);background:var(--green-soft);border:1px solid #BFE3CF;}
+.steps{list-style:none;display:flex;flex-wrap:wrap;gap:8px;flex:1 1 520px;justify-content:center;}
+.step{display:flex;align-items:center;gap:8px;font-size:13px;padding:8px 12px;border-radius:9px;}
+.step.ok{background:var(--green-soft);color:var(--green-text);}
+.step.no{background:var(--red-soft);color:var(--red-text);}
+.step.no .dot{width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.step.check{background:var(--line);color:var(--text-2);cursor:pointer;}
+.step.check.ok{background:var(--green-soft);color:var(--green-text);}
+.step.check input{width:16px;height:16px;accent-color:var(--green);cursor:pointer;}
+
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;display:flex;flex-direction:column;gap:6px;}
+.kpi .l{font-size:12px;font-weight:500;color:var(--muted);}
+.kpi .v{font-family:var(--mono);font-size:24px;font-weight:500;letter-spacing:-.5px;}
+.kpi.dark{background:var(--text);border-color:var(--text);color:#fff;}
+.kpi.dark .l{color:#B9C6D6;}
+.kpi .v.neg{color:var(--red);} .kpi.dark .v.neg{color:#FF9B8F;}
+
+/* Sections */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.toolbar .h2{margin-right:auto;font-size:16px;}
+.sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.sec-head{width:100%;display:flex;align-items:center;gap:12px;padding:16px 20px;border:none;background:var(--card);text-align:left;cursor:pointer;color:var(--text);}
+.sec-head:hover{background:#FAFBFC;}
+.sec-dot{width:10px;height:10px;border-radius:3px;}
+.sec-name{flex:1;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.sec-count{font-size:12px;color:var(--muted);white-space:nowrap;}
+.sec-total{font-family:var(--mono);font-size:15px;font-weight:500;white-space:nowrap;}
+.sec .chev{color:var(--muted);transition:transform .2s;}
+.sec.collapsed .chev{transform:rotate(180deg);}
+.sec-body{border-top:1px solid #EEF1F5;padding:4px 20px 16px;}
 .sec.collapsed .sec-body{display:none;}
-.chev{display:inline-block;transition:transform .2s;margin-left:8px;color:var(--text-muted);}
-.sec.collapsed .chev{transform:rotate(-90deg);}
-table{width:100%;border-collapse:collapse;}
-td{padding:8px 6px;border-bottom:1px solid var(--border);vertical-align:middle;}
-tr:last-child td{border-bottom:none;}
-td.amt{text-align:right;font-family:var(--font-mono);white-space:nowrap;width:130px;}
-td.act{text-align:right;white-space:nowrap;width:150px;}
-td.note{color:var(--text-muted);font-size:12px;}
-.ibtn{background:none;border:none;color:var(--text-muted);cursor:pointer;padding:3px 6px;border-radius:4px;font-size:12px;}
-.ibtn:hover{color:var(--steel-light);background:var(--navy-light);}
-.ibtn.del:hover{color:var(--red);background:var(--red-pale);}
-.addrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
-.addrow .concept{flex:2;min-width:160px;}
-.addrow .note{flex:2;min-width:120px;}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
-.toast{position:fixed;right:16px;bottom:16px;z-index:999;max-width:min(460px,calc(100vw - 32px));padding:10px 14px;border-radius:12px;font-size:13px;border:1px solid var(--border);background:var(--navy-mid);box-shadow:0 6px 22px rgba(0,0,0,.3);}
+.tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;}
+.tag.payroll{color:var(--purple-text);background:var(--purple-soft);}
+.tag.monthly{color:var(--accent);background:var(--accent-soft);}
+.tag.card{color:var(--muted);background:var(--line);}
+.tag.warn{color:var(--red-text);background:var(--red-soft);}
+.rows{display:flex;flex-direction:column;}
+.r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) 120px 150px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;}
+.r:last-child{border-bottom:none;}
+.r .c{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;}
+.r .n{color:var(--subtle);font-size:12px;overflow:hidden;text-overflow:ellipsis;}
+.r .a{font-family:var(--mono);text-align:right;}
+.r .x{display:flex;justify-content:flex-end;gap:2px;}
+.r.empty{grid-template-columns:1fr;color:var(--muted);font-size:13px;}
+.addform{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:flex-end;}
+.addform label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);}
+.addform .grow{flex:2 1 200px;} .addform .amt{flex:1 1 110px;} .addform .note{flex:2 1 160px;}
+.addform .chk{display:flex;align-items:center;gap:6px;height:40px;font-size:13px;color:var(--text-2);}
+.sec-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;}
+.payroll-note{margin-top:10px;font-size:13px;color:var(--muted);background:var(--line);border-radius:8px;padding:10px 12px;}
+
+/* Side cards */
+.split-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.bar{display:flex;height:12px;border-radius:999px;overflow:hidden;gap:2px;background:var(--line);}
+.legend{display:flex;flex-direction:column;gap:8px;font-size:13px;}
+.legend div{display:flex;justify-content:space-between;gap:12px;align-items:center;}
+.legend span.k{display:flex;align-items:center;gap:8px;}
+.hist{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.hist li{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--text-2);}
+.hist li small{font-size:12px;color:var(--subtle);}
+
+/* Toast, modal, blocker */
+.toast{position:fixed;right:16px;bottom:16px;z-index:999;max-width:min(460px,calc(100vw - 32px));padding:10px 14px;border-radius:12px;font-size:13px;border:1px solid var(--border);background:var(--card);box-shadow:0 8px 24px rgba(15,26,42,.12);}
 .toast:empty{display:none;}
-.toast.ok{color:var(--green);border-color:rgba(46,204,113,.5);}
+.toast.ok{color:var(--green-text);border-color:#BFE3CF;background:var(--green-soft);}
 .toast.err{background:var(--red);color:#fff;border-color:var(--red);font-weight:600;}
-.overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px;}
-.modal{width:100%;max-width:860px;max-height:90vh;overflow:auto;background:var(--navy-mid);border:1px solid var(--border-bright);border-radius:14px;padding:22px 24px;}
-.modal h3{font-family:var(--font-display);letter-spacing:1.5px;font-size:22px;font-weight:400;margin-bottom:6px;}
-.modal textarea{width:100%;min-height:180px;background:var(--navy);border:1px solid var(--border);border-radius:8px;padding:10px;font-family:var(--font-mono);font-size:12px;}
-.modal .actions{display:flex;justify-content:flex-end;gap:10px;margin-top:14px;}
-.blocker{max-width:520px;margin:14vh auto;padding:28px;border:1px solid var(--border);border-radius:14px;background:var(--navy-mid);text-align:center;}
-.blocker h2{font-family:var(--font-display);letter-spacing:1.5px;font-weight:400;margin-bottom:10px;}
-.blocker p{color:var(--text-muted);margin-bottom:18px;line-height:1.5;}
-.hist li{list-style:none;font-size:12px;color:var(--text-muted);padding:4px 0;border-bottom:1px solid var(--border);}
-.closed-note{color:var(--green);font-size:13px;}
+.toast.err .link{color:#fff;margin-left:8px;text-decoration:underline;}
+.overlay{position:fixed;inset:0;z-index:200;background:rgba(15,26,42,.45);display:flex;align-items:center;justify-content:center;padding:20px;}
+.modal{width:100%;max-width:860px;max-height:90vh;overflow:auto;background:var(--card);border-radius:16px;padding:24px;box-shadow:0 20px 50px rgba(15,26,42,.25);}
+.modal h3{font-size:20px;font-weight:700;margin-bottom:6px;}
+.modal textarea{width:100%;min-height:180px;border:1px solid var(--field);border-radius:10px;padding:12px;font-family:var(--mono);font-size:12px;outline:none;}
+.modal .actions{display:flex;justify-content:flex-end;gap:10px;margin-top:14px;align-items:center;}
+.review{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px;}
+.review th{text-align:left;font-size:12px;font-weight:500;color:var(--muted);padding:8px 6px;border-bottom:1px solid var(--border);}
+.review td{padding:6px;border-bottom:1px solid var(--line);}
+.review td.a{font-family:var(--mono);text-align:right;white-space:nowrap;}
+.blocker{max-width:520px;margin:14vh auto;padding:32px;border:1px solid var(--border);border-radius:16px;background:var(--card);text-align:center;}
+.blocker h2{font-size:20px;margin-bottom:10px;}
+.blocker p{color:var(--muted);margin-bottom:18px;}
+
 @media (max-width:760px){
-  .main{padding:14px;}
-  .grid2{grid-template-columns:1fr;}
-  td.note{display:none;}
-  .header{padding:10px 14px;}
+  .topbar{padding:10px 16px;position:static;}
+  .main{padding:16px;}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .kpi{padding:14px;}
+  .kpi .v{font-size:18px;}
+  .kpi.dark{grid-column:1 / -1;}
+  .r{grid-template-columns:minmax(0,1fr) auto;}
+  .r .n{grid-column:1 / -1;order:3;}
+  .r .x{grid-column:1 / -1;}
+  .steps{justify-content:flex-start;}
 }
-@media print{.header,.toolbar,.act,.addrow,.toast,#checklist-card button{display:none !important;}}
+@media print{.topbar,.toolbar,.r .x,.addform,.toast,.status .btn,.col-side .hist{display:none !important;}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.115.0/dist/umd/supabase.js"></script>
 <script src="/scripts/ss-auth.js"></script>
@@ -127,40 +189,48 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WHG7DNVZ"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<div class="header">
-  <div class="logo">STRONG STANDARD <span>Monthly P&amp;L</span></div>
-  <div class="header-right">
-    <select class="month" id="month-select" onchange="loadMonth(this.value)" aria-label="Month"></select>
-    <a class="hbtn" href="/tools/payroll/">← Payroll</a>
-    <a class="hbtn" href="https://docs.google.com/spreadsheets/d/133Md4lY1fZeNCNQ5PGLy62y4NbZsObmXvvtrzBvXgJo/edit" target="_blank" rel="noopener">📊 Payroll Sheet</a>
-    <button class="hbtn" type="button" onclick="toggleTheme()" id="theme-btn">☀️ Light</button>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">SS</div>
+    <div class="brand-name"><b>Monthly P&amp;L</b><span>Strong Standard</span></div>
   </div>
-</div>
-
-<div class="main" id="app" style="display:none">
-  <div class="card" id="checklist-card"></div>
-
-  <div class="grid2">
-    <div class="card" id="income-card"></div>
-    <div class="card" id="summary-card"></div>
+  <nav class="tool-nav" aria-label="Tools">
+    <a href="/tools/payroll/">Payroll</a>
+    <a href="/tools/pnl/" aria-current="page">P&amp;L</a>
+  </nav>
+  <div class="top-actions">
+    <label for="month-select">Month</label>
+    <select class="field" id="month-select" onchange="loadMonth(this.value)"></select>
+    <a class="btn" href="https://docs.google.com/spreadsheets/d/133Md4lY1fZeNCNQ5PGLy62y4NbZsObmXvvtrzBvXgJo/edit" target="_blank" rel="noopener">Open Sheet</a>
+    <button class="btn" type="button" onclick="syncSheet()" id="sync-btn"></button>
   </div>
+</header>
 
-  <div class="toolbar" id="toolbar"></div>
-  <div id="sections"></div>
-
-  <div class="card">
-    <h2>Recent changes</h2>
-    <ul class="hist" id="history"></ul>
+<main class="main" id="app" style="display:none">
+  <section class="card status" id="status" aria-label="Month status"></section>
+  <section class="kpis" id="kpis" aria-label="Summary"></section>
+  <div class="cols">
+    <section class="col-main" aria-label="Expenses">
+      <div class="toolbar" id="toolbar"></div>
+      <div id="sections" style="display:flex;flex-direction:column;gap:12px"></div>
+    </section>
+    <aside class="col-side">
+      <section class="card card-pad" id="income-card" aria-label="Income"></section>
+      <section class="card card-pad" id="breakdown" aria-label="Where the money went"></section>
+      <section class="card card-pad" aria-label="Recent changes">
+        <h2 style="margin-bottom:12px">Recent changes</h2>
+        <ul class="hist" id="history"></ul>
+      </section>
+    </aside>
   </div>
-</div>
+</main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 // ── STATE ─────────────────────────────────────────────────────
 let D=null;               // last GET /api/pnl response
 let busy=false;
-const collapsed=new Set();
-const NEW_ID='__new';
+const opened=new Set();   // sections the admin opened (all start closed)
 
 // ── HELPERS ───────────────────────────────────────────────────
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -168,15 +238,21 @@ const money=v=>{ if(v===null||v===undefined||v==='') return '-'; const n=Number(
 const parseMoney=v=>{ const s=String(v??'').trim(); if(!s) return NaN; const neg=/^\(.*\)$/.test(s)||/^-/.test(s.replace(/\$/,'')); const n=parseFloat(s.replace(/[()$,\s-]/g,'')); return isNaN(n)?NaN:(neg?-n:n); };
 const when=iso=>{ const d=new Date(iso); return isNaN(d)?'':d.toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}); };
 function toast(msg,kind='ok',ms=3500){ const t=document.getElementById('toast'); t.className='toast '+kind; t.innerHTML=msg; clearTimeout(toast._t); if(ms) toast._t=setTimeout(()=>{ t.innerHTML=''; },ms); }
-function showError(e){ toast('⚠ '+esc(e&&e.message||e||'Something went wrong')+' <button class="link" style="color:#fff;margin-left:8px" onclick="document.getElementById(\'toast\').innerHTML=\'\'">Dismiss</button>','err',0); }
+function showError(e){ toast('Not saved: '+esc(e&&e.message||e||'Something went wrong')+' <button class="link" onclick="document.getElementById(\'toast\').innerHTML=\'\'">Dismiss</button>','err',0); }
 const isClosed=()=>D&&D.month.status==='closed';
 const manualSections=()=>D.sections.filter(s=>!s.auto); // payroll sections only fill from approved slips
 function monthLabel(p){ const [y,m]=p.split('-').map(Number); return new Date(Date.UTC(y,m-1,1)).toLocaleString('en-US',{month:'long',year:'numeric',timeZone:'UTC'}); }
-
-// ── THEME (personal preference, stays in this browser) ───────
-function applyTheme(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('theme-btn').textContent=t==='light'?'🌙 Dark':'☀️ Light'; }
-function toggleTheme(){ const t=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light'; applyTheme(t); try{ localStorage.setItem('ss_theme',t); }catch(e){} }
-try{ const t=localStorage.getItem('ss_theme'); if(t) applyTheme(t); }catch(e){}
+const SECTION_COLORS={'Software':'#C27BA0','Services/Employees':'#6FA8DC','Contractors':'#434343','Sales Personnel':'#6AA84F','Coaches Payroll':'#E8C547','Merch New Clients':'#38761D','Client Giveaway':'#674EA7','Additional Expenses':'#1D364B','Travel':'#134F5C','Ad Spend':'#E69138'};
+const secColor=n=>SECTION_COLORS[n]||'#9AA8B9';
+const ICON={
+  up:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>',
+  down:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+  edit:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  del:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+  check:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+  chev:'<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>',
+  cloud:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 18a5 5 0 0 0-1-9.9A7 7 0 0 0 3 10.5 4.5 4.5 0 0 0 6.5 18Z"/><path d="m9 13 3-3 3 3"/><path d="M12 10v8"/></svg>',
+};
 
 // ── API ───────────────────────────────────────────────────────
 async function api(body){
@@ -189,7 +265,7 @@ async function act(body,okMsg){
   try{
     const r=await api(body);
     await loadMonth(D.period,true);
-    toast(typeof okMsg==='function'?okMsg(r):(okMsg||'✓ Saved'));
+    toast(typeof okMsg==='function'?okMsg(r):(okMsg||'Saved'));
     return r||true;
   }catch(e){ showError(e); return false; }
   finally{ busy=false; }
@@ -211,73 +287,65 @@ async function loadMonth(period,quiet){
 function block(title,msg,notAdmin){
   document.getElementById('app').style.display='none';
   const b=document.createElement('div'); b.className='blocker';
-  b.innerHTML=`<h2>${esc(title)}</h2><p>${esc(msg)}</p>`+(notAdmin?'<button class="btn ghost" onclick="ssAuth.signOut()">Sign in with another account</button>':'<button class="btn" onclick="location.reload()">Try again</button>');
+  b.innerHTML=`<h2>${esc(title)}</h2><p>${esc(msg)}</p>`+(notAdmin?'<button class="btn" onclick="ssAuth.signOut()">Sign in with another account</button>':'<button class="btn primary" onclick="location.reload()">Try again</button>');
   document.body.appendChild(b); toast('');
 }
 
 // ── RENDER ────────────────────────────────────────────────────
 function render(){
-  document.getElementById('app').style.display='block';
+  document.getElementById('app').style.display='flex';
   const sel=document.getElementById('month-select');
   const opts=new Set(D.periods);
   // Offer the next month too, so a new month can be started.
   const last=[...opts].sort().pop(); if(last){ const [y,m]=last.split('-').map(Number); const n=new Date(Date.UTC(y,m,1)); opts.add(`${n.getUTCFullYear()}-${String(n.getUTCMonth()+1).padStart(2,'0')}`); }
   sel.innerHTML=[...opts].sort().reverse().map(p=>`<option value="${p}" ${p===D.period?'selected':''}>${monthLabel(p)}</option>`).join('');
   document.title=`${D.label} P&L | Strong Standard`;
-  renderChecklist(); renderIncome(); renderSummary(); renderToolbar(); renderSections(); renderHistory();
+  document.getElementById('sync-btn').innerHTML=ICON.cloud+' Sync to Sheet';
+  renderStatus(); renderKpis(); renderToolbar(); renderSections(); renderIncome(); renderBreakdown(); renderHistory();
 }
 
-function renderChecklist(){
-  const el=document.getElementById('checklist-card'), m=D.month;
+function renderStatus(){
+  const el=document.getElementById('status'), m=D.month;
   if(isClosed()){
-    el.innerHTML=`<div class="row" style="justify-content:space-between"><div><h2 style="margin:0">${esc(D.label)} <span class="badge closed">Closed</span></h2>
-      <div class="closed-note" style="margin-top:6px">Final. Closed by ${esc(m.closed_by)} on ${esc(when(m.closed_at))}. Payroll lines are frozen.</div></div>
-      <button class="btn ghost" onclick="reopenMonth()">Reopen month</button></div>`;
+    el.innerHTML=`<div style="display:flex;flex-direction:column;gap:6px">
+        <div class="status-title"><h1>${esc(D.label)}</h1><span class="pill closed">${ICON.check} Closed, final</span></div>
+        <span class="muted">Closed by ${esc(m.closed_by)} on ${esc(when(m.closed_at))}. Payroll lines are frozen.</span></div>
+      <button class="btn lg" onclick="reopenMonth()">Reopen month</button>`;
     return;
   }
   const c=D.checklist||{items:[],canClose:false};
-  el.innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-start">
-      <div><h2 style="margin:0">${esc(D.label)} <span class="badge open">Open, not final</span></h2>
-      <div class="muted" style="margin-top:4px">The month can be closed only when everything below is green.</div></div>
-      <button class="btn green" ${c.canClose?'':'disabled'} onclick="closeMonth()" title="${c.canClose?'Close and freeze this month':'Finish the checklist first'}">✓ Close month</button></div>
-    <ul class="check">${c.items.map(i=>`<li class="${i.ok?'ok':'no'}"><span class="ic">${i.ok?'✓':'!'}</span><span>${esc(i.label)}${i.key==='slips'&&!i.ok?' <a class="link" href="/tools/payroll/">Open Payroll</a>':''}</span></li>`).join('')}</ul>
-    <label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" ${m.charges_confirmed?'checked':''} onchange="confirmCharges(this)"> <b>All charges are complete and correct. There won't be any more for ${esc(D.label)}.</b></label>`;
+  const done=c.items.filter(i=>i.ok).length;
+  const step=i=>{
+    if(i.key==='confirmed') return `<li><label class="step check ${i.ok?'ok':''}"><input type="checkbox" ${m.charges_confirmed?'checked':''} onchange="confirmCharges(this)"> All charges complete and correct</label></li>`;
+    if(i.ok) return `<li class="step ok">${ICON.check} ${i.key==='slips'?'All slips approved':esc(i.label)}</li>`;
+    if(i.key==='slips'){
+      const p=i.pending||[];
+      return `<li class="step no"><span class="dot">${p.length||'!'}</span> ${p.length?`Slips missing: ${esc(p.map(x=>x.person).join(', '))}`:esc(i.label)} <a href="/tools/payroll/" style="color:inherit;font-weight:600">Open Payroll</a></li>`;
+    }
+    return `<li class="step no"><span class="dot">!</span> ${esc(i.label)}</li>`;
+  };
+  el.innerHTML=`<div style="display:flex;flex-direction:column;gap:6px">
+      <div class="status-title"><h1>${esc(D.label)}</h1><span class="pill open">Open, not final</span></div>
+      <span class="muted">${done} of ${c.items.length} steps done before you can close the month</span></div>
+    <ol class="steps">${c.items.map(step).join('')}</ol>
+    <button class="btn success lg" ${c.canClose?'':'disabled'} onclick="closeMonth()" title="${c.canClose?'Close and freeze this month':'Finish the steps first'}">Close month</button>`;
 }
 
-function renderIncome(){
-  const m=D.month, dis=isClosed()?'disabled':'';
-  document.getElementById('income-card').innerHTML=`<h2>Income</h2>
-    <div class="muted" style="margin-bottom:6px">Net Earnings (pre expenses), from Stripe</div>
-    <div class="row"><input class="input money" style="width:180px" id="net-input" ${dis} value="${m.net_earnings===null?'':esc(money(m.net_earnings))}" placeholder="$0.00" onkeydown="if(event.key==='Enter')this.blur()" onchange="saveNet(this.value)"></div>
-    <div class="muted" style="margin:14px 0 6px">Split of the net earnings (must add up to 100%)</div>
-    <div id="split-rows">${m.split.map((s,i)=>`<div class="row" style="margin-bottom:6px">
-      <input class="input" style="width:150px" data-split-name="${i}" ${dis} value="${esc(s.name)}">
-      <input class="input money" style="width:80px" data-split-pct="${i}" ${dis} value="${esc(s.pct)}"> %
-      ${isClosed()?'':`<button class="ibtn del" onclick="removeSplit(${i})" title="Remove">✕</button>`}</div>`).join('')}</div>
-    ${isClosed()?'':`<div class="row" style="margin-top:6px"><button class="link" onclick="addSplit()">+ Add person</button><button class="btn ghost" onclick="saveSplit()">Save split</button></div>`}`;
-}
-
-function renderSummary(){
+function renderKpis(){
   const t=D.totals;
-  document.getElementById('summary-card').innerHTML=`<h2>${esc(D.label)} P&amp;L</h2>
-    <div class="kpis">
-      <div class="kpi"><div class="l">Net Earnings</div><div class="v">${money(t.net)}</div></div>
-      <div class="kpi"><div class="l">Total Expenses</div><div class="v">${money(t.expenses)}</div></div>
-      <div class="kpi"><div class="l">Net for the month</div><div class="v ${t.netForMonth<0?'neg':''}">${money(t.netForMonth)}</div></div>
-      ${t.shares.map(s=>`<div class="kpi"><div class="l">${esc(s.name)} (${esc(s.pct)}%)</div><div class="v">${money(s.amount)}</div></div>`).join('')}
-    </div>
-    <table style="margin-top:12px">${D.sections.filter(s=>t.bySection[s.name]).map(s=>`<tr><td>${esc(s.name)}</td><td class="amt">${money(t.bySection[s.name])}</td></tr>`).join('')}
-    <tr><td><b>Total</b></td><td class="amt"><b>${money(t.expenses)}</b></td></tr></table>`;
+  const k=(label,val,cls='')=>`<div class="kpi ${cls}"><span class="l">${label}</span><span class="v ${Number(val)<0?'neg':''}">${money(val)}</span></div>`;
+  document.getElementById('kpis').innerHTML=
+    k('Net Earnings (Stripe)',t.net)+k('Total Expenses',t.expenses)+k('Net for the month',t.netForMonth,'dark')+
+    t.shares.map(s=>k(`${esc(s.name)} · ${esc(s.pct)}%`,s.amount)).join('');
 }
 
 function renderToolbar(){
   const dis=isClosed()?'disabled':'';
-  document.getElementById('toolbar').innerHTML=`
-    <button class="btn" ${dis} onclick="openPaste()">📋 Paste card statement</button>
-    <button class="btn ghost" ${dis} onclick="copyLastMonth()">↻ Copy monthly charges from last month</button>
-    <button class="btn ghost" ${dis} onclick="addSection()">+ New section</button>
-    <button class="btn ghost" onclick="syncSheet()">☁ Sync to Google Sheet</button>
-    <button class="btn ghost" onclick="toggleAll()">Expand / collapse all</button>`;
+  document.getElementById('toolbar').innerHTML=`<h2 class="h2">Expenses</h2>
+    <button class="btn primary" ${dis} onclick="openPaste()">Paste card statement</button>
+    <button class="btn" ${dis} onclick="copyLastMonth()">Copy monthly charges</button>
+    <button class="btn" ${dis} onclick="addSection()">New section</button>
+    <button class="btn" onclick="toggleAll()">${D.sections.every(s=>opened.has(s.name))?'Collapse all':'Expand all'}</button>`;
 }
 
 let editing=null; // charge id being edited
@@ -287,117 +355,157 @@ function renderSections(){
     const auto=s.auto?(D.payroll[s.auto]||[]):[];
     const rows=D.charges.filter(c=>c.section===s.name);
     const total=D.totals.bySection[s.name]||0;
-    const autoRows=auto.map(l=>`<tr><td>${esc(l.concept)} <span class="badge src payroll">Payroll</span></td><td class="note">${esc(l.note)}</td><td class="amt">${money(l.amount)}</td><td class="act"></td></tr>`).join('');
-    const manualRows=rows.map((c,i)=>editing===c.id?editRow(c):`<tr>
-      <td>${esc(c.concept)} ${c.recurring?'<span class="badge src monthly">Monthly</span>':''} ${c.source==='statement'?'<span class="badge src">Card</span>':''}${s.auto?' <span class="badge src" style="color:var(--red)">Move to another section</span>':''}</td>
-      <td class="note">${esc(c.note)}</td><td class="amt">${money(c.amount)}</td>
-      <td class="act">${closed?'':`<button class="ibtn" ${i===0?'disabled style="visibility:hidden"':''} onclick="moveCharge('${c.id}','up')" title="Move up">↑</button><button class="ibtn" ${i===rows.length-1?'disabled style="visibility:hidden"':''} onclick="moveCharge('${c.id}','down')" title="Move down">↓</button><button class="ibtn" onclick="startEdit('${c.id}')">✎ Edit</button><button class="ibtn del" onclick="deleteCharge('${c.id}')" title="Delete">✕</button>`}</td></tr>`).join('');
-    const empty=!autoRows&&!manualRows?`<tr><td class="muted" colspan="4">${s.auto?'No approved slips in this section yet.':'No charges yet.'}</td></tr>`:'';
-    return `<div class="sec ${collapsed.has(s.name)?'collapsed':''}" data-sec="${esc(s.name)}">
-      <div class="sec-head" onclick="toggleSec(this.parentNode.dataset.sec)"><span class="t">${esc(s.name)}${s.auto?' <span class="badge src payroll">fills from Payroll</span>':''}</span>
-        <span><span class="tot">${money(total)}</span><span class="chev">▾</span></span></div>
-      <div class="sec-body"><table>${autoRows}${manualRows}${empty}</table>
-      ${closed?'':s.auto?`<div class="muted" style="margin-top:8px">Fills itself from approved slips in the Payroll. Extra payments go in the person's slip (Custom Items).</div>`:`<div class="addrow" data-add="${esc(s.name)}">
-        <input class="input concept" placeholder="Concept" onkeydown="if(event.key==='Enter')addCharge(this)">
-        <input class="input money" placeholder="$0.00" onkeydown="if(event.key==='Enter')addCharge(this)">
-        <input class="input note" placeholder="Note (optional)" onkeydown="if(event.key==='Enter')addCharge(this)">
-        <label class="muted row" style="gap:4px"><input type="checkbox"> Monthly</label>
-        <button class="btn ghost" onclick="addCharge(this)">+ Add</button>
-        <button class="link" style="margin-left:auto" onclick="deleteSection('${esc(s.name).replace(/'/g,'&#39;')}')">Delete section</button></div>`}
-      </div></div>`;
+    const n=auto.length+rows.length;
+    const count=s.auto?`${n} ${n===1?'person':'people'}`:`${n} charge${n===1?'':'s'}`;
+    const autoRows=auto.map(l=>`<div class="r"><span class="c">${esc(l.concept)}</span><span class="n">${esc(l.note)}</span><span class="a">${money(l.amount)}</span><span class="x"></span></div>`).join('');
+    const manualRows=rows.map((c,i)=>editing===c.id?editRow(c):`<div class="r">
+      <span class="c">${esc(c.concept)} ${c.recurring?'<span class="tag monthly">Monthly</span>':''}${c.source==='statement'?'<span class="tag card">Card</span>':''}${s.auto?'<span class="tag warn">Move to another section</span>':''}</span>
+      <span class="n" title="${esc(c.note)}">${esc(c.note)}</span><span class="a">${money(c.amount)}</span>
+      <span class="x">${closed?'':`<button class="icon-btn" ${i===0?'disabled':''} onclick="moveCharge('${c.id}','up')" aria-label="Move ${esc(c.concept)} up">${ICON.up}</button><button class="icon-btn" ${i===rows.length-1?'disabled':''} onclick="moveCharge('${c.id}','down')" aria-label="Move ${esc(c.concept)} down">${ICON.down}</button><button class="icon-btn" onclick="startEdit('${c.id}')" aria-label="Edit ${esc(c.concept)}">${ICON.edit}</button><button class="icon-btn danger" onclick="deleteCharge('${c.id}')" aria-label="Delete ${esc(c.concept)}">${ICON.del}</button>`}</span></div>`).join('');
+    const empty=!autoRows&&!manualRows?`<div class="r empty">${s.auto?'No approved slips in this section yet.':'No charges yet.'}</div>`:'';
+    const isOpen=opened.has(s.name)||rows.some(c=>c.id===editing);
+    return `<article class="sec ${isOpen?'':'collapsed'}" data-sec="${esc(s.name)}">
+      <button type="button" class="sec-head" aria-expanded="${isOpen}" onclick="toggleSec(this.parentNode.dataset.sec)">
+        <span class="sec-dot" style="background:${secColor(s.name)}"></span>
+        <span class="sec-name">${esc(s.name)}${s.auto?'<span class="tag payroll">From Payroll</span>':''}</span>
+        <span class="sec-count">${count}</span>
+        <span class="sec-total">${money(total)}</span>${ICON.chev}
+      </button>
+      <div class="sec-body"><div class="rows">${autoRows}${manualRows}${empty}</div>
+      ${closed?'':s.auto?`<div class="payroll-note">Fills itself from approved slips in the Payroll. Extra payments go in the person's slip (Custom Items).</div>`:`<form class="addform" data-add="${esc(s.name)}" onsubmit="event.preventDefault();addCharge(this)">
+        <label class="f grow">Concept<input class="field concept" placeholder="e.g. Notion"></label>
+        <label class="f amt">Amount<input class="field money" placeholder="$0.00"></label>
+        <label class="f note">Note (optional)<input class="field note-in"></label>
+        <label class="chk"><input type="checkbox"> Monthly</label>
+        <button class="btn outline" type="submit">Add charge</button>
+      </form>
+      <div class="sec-foot"><span></span><button class="link danger" type="button" onclick="deleteSection('${esc(s.name).replace(/'/g,'&#39;')}')">Delete section</button></div>`}
+      </div></article>`;
   }).join('');
   document.getElementById('sections').innerHTML=out;
   if(editing){ const i=document.getElementById('edit-concept'); if(i) i.focus(); }
 }
 function editRow(c){
-  return `<tr><td colspan="4"><div class="addrow" style="margin:0">
-    <select class="input" id="edit-section">${D.sections.find(s=>s.name===c.section&&s.auto)?'<option value="" selected>Choose a section…</option>':''}${manualSections().map(s=>`<option ${s.name===c.section?'selected':''}>${esc(s.name)}</option>`).join('')}</select>
-    <input class="input concept" id="edit-concept" value="${esc(c.concept)}" onkeydown="editKey(event,'${c.id}')">
-    <input class="input money" id="edit-amount" value="${esc(money(c.amount))}" onkeydown="editKey(event,'${c.id}')">
-    <input class="input note" id="edit-note" value="${esc(c.note)}" placeholder="Note" onkeydown="editKey(event,'${c.id}')">
-    <label class="muted row" style="gap:4px"><input type="checkbox" id="edit-recurring" ${c.recurring?'checked':''}> Monthly</label>
-    <button class="btn green" onclick="saveEdit('${c.id}')">✓ Save</button><button class="btn ghost" onclick="cancelEdit()">Cancel</button></div></td></tr>`;
+  return `<form class="addform" style="margin:6px 0;padding:12px;background:var(--line);border-radius:10px" onsubmit="event.preventDefault();saveEdit('${c.id}')">
+    <label class="f grow">Section<select class="field" id="edit-section">${D.sections.find(s=>s.name===c.section&&s.auto)?'<option value="" selected>Choose a section…</option>':''}${manualSections().map(s=>`<option ${s.name===c.section?'selected':''}>${esc(s.name)}</option>`).join('')}</select></label>
+    <label class="f grow">Concept<input class="field" id="edit-concept" value="${esc(c.concept)}" onkeydown="if(event.key==='Escape')cancelEdit()"></label>
+    <label class="f amt">Amount<input class="field money" id="edit-amount" value="${esc(money(c.amount))}" onkeydown="if(event.key==='Escape')cancelEdit()"></label>
+    <label class="f note">Note<input class="field" id="edit-note" value="${esc(c.note)}" onkeydown="if(event.key==='Escape')cancelEdit()"></label>
+    <label class="chk"><input type="checkbox" id="edit-recurring" ${c.recurring?'checked':''}> Monthly</label>
+    <button class="btn success" type="submit">Save</button><button class="btn" type="button" onclick="cancelEdit()">Cancel</button></form>`;
 }
+
+function renderIncome(){
+  const m=D.month, dis=isClosed()?'disabled':'';
+  document.getElementById('income-card').innerHTML=`<h2 style="margin-bottom:12px">Income</h2>
+    <label class="f" style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)">Net Earnings (pre expenses), from Stripe
+      <input class="field money" id="net-input" ${dis} value="${m.net_earnings===null?'':esc(money(m.net_earnings))}" placeholder="$0.00" onkeydown="if(event.key==='Enter')this.blur()" onchange="saveNet(this.value)"></label>
+    <div style="margin:16px 0 8px;font-size:12px;color:var(--muted)">Split of the net (must add up to 100%)</div>
+    <div id="split-rows">${m.split.map((s,i)=>`<div class="split-row">
+      <input class="field" style="flex:1" aria-label="Name" data-split-name="${i}" ${dis} value="${esc(s.name)}">
+      <input class="field money" style="width:72px" aria-label="Percent" data-split-pct="${i}" ${dis} value="${esc(s.pct)}"><span class="muted">%</span>
+      ${isClosed()?'':`<button class="icon-btn danger" onclick="removeSplit(${i})" aria-label="Remove ${esc(s.name)}">${ICON.del}</button>`}</div>`).join('')}</div>
+    ${isClosed()?'':`<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><button class="link" onclick="addSplit()">+ Add person</button><button class="btn" onclick="saveSplit()">Save split</button></div>`}`;
+}
+
+function renderBreakdown(){
+  const t=D.totals, total=t.expenses||0;
+  const parts=D.sections.map(s=>({name:s.name,v:t.bySection[s.name]||0})).filter(p=>p.v>0).sort((a,b)=>b.v-a.v);
+  const pct=v=>total?Math.round(v/total*100):0;
+  const top=parts.slice(0,4), rest=parts.slice(4).reduce((a,p)=>a+p.v,0);
+  document.getElementById('breakdown').innerHTML=`<h2 style="margin-bottom:14px">Where the money went</h2>
+    <div class="bar" role="img" aria-label="Share of expenses by section">${parts.map(p=>`<span style="flex:${p.v};background:${secColor(p.name)}" title="${esc(p.name)}: ${money(p.v)}"></span>`).join('')}</div>
+    <div class="legend" style="margin-top:14px">${top.map(p=>`<div><span class="k"><span class="sec-dot" style="background:${secColor(p.name)}"></span>${esc(p.name)}</span><span class="num" style="color:var(--text-2)">${pct(p.v)}%</span></div>`).join('')}
+      ${rest?`<div><span class="k"><span class="sec-dot" style="background:#9AA8B9"></span>Everything else</span><span class="num" style="color:var(--text-2)">${pct(rest)}%</span></div>`:''}</div>`;
+}
+
 function renderHistory(){
-  const names={set_month:'Updated income / checklist',add_charges:'Added charges',update_charge:'Edited a charge',delete_charge:'Deleted a charge',copy_last_month:'Copied monthly charges',close_month:'Closed the month',reopen_month:'Reopened the month',sync_sheet:'Synced to Google Sheet'};
+  const names={set_month:'Updated income or checklist',add_charges:'Added charges',update_charge:'Edited a charge',delete_charge:'Deleted a charge',copy_last_month:'Copied monthly charges',close_month:'Closed the month',reopen_month:'Reopened the month',sync_sheet:'Synced to Google Sheet'};
   const el=document.getElementById('history');
-  el.innerHTML=(D.history||[]).map(h=>{
+  el.innerHTML=(D.history||[]).slice(0,8).map(h=>{
     const d=h.detail||{};
-    const extra=h.action==='add_charges'?` (${d.count}, ${money(d.total)})`:h.action==='delete_charge'?`: ${esc(d.concept)} ${money(d.amount)}`:h.action==='update_charge'&&d.after?`: ${esc(d.after.concept)} ${money(d.after.amount)}`:h.action==='sync_sheet'?`: tab "${esc(d.tab)}"`:h.action==='copy_last_month'?` (${d.count})`:'';
-    return `<li>${esc(when(h.changed_at))} · ${esc(h.changed_by)} · ${esc(names[h.action]||h.action)}${extra}</li>`;
-  }).join('')||'<li>No changes yet.</li>';
+    const extra=h.action==='add_charges'?` (${d.count}, ${money(d.total)})`:h.action==='delete_charge'?`: ${esc(d.concept)} ${money(d.amount)}`:h.action==='update_charge'&&d.after?`: ${esc(d.after.concept)} ${money(d.after.amount)}`:h.action==='copy_last_month'?` (${d.count})`:'';
+    const who=String(h.changed_by||'').split('@')[0];
+    return `<li><span>${esc(names[h.action]||h.action)}${extra}</span><small>${esc(when(h.changed_at))} · ${esc(who)}</small></li>`;
+  }).join('')||'<li class="muted">No changes yet.</li>';
 }
 
 // ── ACTIONS ───────────────────────────────────────────────────
-function toggleSec(name){ collapsed.has(name)?collapsed.delete(name):collapsed.add(name); document.querySelector(`.sec[data-sec="${CSS.escape(name)}"]`)?.classList.toggle('collapsed'); }
-function toggleAll(){ const all=D.sections.every(s=>collapsed.has(s.name)); D.sections.forEach(s=>all?collapsed.delete(s.name):collapsed.add(s.name)); renderSections(); }
+function toggleSec(name){
+  opened.has(name)?opened.delete(name):opened.add(name);
+  const el=document.querySelector(`.sec[data-sec="${CSS.escape(name)}"]`);
+  if(el){ el.classList.toggle('collapsed',!opened.has(name)); el.querySelector('.sec-head').setAttribute('aria-expanded',opened.has(name)); }
+  renderToolbar();
+}
+function toggleAll(){ const all=D.sections.every(s=>opened.has(s.name)); D.sections.forEach(s=>all?opened.delete(s.name):opened.add(s.name)); renderSections(); renderToolbar(); }
 
-async function addCharge(el){
-  const row=el.closest('.addrow'), section=row.dataset.add;
-  const [concept,amount,note]=[...row.querySelectorAll('input.input')].map(i=>i.value.trim());
-  const recurring=row.querySelector('input[type=checkbox]').checked;
+async function addCharge(form){
+  const section=form.dataset.add;
+  const concept=form.querySelector('.concept').value.trim(), amount=form.querySelector('.money').value.trim(), note=form.querySelector('.note-in').value.trim();
+  const recurring=form.querySelector('input[type=checkbox]').checked;
   const a=parseMoney(amount);
   if(!concept){ showError('Enter a concept.'); return; }
   if(isNaN(a)){ showError('Enter a valid amount.'); return; }
-  await act({action:'add_charges',period:D.period,source:'manual',charges:[{section,concept,amount:a,note,recurring}]},'✓ Charge added');
+  opened.add(section);
+  await act({action:'add_charges',period:D.period,source:'manual',charges:[{section,concept,amount:a,note,recurring}]},'Charge added');
   // keep focus on the same section's concept box for fast entry
-  document.querySelector(`.addrow[data-add="${CSS.escape(section)}"] input.concept`)?.focus();
+  document.querySelector(`.addform[data-add="${CSS.escape(section)}"] .concept`)?.focus();
 }
 function startEdit(id){ editing=id; renderSections(); }
 function cancelEdit(){ editing=null; renderSections(); }
-function editKey(e,id){ if(e.key==='Enter') saveEdit(id); if(e.key==='Escape') cancelEdit(); }
 async function saveEdit(id){
   if(!document.getElementById('edit-section').value){ showError('Choose a section for this charge.'); return; }
   const amount=parseMoney(document.getElementById('edit-amount').value);
   if(isNaN(amount)){ showError('Enter a valid amount.'); return; }
-  const body={action:'update_charge',period:D.period,id,section:document.getElementById('edit-section').value,concept:document.getElementById('edit-concept').value,amount,note:document.getElementById('edit-note').value,recurring:document.getElementById('edit-recurring').checked};
-  editing=null;
-  if(!await act(body,'✓ Charge updated')){ editing=id; renderSections(); }
+  const section=document.getElementById('edit-section').value;
+  const body={action:'update_charge',period:D.period,id,section,concept:document.getElementById('edit-concept').value,amount,note:document.getElementById('edit-note').value,recurring:document.getElementById('edit-recurring').checked};
+  editing=null; opened.add(section);
+  if(!await act(body,'Charge updated')){ editing=id; renderSections(); }
 }
-async function moveCharge(id,dir){ await act({action:'move_charge',period:D.period,id,dir},'✓ Moved'); }
+async function moveCharge(id,dir){ await act({action:'move_charge',period:D.period,id,dir},'Moved'); }
 async function deleteCharge(id){
   const c=D.charges.find(x=>x.id===id); if(!c) return;
   if(!confirm(`Delete "${c.concept}" (${money(c.amount)})?`)) return;
-  await act({action:'delete_charge',period:D.period,id},'✓ Charge deleted');
+  await act({action:'delete_charge',period:D.period,id},'Charge deleted');
 }
 async function saveNet(v){
   const n=v.trim()===''?null:parseMoney(v);
   if(n!==null&&isNaN(n)){ showError('Enter a valid Net Earnings amount.'); return; }
-  await act({action:'set_month',period:D.period,net_earnings:n},'✓ Net Earnings saved');
+  await act({action:'set_month',period:D.period,net_earnings:n},'Net Earnings saved');
 }
 function readSplit(){ return [...document.querySelectorAll('[data-split-name]')].map((el,i)=>({name:el.value.trim(),pct:Number(document.querySelector(`[data-split-pct="${i}"]`).value)})); }
 function addSplit(){ D.month.split=readSplit().concat([{name:'',pct:0}]); renderIncome(); }
 function removeSplit(i){ const s=readSplit(); s.splice(i,1); D.month.split=s; renderIncome(); }
-async function saveSplit(){ await act({action:'set_month',period:D.period,split:readSplit()},'✓ Split saved'); }
+async function saveSplit(){ await act({action:'set_month',period:D.period,split:readSplit()},'Split saved'); }
 async function confirmCharges(el){
   if(el.checked&&!confirm(`Confirm that every charge for ${D.label} is in and correct?`)){ el.checked=false; return; }
   if(!await act({action:'set_month',period:D.period,charges_confirmed:el.checked})) el.checked=!el.checked;
 }
 async function copyLastMonth(){
-  await act({action:'copy_last_month',period:D.period},r=>`✓ Copied ${r.added} monthly charge${r.added===1?'':'s'} from ${esc(r.fromLabel)}`);
+  await act({action:'copy_last_month',period:D.period},r=>`Copied ${r.added} monthly charge${r.added===1?'':'s'} from ${esc(r.fromLabel)}`);
 }
 async function addSection(){
   const name=(prompt('Name of the new section (e.g. Contractors):')||'').trim();
   if(!name) return;
-  await act({action:'add_section',period:D.period,name},'✓ Section added');
+  await act({action:'add_section',period:D.period,name},'Section added');
 }
 async function deleteSection(name){
   if(!confirm(`Delete the section "${name}"? Only empty sections can be deleted.`)) return;
-  await act({action:'delete_section',period:D.period,name},'✓ Section deleted');
+  await act({action:'delete_section',period:D.period,name},'Section deleted');
 }
 async function closeMonth(){
   const t=D.totals;
   if(!confirm(`Close ${D.label}?\n\nTotal expenses: ${money(t.expenses)}\nNet for the month: ${money(t.netForMonth)}\n\nThe month becomes final and its payroll lines are frozen. You can reopen it later if you need to.`)) return;
-  const r=await act({action:'close_month',period:D.period},`✓ ${esc(D.label)} is closed`);
+  const r=await act({action:'close_month',period:D.period},`${esc(D.label)} is closed`);
   if(r) syncSheet(true);
 }
 async function reopenMonth(){
   const reason=prompt(`Why are you reopening ${D.label}? (saved in the history)`);
   if(reason===null) return;
-  await act({action:'reopen_month',period:D.period,reason},`✓ ${esc(D.label)} reopened`);
+  await act({action:'reopen_month',period:D.period,reason},`${esc(D.label)} reopened`);
 }
 async function syncSheet(auto){
-  const r=await act({action:'sync_sheet',period:D.period},r=>`✓ ${auto?'Closed and synced':'Synced'}: tab "${esc(r.tab)}" <a class="link" href="${esc(r.url)}" target="_blank" rel="noopener">Open</a>`);
+  const r=await act({action:'sync_sheet',period:D.period},r=>`${auto?'Closed and synced':'Synced'}: tab "${esc(r.tab)}" <a class="link" href="${esc(r.url)}" target="_blank" rel="noopener">Open</a>`);
   return r;
 }
 
@@ -421,10 +529,10 @@ let pasteRows=[];
 function openPaste(){
   const ov=document.createElement('div'); ov.className='overlay'; ov.id='paste-ov';
   ov.onclick=e=>{ if(e.target===ov) ov.remove(); };
-  ov.innerHTML=`<div class="modal"><h3>Paste card statement</h3>
-    <div class="muted" style="margin-bottom:10px">Paste the rows from your agent or a spreadsheet: concept, amount and section (optional), one charge per line. Then review and import.</div>
-    <textarea id="paste-text" placeholder="Zoom&#9;92.33&#9;Software&#10;Facebook Ads&#9;$4,133.54&#9;Ad Spend"></textarea>
-    <div class="actions"><button class="btn ghost" onclick="document.getElementById('paste-ov').remove()">Cancel</button><button class="btn" onclick="parsePaste()">Review →</button></div>
+  ov.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="paste-title"><h3 id="paste-title">Paste card statement</h3>
+    <p class="muted" style="margin-bottom:12px">Paste the rows from your agent or a spreadsheet: concept, amount and section (optional), one charge per line. Then review and import.</p>
+    <textarea id="paste-text" aria-label="Statement rows" placeholder="Zoom&#9;92.33&#9;Software&#10;Facebook Ads&#9;$4,133.54&#9;Ad Spend"></textarea>
+    <div class="actions"><button class="btn" onclick="document.getElementById('paste-ov').remove()">Cancel</button><button class="btn primary" onclick="parsePaste()">Review</button></div>
     <div id="paste-review"></div></div>`;
   document.body.appendChild(ov);
   document.getElementById('paste-text').focus();
@@ -450,18 +558,18 @@ function renderPasteReview(){
   const opts=s=>`<option value="">Choose a section…</option>`+manualSections().map(x=>`<option ${x.name===s?'selected':''}>${esc(x.name)}</option>`).join('');
   const missing=pasteRows.filter(r=>r.include&&!r.section).length;
   const total=pasteRows.filter(r=>r.include).reduce((a,r)=>a+r.amount,0);
-  el.innerHTML=`<table style="margin-top:14px"><tr><td class="muted">Add</td><td class="muted">Concept</td><td class="muted">Amount</td><td class="muted">Section</td></tr>
-    ${pasteRows.map((r,i)=>`<tr><td><input type="checkbox" ${r.include?'checked':''} onchange="pasteRows[${i}].include=this.checked;renderPasteReview()"></td>
-      <td><input class="input" style="width:100%" value="${esc(r.concept)}" onchange="pasteRows[${i}].concept=this.value"></td>
-      <td class="amt">${money(r.amount)}</td>
-      <td><select class="input" style="${r.include&&!r.section?'border-color:var(--red)':''}" onchange="pasteRows[${i}].section=this.value;renderPasteReview()">${opts(r.section)}</select></td></tr>`).join('')}</table>
-    <div class="actions" style="align-items:center"><span class="muted" style="margin-right:auto">${pasteRows.filter(r=>r.include).length} charges, ${money(total)}${missing?` · <span style="color:var(--red)">${missing} still need a section</span>`:''}</span>
-      <button class="btn green" ${missing?'disabled':''} onclick="importPaste()">Import charges</button></div>`;
+  el.innerHTML=`<table class="review"><thead><tr><th>Add</th><th>Concept</th><th style="text-align:right">Amount</th><th>Section</th></tr></thead><tbody>
+    ${pasteRows.map((r,i)=>`<tr><td><input type="checkbox" aria-label="Add ${esc(r.concept)}" ${r.include?'checked':''} onchange="pasteRows[${i}].include=this.checked;renderPasteReview()"></td>
+      <td><input class="field" style="width:100%" aria-label="Concept" value="${esc(r.concept)}" onchange="pasteRows[${i}].concept=this.value"></td>
+      <td class="a">${money(r.amount)}</td>
+      <td><select class="field" aria-label="Section" style="${r.include&&!r.section?'border-color:var(--red)':''}" onchange="pasteRows[${i}].section=this.value;renderPasteReview()">${opts(r.section)}</select></td></tr>`).join('')}</tbody></table>
+    <div class="actions"><span class="muted" style="margin-right:auto">${pasteRows.filter(r=>r.include).length} charges, ${money(total)}${missing?` · <span style="color:var(--red)">${missing} still need a section</span>`:''}</span>
+      <button class="btn success" ${missing?'disabled':''} onclick="importPaste()">Import charges</button></div>`;
 }
 async function importPaste(){
   const charges=pasteRows.filter(r=>r.include).map(r=>({section:r.section,concept:r.concept.trim(),amount:r.amount,note:'',recurring:false}));
   if(charges.some(c=>!c.concept)){ showError('Every charge needs a concept.'); return; }
-  const ok=await act({action:'add_charges',period:D.period,source:'statement',charges},`✓ Imported ${charges.length} charges`);
+  const ok=await act({action:'add_charges',period:D.period,source:'statement',charges},`Imported ${charges.length} charges`);
   if(ok) document.getElementById('paste-ov')?.remove();
 }
 

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>Strong Standard — Payroll Portal</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ── THEMES ─────────────────────────────────────────────────── */
 :root {
@@ -371,6 +371,132 @@ select:focus{border-color:var(--steel-mid);}
   .btn-approve,.btn-pdf{flex:1;justify-content:center;}
   .settings-grid{grid-template-columns:1fr 1fr;}
 }
+
+/* ══ DESIGN A (clean light), shared with the P&L tool ══════════ */
+:root{ --font-display:'Inter',system-ui,sans-serif; --font-body:'Inter',system-ui,sans-serif; --font-mono:'DM Mono',ui-monospace,monospace; }
+[data-theme="light"]{
+  --navy:#F4F6F9; --navy-mid:#FFFFFF; --navy-light:#F0F3F7;
+  --steel-mid:#1F6FA8; --steel-light:#1F6FA8; --steel-pale:#EAF3FA;
+  --gold:#8A5A00; --gold-pale:#FFF4E0;
+  --green:#127A4A; --green-pale:#ECF7F1;
+  --red:#B42318; --red-pale:#FDF1F0;
+  --purple:#6B3FA0; --purple-pale:#F1ECFA;
+  --text:#0F1A2A; --text-muted:#5B6B80; --text-dim:#6A7A8F;
+  --border:#E3E8EF; --border-bright:#D5DCE5;
+  --card-bg:#FFFFFF; --header-bg:#FFFFFF;
+}
+body{font-family:var(--font-body);font-size:14px;line-height:1.45;}
+a{color:var(--steel-light);}
+
+/* Header */
+.header{padding:12px 32px;min-height:64px;gap:12px 16px;flex-wrap:wrap;background:var(--header-bg);backdrop-filter:none;}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand-mark{width:36px;height:36px;border-radius:9px;background:var(--text);color:var(--navy-mid);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;letter-spacing:.5px;}
+.brand-name{display:flex;flex-direction:column;line-height:1.25;}
+.brand-name b{font-size:15px;color:var(--text);} .brand-name span{font-size:12px;color:var(--text-muted);}
+.tool-nav{display:flex;gap:4px;background:var(--navy-light);padding:4px;border-radius:10px;}
+.tool-nav a{padding:8px 14px;border-radius:7px;font-size:13px;font-weight:500;color:var(--text-muted);text-decoration:none;}
+.tool-nav a[aria-current="page"]{background:var(--navy-mid);color:var(--text);font-weight:600;box-shadow:0 1px 2px rgba(15,26,42,.08);}
+.header-right{flex-wrap:wrap;gap:8px;}
+.last-updated{font-size:12px;color:var(--text-dim);}
+.hbtn{height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--border-bright);background:var(--navy-mid);color:var(--text);font-size:13px;font-weight:500;text-decoration:none;}
+.hbtn:hover{border-color:#B8C4D2;color:var(--text);background:var(--navy);}
+.theme-toggle{border-radius:8px;}
+#theme-icon:empty{display:none;}
+
+/* Tabs and controls */
+.tabs-bar{top:64px;padding:0 32px;gap:28px;background:var(--header-bg);backdrop-filter:none;}
+.tab-btn{padding:0;height:48px;font-size:14px;font-weight:500;color:var(--text-muted);}
+.tab-btn.active{color:var(--text);font-weight:600;border-bottom-color:var(--steel-mid);}
+.tab-icon{display:none;}
+.controls-bar{padding:14px 32px;gap:14px 20px;background:var(--header-bg);}
+.control-label{font-size:12px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--text-muted);}
+select,.date-input,.config-input,.setting-input{height:40px;border-radius:8px;border:1px solid var(--border-bright);background:var(--navy-mid);color:var(--text);font-family:var(--font-body);font-size:14px;}
+select{padding:0 34px 0 12px;font-weight:600;}
+.date-input,.config-input,.setting-input{padding:0 12px;}
+.config-input,.setting-input{font-family:var(--font-mono);}
+select:focus,.date-input:focus,.config-input:focus,.setting-input:focus{border-color:var(--steel-mid);outline:2px solid var(--steel-pale);}
+.period-badge{height:40px;padding:0 12px;background:var(--navy-light);border-color:var(--border);}
+.period-badge .pb-label{font-size:12px;color:var(--text-muted);}
+.period-badge .pb-val{font-family:var(--font-body);font-size:13px;font-weight:600;color:var(--text);letter-spacing:0;}
+
+/* Page */
+.main{max-width:1100px;padding:24px 32px 56px;}
+.config-row,.custom-panel{border-radius:14px;padding:18px 20px;}
+.config-field label{font-size:12px;letter-spacing:0;text-transform:none;font-weight:500;}
+.custom-panel-title{font-size:15px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);}
+.custom-panel-sub{font-size:12px;color:var(--text-muted);}
+.custom-item-row{background:var(--navy-mid);border-radius:10px;padding:8px 12px;}
+.custom-item-amount{font-family:var(--font-mono);letter-spacing:0;color:var(--text);}
+.custom-item-edit{color:var(--steel-light);font-weight:500;}
+.alert-banner{border-radius:12px;border-color:#F4C7C2;}
+.review-alerts{border-radius:12px;border-color:#F3D9A8;background:#FFF8EB;}
+.review-alerts-title{color:#8A4B00;font-size:14px;letter-spacing:0;}
+.review-alerts li{font-size:13px;}
+.review-alerts.ok{border-color:#BFE3CF;background:#ECF7F1;}
+.review-alerts.ok .review-alerts-title{color:#0E5C38;}
+
+/* Slip */
+.slip{border-radius:16px;box-shadow:0 1px 3px rgba(15,26,42,.05);}
+.slip::before{display:none;}
+.slip-header{padding:24px 28px;}
+.slip-brand{font-family:var(--font-body);font-size:13px;font-weight:700;letter-spacing:.6px;color:var(--text);}
+.slip-brand span{font-size:11px;letter-spacing:.6px;color:var(--text-muted);}
+.slip-name{font-family:var(--font-body);font-size:28px;font-weight:700;letter-spacing:-.4px;}
+.slip-period{font-family:var(--font-body);font-size:13px;letter-spacing:0;}
+.slip-date-label{font-size:11px;letter-spacing:.4px;color:var(--text-muted);}
+.slip-date-val{font-family:var(--font-mono);font-size:15px;letter-spacing:0;}
+.section-title{font-size:12px;letter-spacing:.6px;color:var(--text-muted);font-weight:600;}
+.sum-row{border-bottom-color:var(--navy-light);}
+.sum-label{font-size:14px;}
+.sum-val{font-family:var(--font-mono);font-size:16px;letter-spacing:0;}
+.sum-val.big{font-family:var(--font-mono);font-size:28px;font-weight:500;letter-spacing:-.5px;color:var(--text);}
+.sum-val.gold{color:var(--gold);}
+.section-header-bar{padding:12px 20px;}
+.section-header-bar .sh-title,.section-header-bar .count-badge{font-family:var(--font-body);font-size:14px;font-weight:700;letter-spacing:0;}
+.data-table th{font-size:11px;letter-spacing:.4px;font-weight:600;}
+.data-table td{font-size:13px;border-bottom-color:var(--navy-light);}
+.tier-table td,.tier-table tfoot td{font-family:var(--font-mono);font-size:14px;letter-spacing:0;}
+.tier-table th{font-size:11px;letter-spacing:.4px;font-weight:600;}
+.tier-table td.tier-label,.tier-table td:first-child{font-family:var(--font-body);font-size:13px;color:var(--text-muted);}
+.sort-label{font-size:12px;letter-spacing:0;text-transform:none;font-weight:500;}
+.sort-btn{padding:6px 12px;font-size:12px;}
+.status-text{font-family:var(--font-body);font-size:13px;font-weight:600;letter-spacing:0;}
+.slip-footer{padding:16px 28px;background:var(--navy);flex-wrap:wrap;}
+.footer-btns{flex-wrap:wrap;gap:10px;}
+.btn-pdf{height:44px;padding:0 16px;border-radius:10px;background:var(--navy-mid);border:1px solid var(--border-bright);color:var(--text);font-weight:500;font-size:14px;}
+.btn-pdf:hover{border-color:#B8C4D2;color:var(--text);}
+.btn-approve{height:44px;padding:0 20px;border-radius:10px;background:var(--green);font-size:14px;}
+.btn-approve:hover{background:#0E6239;transform:none;opacity:1;}
+.btn-approve.approved{background:var(--green);opacity:1;}
+.empty-state{color:var(--text-muted);}
+
+/* Settings and modals */
+.settings-overlay{background:rgba(15,26,42,.45);backdrop-filter:none;}
+.settings-modal{border:none;border-radius:16px;box-shadow:0 20px 50px rgba(15,26,42,.25);}
+.settings-modal::before{display:none;}
+.settings-modal-title{font-size:16px;font-weight:700;}
+.settings-modal-close{width:36px;height:36px;border-radius:8px;}
+.btn-save{height:40px;padding:0 16px;border-radius:8px;background:var(--steel-mid);}
+.btn-save:hover{background:#174F78;opacity:1;}
+.btn-cancel{height:40px;padding:0 14px;border-radius:8px;background:var(--navy-mid);border-color:var(--border-bright);color:var(--text);}
+.ps-tab{height:36px;border-radius:8px;font-size:13px;}
+.ps-tab.active{border-color:var(--steel-mid);background:var(--steel-pale);color:var(--steel-mid);}
+.ps-acc-head:hover{background:var(--navy);}
+.ps-sec-title{font-size:14px !important;letter-spacing:0 !important;text-transform:none !important;color:var(--text) !important;font-weight:600 !important;}
+.slack-modal{background:var(--navy-mid);border-radius:16px;}
+.slack-overlay{background:rgba(15,26,42,.45);}
+
+/* Loading */
+.loading-overlay{background:var(--navy);}
+.loading-text{font-family:var(--font-body);font-size:13px;font-weight:600;letter-spacing:2px;color:var(--steel-mid);}
+
+@media (max-width:760px){
+  .header{padding:10px 16px;position:static;}
+  .tabs-bar{top:0;padding:0 16px;gap:18px;overflow-x:auto;}
+  .controls-bar{padding:12px 16px;}
+  .main{padding:16px;}
+}
 </style>
 <script src="https://link.msgsndr.com/js/external-tracking.js" data-tracking-id="tk_64a7d969aad242139fef91e0e9c35c84" defer></script>
   <meta name="robots" content="noindex, nofollow">
@@ -454,7 +580,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="settings-overlay" id="settings-overlay" onclick="if(event.target===this)closeSettings()">
   <div class="settings-modal" style="width:560px">
     <div class="settings-modal-header">
-      <span class="settings-modal-title">⚙ Settings</span>
+      <span class="settings-modal-title">Settings</span>
       <button class="settings-modal-close" onclick="closeSettings()">✕</button>
     </div>
     <div class="ps-tabs">
@@ -467,7 +593,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="ps-acc" data-sec="admins" id="ps-admins-sec">
         <button type="button" class="ps-acc-head" onclick="psToggleSection('admins')" aria-expanded="false">
-          <span class="ps-sec-title"><span>👤</span> Payroll Admins</span>
+          <span class="ps-sec-title"><span></span> Payroll Admins</span>
           <span class="ps-acc-sum"><span id="ps-admins-count"></span><span class="ps-chev">▾</span></span>
         </button>
         <div class="ps-acc-body">
@@ -485,7 +611,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="settings-modal-footer" style="align-items:center">
       <span class="ps-msg" id="settings-save-msg" style="margin:0 auto 0 0"></span>
       <button class="btn-cancel" onclick="closeSettings()">Cancel</button>
-      <button class="btn-save" id="settings-save-btn" onclick="saveAllSettings()">💾 Save Salaries</button>
+      <button class="btn-save" id="settings-save-btn" onclick="saveAllSettings()">Save Salaries</button>
     </div>
   </div>
 </div>
@@ -495,24 +621,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div id="app" style="display:none">
 
   <div class="header">
-    <div class="logo">STRONG STANDARD <span>Payroll Portal</span></div>
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">SS</div>
+      <div class="brand-name"><b>Payroll</b><span>Strong Standard</span></div>
+    </div>
+    <nav class="tool-nav" aria-label="Tools">
+      <a href="/tools/payroll/" aria-current="page">Payroll</a>
+      <a href="/tools/pnl/">P&amp;L</a>
+    </nav>
     <div class="header-right">
-      <span style="font-size:11px;color:var(--text-dim);font-family:var(--font-display)" id="last-updated">—</span>
-      <button class="hbtn" id="refresh-btn" onclick="refreshData()">🔄 Refresh Data</button>
-      <button class="hbtn" onclick="openSettings()">⚙ Settings</button>
-      <a class="hbtn" href="/tools/pnl/" style="text-decoration:none">📈 P&amp;L</a>
-      <a class="hbtn" href="https://docs.google.com/spreadsheets/d/133Md4lY1fZeNCNQ5PGLy62y4NbZsObmXvvtrzBvXgJo/edit?gid=101#gid=101" target="_blank" rel="noopener" style="text-decoration:none">📊 Payroll Sheet</a>
-      <button class="hbtn theme-toggle" onclick="toggleTheme()"><span id="theme-icon">☀️</span> <span id="theme-label">Light</span></button>
-      <button class="hbtn" onclick="location.href='closer dashboard.html'">← Dashboard</button>
+      <span class="last-updated" id="last-updated"></span>
+      <button class="hbtn" id="refresh-btn" onclick="refreshData()">Refresh data</button>
+      <button class="hbtn" onclick="openSettings()">Settings</button>
+      <a class="hbtn" href="https://docs.google.com/spreadsheets/d/133Md4lY1fZeNCNQ5PGLy62y4NbZsObmXvvtrzBvXgJo/edit?gid=101#gid=101" target="_blank" rel="noopener">Open Sheet</a>
+      <button class="hbtn theme-toggle" onclick="toggleTheme()"><span id="theme-icon"></span><span id="theme-label">Dark mode</span></button>
+      <button class="hbtn" onclick="location.href='closer dashboard.html'">Dashboard</button>
     </div>
   </div>
 
   <!-- TABS -->
   <div class="tabs-bar">
-    <button class="tab-btn active" onclick="switchTab('closer',this)"><span class="tab-icon">🎯</span> Closer</button>
-    <button class="tab-btn"        onclick="switchTab('coaches',this)"><span class="tab-icon">🎓</span> Coaches</button>
-    <button class="tab-btn"        onclick="switchTab('setter',this)"><span class="tab-icon">📞</span> Setter</button>
-    <button class="tab-btn"        onclick="switchTab('admin',this)"><span class="tab-icon">🗂</span> Admin Team</button>
+    <button class="tab-btn active" onclick="switchTab('closer',this)"><span class="tab-icon"></span> Closer</button>
+    <button class="tab-btn"        onclick="switchTab('coaches',this)"><span class="tab-icon"></span> Coaches</button>
+    <button class="tab-btn"        onclick="switchTab('setter',this)"><span class="tab-icon"></span> Setter</button>
+    <button class="tab-btn"        onclick="switchTab('admin',this)"><span class="tab-icon"></span> Admin Team</button>
   </div>
 
   <!-- CONTROLS (shared) -->
@@ -536,7 +668,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="custom-panel" id="cl-custom-panel">
         <div class="custom-panel-header">
-          <span class="custom-panel-title">➕ Custom Items
+          <span class="custom-panel-title">Custom Items
             <span class="custom-panel-sub">Reembolsos, bonos u otros pagos no estándar: se suman al total y salen en el PDF de esta persona para este periodo.</span>
           </span>
         </div>
@@ -560,13 +692,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="config-field" style="margin-left:auto">
           <label>Batch Export</label>
           <button class="btn-approve" id="generate-all-btn" onclick="generateAllPDFs()" style="background:linear-gradient(135deg,#1a68a0,#3899CC);padding:9px 20px;font-size:13px">
-            📄 Generate All PDFs
+            Generate All PDFs
           </button>
         </div>
       </div>
       <div class="custom-panel" id="co-custom-panel">
         <div class="custom-panel-header">
-          <span class="custom-panel-title">➕ Custom Items
+          <span class="custom-panel-title">Custom Items
             <span class="custom-panel-sub">Bonos, referidos u otros pagos no estándar: se suman al total y salen en el PDF de este coach para este periodo.</span>
           </span>
         </div>
@@ -590,7 +722,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="custom-panel" id="st-custom-panel">
         <div class="custom-panel-header">
-          <span class="custom-panel-title">➕ Custom Items
+          <span class="custom-panel-title">Custom Items
             <span class="custom-panel-sub">Reembolsos, bonos u otros pagos no estándar: se suman al total y salen en el PDF de este setter para este periodo.</span>
           </span>
         </div>
@@ -614,7 +746,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="custom-panel" id="ad-custom-panel">
         <div class="custom-panel-header">
-          <span class="custom-panel-title">➕ Custom Items
+          <span class="custom-panel-title">Custom Items
             <span class="custom-panel-sub">Reembolsos, bonos u otros pagos no estándar: se suman al total y salen en el PDF de esta persona para este periodo.</span>
           </span>
         </div>
@@ -680,7 +812,7 @@ let customItems = {};
 // ── SERVER SETTINGS ───────────────────────────────────────────
 // Salaries, approvals, custom items, pay date and Slack data are saved in Neon
 // through the Coach Portal (/api/payroll-settings), never in localStorage.
-// Only ss_theme and ss_cl_closer (personal UI choices) stay in the browser.
+// Only ss_theme_v2 and ss_cl_closer (personal UI choices) stay in the browser.
 let psShared = { paydate:'', slack_map:{}, slack_templates:{}, slack_sent:{}, setter_per_show:{ Lakisha:50, Joyce:50 }, people_added:{}, people_hidden:{} };
 let psMeta = {};           // key -> { updated_at, updated_by }
 let psAdmins = [], psEmail = '';
@@ -749,7 +881,7 @@ function psFlush(key){
 }
 function psFlushAll(){ return Promise.all([...new Set([...Object.keys(psPatches),...Object.keys(psValues)])].map(k=>psFlush(k))); }
 function psShowError(e){
-  psStatus('error',`⚠ Changes NOT saved: ${psEsc(e&&e.message||'Unknown error')}<button type="button" onclick="psRetry()">Retry</button>`);
+  psStatus('error',`Changes NOT saved: ${psEsc(e&&e.message||'Unknown error')}<button type="button" onclick="psRetry()">Retry</button>`);
 }
 function psRetry(){ psStatus('','Saving…'); psFlushAll().catch(()=>{}); }
 window.addEventListener('beforeunload',e=>{ if(psPending()){ e.preventDefault(); e.returnValue=''; } });
@@ -768,13 +900,12 @@ function psBlock(e){
 function toggleTheme() {
   const html=document.documentElement, isDark=html.getAttribute('data-theme')==='dark', next=isDark?'light':'dark';
   html.setAttribute('data-theme',next);
-  document.getElementById('theme-icon').textContent  = isDark?'🌙':'☀️';
-  document.getElementById('theme-label').textContent = isDark?'Dark':'Light';
-  localStorage.setItem('ss_theme',next);
+  document.getElementById('theme-label').textContent = isDark?'Dark mode':'Light mode';
+  try{ localStorage.setItem('ss_theme_v2',next); }catch(e){}
 }
 function loadTheme() {
-  const t=localStorage.getItem('ss_theme');
-  if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('theme-icon').textContent=t==='light'?'🌙':'☀️'; document.getElementById('theme-label').textContent=t==='light'?'Dark':'Light'; }
+  let t=null; try{ t=localStorage.getItem('ss_theme_v2'); }catch(e){}
+  if(t){ document.documentElement.setAttribute('data-theme',t); document.getElementById('theme-label').textContent=t==='light'?'Dark mode':'Light mode'; }
 }
 
 // ── HELPERS ───────────────────────────────────────────────────
@@ -874,7 +1005,7 @@ function markUpdated(){
 async function refreshData() {
   const btn=document.getElementById('refresh-btn');
   const orig=btn?btn.innerHTML:'';
-  if(btn){ btn.disabled=true; btn.innerHTML='⏳ Refreshing…'; }
+  if(btn){ btn.disabled=true; btn.innerHTML='Refreshing…'; }
   // Force a re-fetch next time each tab's data is requested
   dataLoaded.closer=false;
   dataLoaded.coaches=false;
@@ -988,10 +1119,10 @@ function onCloserBaseInput(){
 // ── SALARY SETTINGS ───────────────────────────────────────────
 // ── PEOPLE (who shows up in each role) ────────────────────────
 const ROLES = [
-  { role:'closer', icon:'🎯', title:'Closers: Base Salary',                 key:'closer_salaries', auto:'New names in the Mastersheets show up here on their own.' },
-  { role:'setter', icon:'📞', title:'Setters: Base Salary and Pay per Show', key:'setter_salaries', auto:'New setters in Leads Applied (Source column, last 90 days) show up here on their own. Base salary is paid only to setters with a pay per show.' },
-  { role:'admin',  icon:'🗂', title:'Admin Team: Base Salary',               key:'admin_salaries',  auto:'Add team members by hand.' },
-  { role:'coach',  icon:'🎓', title:'Coaches: Base Salary',                  key:'coach_salaries',  auto:'New coaches in the Client Mastersheet show up here on their own, with a $345 base salary until you change it.', color:'var(--purple)' },
+  { role:'closer', icon:'', title:'Closers: Base Salary',                 key:'closer_salaries', auto:'New names in the Mastersheets show up here on their own.' },
+  { role:'setter', icon:'', title:'Setters: Base Salary and Pay per Show', key:'setter_salaries', auto:'New setters in Leads Applied (Source column, last 90 days) show up here on their own. Base salary is paid only to setters with a pay per show.' },
+  { role:'admin',  icon:'', title:'Admin Team: Base Salary',               key:'admin_salaries',  auto:'Add team members by hand.' },
+  { role:'coach',  icon:'', title:'Coaches: Base Salary',                  key:'coach_salaries',  auto:'New coaches in the Client Mastersheet show up here on their own, with a $345 base salary until you change it.', color:'var(--purple)' },
 ];
 const ROLE_NAME = { closer:'closer', setter:'setter', admin:'team member', coach:'coach' };
 // The Leads Applied "Source" column mixes setters with marketing channels, so a source
@@ -1173,7 +1304,7 @@ async function psAdminAction(action,email){
     psAdmins=r.admins||psAdmins; psRenderAdmins();
     msg.style.color='var(--green)'; msg.textContent=action==='add_admin'?`✓ ${email} can now use the Payroll.`:`✓ ${email} was removed.`;
     return true;
-  }catch(e){ msg.style.color='var(--red)'; msg.textContent='⚠ '+e.message; return false; }
+  }catch(e){ msg.style.color='var(--red)'; msg.textContent=''+e.message; return false; }
 }
 async function psAddAdmin(){
   const inp=document.getElementById('ps-admin-new'), email=(inp.value||'').trim().toLowerCase();
@@ -1206,7 +1337,7 @@ async function psOpenHistory(key){
     const r=await ssAuth.api('/api/payroll-settings?history='+encodeURIComponent(key));
     psHistoryRows=r.history||[];
     list.innerHTML=psHistoryRows.length?psHistoryRows.map((h,i)=>`<div class="ps-hist-row"><div><div><b>${psEsc(psWhen(h.changed_at))}</b> by ${psEsc(h.changed_by||'unknown')}${i===0?' (current)':''}</div><div class="ps-hist-vals">${psValuesText(h.value)}</div></div>${i===0?'':`<button type="button" class="btn-cancel" onclick="psRestore('${key}',${i})">Restore</button>`}</div>`).join(''):'No saved versions yet.';
-  }catch(e){ list.innerHTML=`<span style="color:var(--red)">⚠ ${psEsc(e.message)}</span>`; }
+  }catch(e){ list.innerHTML=`<span style="color:var(--red)">${psEsc(e.message)}</span>`; }
 }
 async function psRestore(key,i){
   const h=psHistoryRows[i], cfg=SAL_KEYS[key];
@@ -1222,7 +1353,7 @@ async function psRestore(key,i){
     renderCloser(); renderCoach(); renderSetter(); renderAdmin();
     st.style.color='var(--green)'; st.textContent='✓ Restored.';
     setTimeout(()=>psOpenHistory(key),700);
-  }catch(e){ st.style.color='var(--red)'; st.textContent='⚠ Not restored: '+e.message; }
+  }catch(e){ st.style.color='var(--red)'; st.textContent='Not restored: '+e.message; }
 }
 
 function openSettings() {
@@ -1269,9 +1400,9 @@ async function saveAllSettings() {
     msg.style.color='var(--green)'; msg.textContent='✓ Saved for everyone';
     setTimeout(closeSettings,1200);
   }catch(e){
-    msg.style.color='var(--red)'; msg.textContent='⚠ Not saved: '+e.message;
+    msg.style.color='var(--red)'; msg.textContent='Not saved: '+e.message;
   }finally{
-    btn.disabled=false; btn.textContent='💾 Save Salaries';
+    btn.disabled=false; btn.textContent='Save Salaries';
   }
 }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape')closeSettings(); });
@@ -1468,12 +1599,12 @@ function renderCloser() {
       <div class="section-header-bar nonq-bar"><span class="sh-title">Refunds</span><span class="count-badge">${refundEntries.length} refunded &nbsp;·&nbsp; not counted in commission</span></div>
       <table class="data-table"><thead><tr><th>Client</th><th>Sale Date</th><th>Refund Date</th></tr></thead>
       <tbody>${refundRows}</tbody></table></div>`:''}
-    ${notes?`<div style="padding:14px 28px;border-top:1px solid var(--border);font-size:12px;color:var(--text-muted)">📝 ${notes}</div>`:''}
+    ${notes?`<div style="padding:14px 28px;border-top:1px solid var(--border);font-size:12px;color:var(--text-muted)">${notes}</div>`:''}
     <div class="slip-footer">
       <div class="status-wrap"><div class="status-dot ${approved?'approved':''}"></div><span class="status-text">${approved?'✓ Approved — Ready to send payment':'Pending approval'}</span></div>
       <div class="footer-btns">
-        <button class="btn-pdf" onclick="generatePDF(this)" >🖨 Generate PDF</button>
-        <button class="btn-pdf" id="slack-btn-closer" onclick="openSlackSend('closer')">💬 Send via Slack</button>
+        <button class="btn-pdf" onclick="generatePDF(this)" >Generate PDF</button>
+        <button class="btn-pdf" id="slack-btn-closer" onclick="openSlackSend('closer')">Send via Slack</button>
         <button class="btn-approve ${approved?'approved':''}" onclick="doApprove('${approveKey}','closer')" id="cl-approve-btn">${approved?'✓ Approved':'✓ Approve & Send'}</button>
       </div>
     </div>
@@ -1642,7 +1773,7 @@ function renderCoach() {
   const isDupeIn = (counts, r) => counts[`${r[CM.firstName]||''} ${r[CM.lastName]||''}`.trim().toLowerCase()] > 1;
   const dupeStyle = 'background:rgba(255,220,50,0.15);border-left:3px solid rgba(255,200,0,0.7)';
 
-  const dupTag = `<span style="font-size:10px;background:rgba(255,200,0,0.25);color:#9a7000;border-radius:4px;padding:1px 6px;margin-left:4px;font-family:var(--font-body)">⚠ dup</span>`;
+  const dupTag = `<span style="font-size:10px;background:rgba(255,200,0,0.25);color:#9a7000;border-radius:4px;padding:1px 6px;margin-left:4px;font-family:var(--font-body)">dup</span>`;
   const activeRows=activeClients.map(r=>`<tr style="${isDupeIn(activeCounts,r)?dupeStyle:''}">
     <td style="font-weight:500">${r[CM.firstName]||''} ${r[CM.lastName]||''}${isDupeIn(activeCounts,r)?dupTag:''}</td>
     <td style="color:var(--text-muted)">${r[CM.product]||'—'}</td>
@@ -1726,12 +1857,12 @@ function renderCoach() {
       <div class="section-header-bar nonq-bar"><span class="sh-title">Non-Qualifiers</span><span class="count-badge">${nonQClients.length} clients &nbsp;·&nbsp; not included in pay</span></div>
       <table class="data-table"><thead><tr><th>Client</th><th>Product</th><th>Sale Date</th><th>Status</th></tr></thead><tbody>${nonQRows}</tbody></table>
     </div>`:''}
-    ${notes?`<div style="padding:14px 28px;border-top:1px solid var(--border);font-size:12px;color:var(--text-muted)">📝 ${notes}</div>`:''}
+    ${notes?`<div style="padding:14px 28px;border-top:1px solid var(--border);font-size:12px;color:var(--text-muted)">${notes}</div>`:''}
     <div class="slip-footer">
       <div class="status-wrap"><div class="status-dot ${approved?'approved':''}"></div><span class="status-text">${approved?'✓ Approved — Ready to send payment':'Pending approval'}</span></div>
       <div class="footer-btns">
-        <button class="btn-pdf" onclick="generatePDF(this)" >🖨 Generate PDF</button>
-        <button class="btn-pdf" id="slack-btn-coach" onclick="openSlackSend('coach')">💬 Send via Slack</button>
+        <button class="btn-pdf" onclick="generatePDF(this)" >Generate PDF</button>
+        <button class="btn-pdf" id="slack-btn-coach" onclick="openSlackSend('coach')">Send via Slack</button>
         <button class="btn-approve ${approved?'approved':''}" onclick="doApprove('${approveKey}','coach')" id="co-approve-btn">${approved?'✓ Approved':'✓ Approve & Send'}</button>
       </div>
     </div>
@@ -1814,7 +1945,7 @@ function renderSetter() {
   }).join('');
 
   const alertBanner=staleCalls.length>0?`<div class="alert-banner">
-    <div class="alert-banner-header">⚠️ ${staleCalls.length} call${staleCalls.length>1?'s':''} already happened but ${staleCalls.length>1?"still show":"still shows"} a pre-call status — this affects setter pay accuracy. Update these in the sheet.</div>
+    <div class="alert-banner-header">${staleCalls.length} call${staleCalls.length>1?'s':''} already happened but ${staleCalls.length>1?"still show":"still shows"} a pre-call status — this affects setter pay accuracy. Update these in the sheet.</div>
     <table class="data-table"><thead><tr><th>Lead</th><th>Sales Person</th><th>Booked Date</th><th>Overdue</th><th>Current Status</th></tr></thead><tbody>${staleRows}</tbody></table>
   </div>`:'';
 
@@ -1877,12 +2008,12 @@ function renderSetter() {
       <div class="section-header-bar active-bar"><span class="sh-title">Calls Booked</span><span class="count-badge">${setterLeads.length} calls &nbsp;·&nbsp; ${showLeads.length} show</span></div>
       ${setterLeads.length>0?`<table class="data-table"><thead><tr><th>Lead</th><th>Email</th><th>Booked Date</th><th>Status</th></tr></thead><tbody>${setterRows}</tbody></table>`:'<div class="empty-section">No calls booked this period</div>'}
     </div>
-    ${notes?`<div style="padding:14px 28px;border-top:1px solid var(--border);font-size:12px;color:var(--text-muted)">📝 ${notes}</div>`:''}
+    ${notes?`<div style="padding:14px 28px;border-top:1px solid var(--border);font-size:12px;color:var(--text-muted)">${notes}</div>`:''}
     <div class="slip-footer">
       <div class="status-wrap"><div class="status-dot ${approved?'approved':''}"></div><span class="status-text">${approved?'✓ Approved — Ready to send payment':'Pending approval'}</span></div>
       <div class="footer-btns">
-        <button class="btn-pdf" onclick="generatePDF(this)" >🖨 Generate PDF</button>
-        <button class="btn-pdf" id="slack-btn-setter" onclick="openSlackSend('setter')">💬 Send via Slack</button>
+        <button class="btn-pdf" onclick="generatePDF(this)" >Generate PDF</button>
+        <button class="btn-pdf" id="slack-btn-setter" onclick="openSlackSend('setter')">Send via Slack</button>
         <button class="btn-approve ${approved?'approved':''}" onclick="doApprove('${approveKey}','setter')" id="st-approve-btn">${approved?'✓ Approved':'✓ Approve & Send'}</button>
       </div>
     </div>
@@ -1935,13 +2066,13 @@ function renderAdmin() {
         <div class="sum-row"><span class="sum-label">Period</span><span class="sum-val">${periodLabel}</span></div>
       </div>
     </div>
-    ${base?'':`<div style="padding:14px 28px;border-top:1px solid var(--border);font-size:12px;color:var(--text-muted)">⚙ No base salary set for ${member}. Add it in Salary Settings.</div>`}
-    ${notes?`<div style="padding:14px 28px;border-top:1px solid var(--border);font-size:12px;color:var(--text-muted)">📝 ${notes}</div>`:''}
+    ${base?'':`<div style="padding:14px 28px;border-top:1px solid var(--border);font-size:12px;color:var(--text-muted)">No base salary set for ${member}. Add it in Salary Settings.</div>`}
+    ${notes?`<div style="padding:14px 28px;border-top:1px solid var(--border);font-size:12px;color:var(--text-muted)">${notes}</div>`:''}
     <div class="slip-footer">
       <div class="status-wrap"><div class="status-dot ${approved?'approved':''}"></div><span class="status-text">${approved?'✓ Approved — Ready to send payment':'Pending approval'}</span></div>
       <div class="footer-btns">
-        <button class="btn-pdf" onclick="generatePDF(this)" >🖨 Generate PDF</button>
-        <button class="btn-pdf" id="slack-btn-admin" onclick="openSlackSend('admin')">💬 Send via Slack</button>
+        <button class="btn-pdf" onclick="generatePDF(this)" >Generate PDF</button>
+        <button class="btn-pdf" id="slack-btn-admin" onclick="openSlackSend('admin')">Send via Slack</button>
         <button class="btn-approve ${approved?'approved':''}" onclick="doApprove('${approveKey}','admin')" id="ad-approve-btn">${approved?'✓ Approved':'✓ Approve & Send'}</button>
       </div>
     </div>
@@ -1955,7 +2086,7 @@ async function generatePDF(btn) {
 
   // Button feedback
   const orig = btn.innerHTML;
-  btn.innerHTML = '⏳ Generating…';
+  btn.innerHTML = 'Generating…';
   btn.disabled = true;
 
   // Temporarily hide footer so it doesn't appear in PDF
@@ -2074,7 +2205,7 @@ async function generateAllPDFs() {
 
   for (let i = 0; i < COACHES.length; i++) {
     const coach = COACHES[i];
-    btn.innerHTML = `⏳ ${i+1}/${COACHES.length} — ${coach}…`;
+    btn.innerHTML = `${i+1}/${COACHES.length} — ${coach}…`;
 
     // Switch coach and render
     select.value = coach;
@@ -2144,7 +2275,7 @@ async function openSlackSend(type){
   ov.innerHTML=`<div class="slack-modal">
     <h3>Send ${slackEsc(person)}'s slip via Slack</h3>
     <div class="sub">${slackEsc(period)} · The PDF is sent as a Slack DM with this message.</div>
-    ${pendingAlerts[type]>0?`<div class="warn">⚠ This slip has ${pendingAlerts[type]} item${pendingAlerts[type]>1?'s':''} flagged for review.</div>`:''}
+    ${pendingAlerts[type]>0?`<div class="warn">This slip has ${pendingAlerts[type]} item${pendingAlerts[type]>1?'s':''} flagged for review.</div>`:''}
     ${sent?`<div class="warn" style="color:var(--green);background:rgba(46,204,113,.08);border-color:rgba(46,204,113,.4)">Already sent on ${new Date(sent).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}. Sending again will send a new message.</div>`:''}
     <label>To (Slack member)</label>
     <select id="slack-to"><option value="">Loading Slack members…</option></select>
@@ -2152,7 +2283,7 @@ async function openSlackSend(type){
     <textarea id="slack-msg">${slackEsc(msg)}</textarea>
     <div style="margin-top:8px;font-size:12px;color:var(--text-muted)"><label style="display:inline;text-transform:none;letter-spacing:0;margin:0;cursor:pointer"><input type="checkbox" id="slack-save-tpl"> Save this message as the default for every ${type} slip</label></div>
     <div class="status" id="slack-status"></div>
-    <div class="actions"><button class="btn-pdf" onclick="closeSlackSend()">Cancel</button><button class="btn-approve" id="slack-send-btn" onclick="doSlackSend('${type}')" disabled>💬 Send</button></div>
+    <div class="actions"><button class="btn-pdf" onclick="closeSlackSend()">Cancel</button><button class="btn-approve" id="slack-send-btn" onclick="doSlackSend('${type}')" disabled>Send</button></div>
   </div>`;
   document.body.appendChild(ov);
   const sel=document.getElementById('slack-to'), status=document.getElementById('slack-status');
@@ -2199,7 +2330,7 @@ async function doSlackSend(type){
   if(!userId){ status.innerHTML='<span style="color:var(--red)">Pick who should receive it.</span>'; return; }
   const member=slackMembers.find(m=>m.id===userId);
   if(!confirm(`Send ${person}'s slip to ${member?member.realName:'this member'} on Slack?`)) return;
-  btn.disabled=true; btn.textContent='⏳ Sending…'; status.textContent='Building the PDF…';
+  btn.disabled=true; btn.textContent='Sending…'; status.textContent='Building the PDF…';
   try{
     const slip=document.querySelector('.tab-pane.active .slip');
     const period=(slip.querySelector('.slip-period')?.textContent||'').trim();
@@ -2219,7 +2350,7 @@ async function doSlackSend(type){
     setTimeout(closeSlackSend,1200);
   }catch(e){
     status.innerHTML=`<span style="color:var(--red)">${slackEsc(e.message)}</span>`;
-    btn.disabled=false; btn.textContent='💬 Send';
+    btn.disabled=false; btn.textContent='Send';
   }
 }
 
@@ -2228,7 +2359,7 @@ let pendingAlerts={closer:0,coach:0,setter:0,admin:0};
 function reviewAlertsHTML(type,list){
   pendingAlerts[type]=list.length;
   if(!list.length) return `<div class="review-alerts ok"><div class="review-alerts-title">✓ No issues found. Ready to review and approve.</div></div>`;
-  return `<div class="review-alerts"><div class="review-alerts-title">⚠ ${list.length} thing${list.length>1?'s':''} to review before approving</div><ul>${list.map(a=>`<li>${a}</li>`).join('')}</ul></div>`;
+  return `<div class="review-alerts"><div class="review-alerts-title">${list.length} thing${list.length>1?'s':''} to review before approving</div><ul>${list.map(a=>`<li>${a}</li>`).join('')}</ul></div>`;
 }
 function daysBetween(a,b){ const u=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()); return Math.round((u(b)-u(a))/86400000); }
 function prevPayDate(pd){ const d=new Date(pd+'T12:00:00'); return fmtDI(new Date(d.getFullYear(),d.getMonth()-1,d.getDate())); }
