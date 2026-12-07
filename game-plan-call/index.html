@@ -1,0 +1,1276 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strong Standard Game Plan Call</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:wght@400;500;700&family=DM+Sans:wght@400;500;700&family=Bebas+Neue:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== BRAND TOKENS: scripts/brand.mjs rewrites this block from the client's brand/design-tokens.json ===== */
+:root{
+  --navy:#080D1A; --navy-2:color-mix(in srgb,#080D1A 94%,#fff); --navy-3:color-mix(in srgb,#080D1A 88%,#fff);      /* brand dark */
+  --steel:#2278AC; --ice:color-mix(in srgb,#2278AC 45%,#fff);                            /* brand secondary */
+  --white:#FFFFFF; --off:#EEF3F7; --muted:#4A5A6E; --muted-dark:color-mix(in srgb,#FFFFFF 62%,#080D1A);
+  --gold:#C8A96E; --gold-deep:color-mix(in srgb,#C8A96E 80%,#000); --gold-soft:color-mix(in srgb,var(--gold) 28%,transparent);   /* brand accent: numbers, ticks, highlighter */
+  --ink:#080D1A; --cta:#C8A96E; --cta-text:#080D1A;   /* button fill and button text */
+  --accent-on-dark:#C8A96E; --cta-on-dark:#C8A96E; --cta-text-on-dark:#080D1A; --on-accent:#080D1A; --on-accent-dark:#080D1A; --gold-ink:#a08758;   /* the same roles on dark bands */
+  --font-display:'Bebas Neue', sans-serif; --font-serif:'DM Serif Display', Georgia, serif; --font-body:'DM Sans', system-ui, sans-serif;
+  --r-sm:6px; --r-md:12px; --r-lg:20px;
+  --shadow:0 10px 30px color-mix(in srgb,#080D1A 12%,transparent);
+  --col:620px; --wide:1080px;
+}
+/* ===== end brand tokens ===== */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.6 var(--font-body);overflow-x:hidden}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--font-serif);font-weight:400;line-height:1.15;margin:0 0 .5em;text-wrap:balance}
+p,li,label,summary,.stats div,.sig div,.cmp td,.ba-blurb p{text-wrap:pretty}
+.cmp th{text-wrap:balance}
+.nb{white-space:nowrap}
+h1{font-size:clamp(34px,5.2vw,56px)}
+h2{font-size:clamp(28px,3.8vw,40px);text-align:center}
+h3{font-size:21px;line-height:1.3}
+p{margin:0 0 1.1em}
+.wrap{max-width:var(--wide);margin:0 auto;padding:0 20px}
+.col{max-width:var(--col);margin:0 auto}
+section{padding:72px 0;position:relative}
+.dark{background:var(--navy);color:var(--off)}
+.dark,.case header,.disc-card h3{--gold:var(--accent-on-dark);--gold-ink:var(--accent-on-dark);--on-accent:var(--on-accent-dark);--gold-soft:color-mix(in srgb,var(--accent-on-dark) 30%,transparent)}
+.dark .btn{background:var(--cta-on-dark);color:var(--cta-text-on-dark)}
+.dark h1,.dark h2,.dark h3{color:var(--white)}
+.tint{background:var(--off)}
+.blk{display:block}
+.icon-badge{width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--on-accent);display:grid;place-items:center;margin:0 auto 14px;font:700 18px/1 var(--font-body)}
+.eyebrow{text-wrap:balance;font:20px/1.2 var(--font-display);letter-spacing:.06em;color:var(--gold-ink);margin:0 0 14px}
+.hl{background:linear-gradient(transparent 55%,var(--gold-soft) 55%);padding:0 2px}
+.dark .hl{background:none;color:var(--accent-on-dark)}
+.center{text-align:center}
+.lines p{font-size:18px}
+.cta{text-align:center;margin-top:36px}
+.btn{text-wrap:balance;display:inline-block;background:var(--cta);color:var(--cta-text);font:700 17px/1.25 var(--font-body);text-decoration:none;padding:18px 30px;border-radius:var(--r-sm);box-shadow:0 6px 18px color-mix(in srgb,var(--gold) 35%,transparent);max-width:100%;border:0;cursor:pointer}
+.under,.lines p.under{font-size:14px;color:var(--muted);margin:10px 0 0;text-wrap:balance}
+.dark .under,.dark .lines p.under{color:var(--muted-dark)}
+/* ===== slots: what still has to be filled ===== */
+.slot{background:repeating-linear-gradient(45deg,#FFF4D6,#FFF4D6 8px,#FFEFC7 8px,#FFEFC7 16px);color:#6B4E00;border:1.5px dashed #D9A400;border-radius:4px;padding:1px 6px;font-family:var(--font-body);font-size:.82em;line-height:1.45;font-style:normal;font-weight:500}
+div.slot{display:block;padding:12px 14px;margin:0 0 14px;font-size:15px}
+.slot b{font-weight:700}
+.dark .slot{background:#3A2F12;color:#F5D98C;border-color:#D9A400}
+.slot.img{display:grid;place-items:center;text-align:center;min-height:160px;margin:0;background:#E6EBF0;color:#3F4D60;border-color:#9AAABB}
+.dark .slot.img{background:#1E2A40;color:#C9D6E2}
+.note{display:none}
+body.notes .note{display:block;position:absolute;top:10px;left:10px;z-index:5;background:#fff;color:#0D1526;border:1px solid #CBD5E1;border-radius:4px;font:600 11px/1.4 var(--font-body);padding:4px 8px;max-width:calc(100% - 20px)}
+/* S1 hero */
+.hero{padding:56px 0 64px;background:radial-gradient(1200px 600px at 85% 20%,rgba(34,120,172,.25),transparent 60%),var(--navy)}
+.hero-grid{display:grid;gap:28px;align-items:center}
+.hero .sub{font-size:19px;color:var(--off);margin:0 0 6px}
+.hero .cta{text-align:left;margin-top:26px}
+.hero-photo{position:relative;max-width:280px;margin:0 auto}
+@media (max-width:767px){.hero-grid > div:first-child{display:contents}.hero-photo{order:1;margin-top:8px}.hero-grid .stats{order:2}}
+.hero-photo .disc{position:absolute;inset:12% 4% 0 4%;border-radius:50% 50% var(--r-lg) var(--r-lg);background:linear-gradient(180deg,var(--steel),var(--navy-3))}
+.hero-photo > img,.hero-photo > .slot{position:relative;width:100%;min-height:340px}
+.hero-photo .tag{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:var(--white);color:var(--navy);border-radius:999px;padding:8px 16px;font:600 14px/1.25 var(--font-body);width:max-content;max-width:calc(100% - 24px);text-align:center;text-wrap:balance;box-shadow:var(--shadow)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(168,205,224,.18);border:1px solid rgba(168,205,224,.18);border-radius:var(--r-md);overflow:hidden;margin-top:28px}
+.stats div{background:var(--navy-2);padding:14px 12px;font-size:14px;line-height:1.35;color:var(--off)}
+.stats div:last-child:nth-child(odd){grid-column:1/-1}
+.stats strong{display:block;font:26px/1 var(--font-display);letter-spacing:.03em;color:var(--gold-ink);margin-bottom:4px}
+/* S2 letter */
+.sig{display:flex;gap:14px;align-items:center;margin-top:24px}
+.sig img,.sig .slot.img{width:64px;height:64px;min-height:64px;border-radius:50%;object-fit:cover;object-position:top;font-size:10px;padding:4px}
+.sig b{display:block}
+/* S3 results */
+.col + .ba-row,.center + .ba-row{margin-top:28px}
+.ba-row{display:grid;gap:18px;align-items:center;margin:0 auto 40px;max-width:860px}
+.ba-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-radius:var(--r-md);overflow:hidden;background:var(--navy);padding:6px;box-shadow:var(--shadow)}
+.ba-pair figure{margin:0;position:relative}
+.ba-pair img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+.ba-pair .slot.img{aspect-ratio:4/5;min-height:0;border-radius:8px;font-size:12px}
+.ba-pair figcaption{position:absolute;top:8px;left:8px;background:rgba(8,13,26,.75);color:#fff;font:600 11px/1 var(--font-body);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:4px}
+.ba-blurb .name{font:24px/1.1 var(--font-serif);margin:0 0 6px}
+.ba-blurb .result{font-weight:700;margin:0 0 6px}
+.ba-blurb p{margin:0 0 6px}
+.ba-row:not(:has(.ba-pair)){display:block;max-width:var(--col);text-align:center;border-top:1px solid color-mix(in srgb,var(--gold) 40%,transparent);padding-top:22px}
+.ba-pair.single{grid-template-columns:1fr;max-width:340px;justify-self:center}
+/* S4 method */
+.pillars{display:grid;gap:14px;margin:28px auto 0;max-width:var(--wide)}
+.pillar{border:1px solid #D7E0E8;border-radius:var(--r-md);padding:22px;background:#fff}
+.pillar .num{font:44px/1 var(--font-display);color:var(--gold-ink)}
+.discover{display:grid;gap:22px;margin-top:40px}
+.disc-card{border:1px dashed var(--gold);border-radius:var(--r-md);overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.disc-card h3{background:var(--navy);color:#fff;margin:0;padding:14px 18px;font-size:19px}
+.disc-card ul,.check{margin:0;padding:16px 18px 18px;list-style:none}
+.check{padding:0}
+.disc-card li,.check li{padding-left:30px;position:relative;margin:0 0 12px}
+.disc-card li:before,.check li:before{content:"✓";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--gold);color:var(--on-accent);font:700 12px/18px var(--font-body);text-align:center}
+/* S5 offer */
+.offer-cards{display:grid;gap:18px;margin:30px auto 0;max-width:760px}
+.ocard{position:relative;background:#fff;color:var(--ink);border-radius:var(--r-md);padding:30px 22px 20px;overflow:hidden}
+.dark .ocard h3,.ocard h3{margin:6px 0 8px;color:var(--ink)}
+.ocard p{margin:0 0 .6em;font-size:16px;position:relative;z-index:1;text-wrap:pretty}
+.ocard .pill{position:absolute;top:-1px;left:18px;background:var(--gold);color:var(--on-accent);font:600 12px/1 var(--font-body);letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;border-radius:0 0 6px 6px}
+.ocard .big{position:absolute;right:14px;bottom:-14px;font:110px/1 var(--font-serif);color:color-mix(in srgb,var(--gold) 18%,transparent)}
+.friction{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin-top:26px;font-size:15px}
+.friction span.f{display:inline-flex;align-items:center;gap:8px;text-align:left}
+@media (max-width:767px){.friction{flex-direction:column;align-items:flex-start;max-width:var(--col);margin-left:auto;margin-right:auto}}
+.friction i{flex:0 0 18px;width:18px;height:18px;border-radius:50%;background:var(--gold);display:inline-block}
+/* S6 reviews */
+.reviews{display:grid;gap:16px;margin-top:30px}
+.review{background:#fff;border:1px solid #D7E0E8;border-radius:var(--r-md);padding:20px;box-shadow:var(--shadow)}
+.review p{text-wrap:pretty}
+.review .stars{color:var(--gold-ink);letter-spacing:2px;margin-bottom:8px}
+.review .who{display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:700;font-size:15px}
+.review .who img,.review .who .slot.img{width:40px;height:40px;min-height:40px;border-radius:50%;object-fit:cover;font-size:9px;padding:2px}
+/* S8 credentials */
+.cred{display:grid;gap:22px;align-items:center;max-width:900px;margin:30px auto 0}
+.cred-list{display:grid;gap:10px}
+.cred-list div{background:var(--off);border-radius:var(--r-sm);padding:12px 14px;font-size:16px}
+.cred:not(:has(.cred-photo)){grid-template-columns:1fr !important;max-width:var(--col)}
+.cred-photo{max-width:320px;margin:0 auto;border:1px dashed var(--gold);border-radius:var(--r-md);padding:10px;background:linear-gradient(180deg,var(--off),#fff)}
+.cred-photo .slot.img{min-height:320px}
+.laurels{display:grid;grid-template-columns:1fr;gap:16px;margin:34px auto 0;max-width:900px}
+.laurel{text-wrap:balance;text-align:center;font:600 13px/1.4 var(--font-body);text-transform:uppercase;letter-spacing:.03em;padding:16px 14px 14px;border-top:3px solid var(--gold);background:var(--off);border-radius:0 0 var(--r-sm) var(--r-sm)}
+.laurel:before{content:"✦";display:block;color:var(--gold-ink);font-size:16px;margin-bottom:6px}
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:30px auto 0;max-width:760px}
+.team figure{margin:0;text-align:center;font-size:13px;line-height:1.35;text-wrap:balance}
+.team img,.team .slot.img{width:100%;aspect-ratio:1;min-height:0;object-fit:cover;object-position:top;border-radius:50%;margin-bottom:6px;font-size:11px}
+.team b{display:block;font-size:14px}
+/* S9 comparison */
+.cmp-wrap{overflow-x:auto;margin:30px -20px 0;padding:0 20px}
+@media (max-width:767px){.cmp-wrap{margin:30px 0 0;padding:0;overflow:visible}table.cmp,.cmp-wrap table.cmp{display:block;width:100%;min-width:0 !important;box-shadow:none;background:none}.cmp thead{display:none}.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block}.cmp tr{background:#fff;border-radius:var(--r-md);box-shadow:var(--shadow);margin:0 0 14px;overflow:hidden}.cmp tbody th{font-size:16px;border-bottom:1px solid #E3E9EF}.cmp td{border:0;padding:8px 14px}.cmp td:before{content:attr(data-label);display:block;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.cmp td.us{border-left:0;border-right:0;background:color-mix(in srgb,var(--gold) 12%,#fff)}}
+table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:640px;font-size:15px;background:#fff;box-shadow:var(--shadow);border-radius:var(--r-md)}
+.cmp th,.cmp td{padding:14px;text-align:left;vertical-align:top;border-bottom:1px solid #E3E9EF}
+.cmp .us{background:color-mix(in srgb,var(--gold) 12%,transparent);border-left:2px dashed var(--gold);border-right:2px dashed var(--gold)}
+.cmp thead .us{white-space:nowrap;font-size:20px;font:24px/1 var(--font-display);letter-spacing:.04em;color:var(--navy)}
+.cmp tbody th{font-weight:700;width:24%}
+@media (max-width:767px){.cmp tbody th{width:auto;text-wrap:pretty}}
+.swipe{display:none;font-size:13px;color:var(--muted);text-align:right;margin:8px 0 0}
+/* S10 three */
+.three{display:grid;gap:28px;margin-top:34px}
+.three .n{font:56px/1 var(--font-serif);color:var(--gold-ink);display:block;margin-bottom:8px}
+.three h3{font:22px/1.1 var(--font-display);letter-spacing:.05em;color:#fff;border-bottom:1px solid color-mix(in srgb,var(--gold) 50%,transparent);padding-bottom:10px}
+/* S11 get */
+.get{display:grid;gap:12px;max-width:var(--col);margin:28px auto 0}
+.get div{background:var(--off);border-radius:var(--r-sm);padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+.get .dot{flex:0 0 26px;height:26px;border-radius:50%;background:var(--gold);color:var(--on-accent);display:grid;place-items:center;font:16px/1 var(--font-display)}
+/* S12 steps */
+.steps{display:grid;gap:16px;margin-top:30px}
+.step{background:#fff;border-radius:var(--r-md);padding:24px 20px;text-align:center;box-shadow:var(--shadow)}
+.step .circle{width:56px;height:56px;border-radius:50%;background:color-mix(in srgb,var(--gold) 30%,transparent);display:grid;place-items:center;margin:0 auto 12px;font:26px/1 var(--font-serif)}
+/* S13 */
+.nofor{display:grid;grid-template-columns:1fr;gap:12px;max-width:760px;margin:26px auto 0}
+.nofor div{text-wrap:balance;background:#fff;border:1px solid #D7E0E8;border-radius:var(--r-md);padding:18px 14px;text-align:center;font-size:15px}
+.nofor div:before{content:"✕";display:block;color:var(--gold-ink);font-weight:700;font-size:20px;margin-bottom:6px}
+/* S14 */
+.paths{display:grid;gap:16px;margin-top:30px}
+.path.p1 .check li:before{content:"×";background:color-mix(in srgb,var(--muted) 18%,transparent);color:var(--ink)}
+.path{background:#fff;border-radius:var(--r-md);padding:26px 22px;box-shadow:var(--shadow)}
+.path .n{font:56px/1 var(--font-serif);color:var(--navy);display:block;margin-bottom:6px}
+/* S15 */
+.case{max-width:860px;margin:0 auto 34px;display:grid;box-shadow:var(--shadow);border-radius:var(--r-md);overflow:hidden;background:#fff}
+.case header{background:var(--navy);color:#fff;padding:18px 20px}
+.case header h3{margin:0;color:#fff}
+.case header small{color:var(--gold-ink);font-weight:600}
+.case .body{padding:20px;display:grid;gap:18px}
+.case .body > *{min-width:0}
+.case .body:not(:has(.imgs)){grid-template-columns:1fr !important}
+.case .imgs.single{grid-template-columns:1fr;max-width:300px}
+.case .imgs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.case .imgs figure{margin:0;position:relative}
+.case .imgs figcaption{position:absolute;top:8px;left:8px;background:rgba(8,13,26,.75);color:#fff;font:600 11px/1 var(--font-body);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:4px}
+.case .imgs img,.case .imgs .slot.img{aspect-ratio:4/5;min-height:0;object-fit:cover;border-radius:8px;width:100%;font-size:12px}
+.facts{list-style:none;margin:0;padding:12px 0 0;border-top:1px dashed var(--gold)}
+.facts li{padding-left:14px;position:relative;margin:0 0 6px;font-size:15px}
+.facts li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+/* S16 FAQ */
+.faq{max-width:760px;margin:28px auto 0;counter-reset:faq}
+.faq details{counter-increment:faq}
+.faq summary .q:before{content:"Q" counter(faq)}
+.faq details{background:#fff;border:1px solid #D7E0E8;border-radius:var(--r-md);margin:0 0 10px;padding:0 18px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;display:flex;gap:12px;align-items:baseline;text-wrap:balance}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .q{font:26px/1 var(--font-serif);color:var(--gold-ink);flex:0 0 auto}
+.faq details > div{padding:0 0 16px}
+/* S17 form */
+.form{max-width:520px;margin:26px auto 0;display:grid;gap:12px}
+.form label{font-size:14px;font-weight:600;color:var(--off);display:block;text-wrap:balance;line-height:1.35}
+.form input,.form select{width:100%;padding:15px 14px;border-radius:var(--r-sm);border:1px solid #CBD5E1;font:16px var(--font-body);background:#fff;color:var(--ink)}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .radio{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--off)}
+.form .radio input{width:auto;margin-top:4px}
+footer p{max-width:760px}
+footer{background:var(--navy-2);color:var(--muted-dark);font-size:13px;padding:30px 0}
+footer a{color:inherit;text-decoration:underline}
+@media (min-width:768px){
+  section{padding:96px 0}
+  .hero{padding:80px 0 88px}
+  .hero-grid{grid-template-columns:1.15fr .85fr;gap:48px}
+  .hero-photo{max-width:420px}
+  .swipe{display:none}
+  .col > h2,.col > h1{margin-left:-110px;margin-right:-110px}
+  .hero-grid > div:first-child{display:block}
+  .stats:not(:has(> :nth-child(4))){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+  .stats:not(:has(> :nth-child(4))) div:last-child:nth-child(odd){grid-column:auto}
+  .team{grid-template-columns:repeat(3,1fr)}
+  .ba-row{grid-template-columns:1.2fr 1fr;gap:34px}
+  .ba-row.flip .ba-pair{order:2}
+  .pillars{grid-template-columns:repeat(3,1fr)}
+  .discover{grid-template-columns:1fr 1fr}
+  .discover:has(> :nth-child(3):last-child){grid-template-columns:repeat(3,1fr);max-width:var(--wide)}
+  .offer-cards{grid-template-columns:1fr 1fr}
+  .offer-cards:has(> :nth-child(3):last-child){grid-template-columns:repeat(3,1fr);max-width:var(--wide)}
+  .reviews{grid-template-columns:repeat(3,1fr)}
+  .cred{grid-template-columns:1.2fr .8fr}
+  .laurels{display:flex;flex-wrap:wrap;justify-content:center}
+  .laurel{flex:0 1 calc((100% - 32px)/3)}
+  .laurels:has(> :nth-child(4):last-child) .laurel{flex-basis:calc((100% - 48px)/4)}
+  .team{display:flex;flex-wrap:wrap;justify-content:center;max-width:var(--wide)}
+  .team figure{flex:0 1 150px}
+  .three{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .nofor{grid-template-columns:1fr 1fr}
+  .paths{grid-template-columns:1fr 1fr}
+  .case .body{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+}
+</style>
+<meta property="og:title" content="Strong Standard Game Plan Call"><meta name="description" content="A free 60-minute call for busy professionals who are putting in the work and not seeing it, with a team led by Dr. Joey Munoz, PhD in Nutritional Sciences."><meta property="og:description" content="A free 60-minute call for busy professionals who are putting in the work and not seeing it, with a team led by Dr. Joey Munoz, PhD in Nutritional Sciences."><style>/* Page-level overrides on top of the Funnel 1 kit (Strong Standard, round 2 structural pass). */
+
+/* Hero */
+.hero-grid{align-items:center}
+.hero-photo > img{border-radius:var(--r-lg);aspect-ratio:4/4.6;object-fit:cover;object-position:50% 100%}
+@media (min-width:1024px){.hero-photo{max-width:470px}}
+@media (max-width:767px){
+  .hero{padding-top:12px}.hero h1{font-size:25px;line-height:1.2;margin-bottom:8px}.hero .sub{font-size:16px;line-height:1.42}.hero .cta{margin-top:12px}.hero .under{margin-top:6px}.hero .stats div{padding:8px 12px;font-size:13.5px}.hero .stats strong{font-size:23px;margin-bottom:2px}
+  .hero-grid .stats{order:1;margin-top:10px}.hero-photo{order:2;margin-top:26px}
+  .hero .eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .hero .eyebrow::before{content:"";flex:0 0 46px;width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:#1c2a4a url(assets/69e11b0150b9a3263a54cd77.webp) 60% 34%/250% no-repeat}
+}
+@media (min-width:1024px){.hero h1{font-size:40px;line-height:1.16}}
+
+/* Letter */
+.pull{font:400 26px/1.25 var(--font-serif) !important;border-left:3px solid var(--gold);padding-left:16px;margin:28px 0 !important}
+.pains{display:grid;gap:10px;margin:22px 0 26px}
+.pains p{margin:0 !important;background:#EEF3F7;border-left:3px solid var(--gold);border-radius:var(--r-sm);padding:14px 16px}
+@media (min-width:768px){
+  .pains{grid-template-columns:1fr 1fr;gap:14px;width:min(940px,92vw);position:relative;left:50%;transform:translateX(-50%)}
+  .pains p:last-child:nth-child(odd){grid-column:1/-1}
+  .pull{font-size:34px !important;text-align:center;border-left:0;padding-left:0;margin:40px 0 !important}
+  .sig img{width:88px;height:88px}
+}
+
+/* Named method */
+#s4 li,#s4 p{text-wrap:pretty}
+
+/* Offer block */
+.ocard{display:flex;flex-direction:column}.ocard .pill{align-self:flex-start}.ocard .big{display:none}
+.ocard p:last-of-type{margin-top:auto;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--gold) 55%,transparent);font-weight:600}
+.friction i{position:relative}.friction i::after{content:"\2713";position:absolute;inset:0;font:700 11px/18px var(--font-body);font-style:normal;color:var(--navy);text-align:center}
+
+/* Review wall */
+.review{display:flex;flex-direction:column}.review .who{margin-top:auto;padding-top:12px;align-items:flex-start}
+.review .who img{flex:0 0 56px;width:56px;height:56px;min-height:56px;object-fit:cover}
+.who-t{display:flex;flex-direction:column;gap:2px}.who-t .role{font-weight:400;font-size:14px;line-height:1.35;color:var(--muted)}
+
+/* Memo */
+#s7 .wrap.col{background:#fff;border-top:4px solid var(--gold);border-radius:12px;box-shadow:var(--shadow);padding:28px 20px 30px}
+#s7 h2::before{content:"From: Dr. Joey Munoz, PhD";display:block;font:600 13px/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+#s7 .icon-badge{width:64px;height:64px;color:transparent;border:2px solid var(--gold);background:#1c2a4a url(assets/69e11b0150b9a3263a54cd77.webp) 60% 34%/250% no-repeat}
+@media (max-width:767px){#s7 .wrap.col{margin-left:16px;margin-right:16px;width:auto}#s7 h2{font-size:24px}}
+
+/* Credentials and team */
+#s8 .wrap{display:flex;flex-direction:column}#s8 .wrap > *{order:2}#s8 .wrap > .icon-badge,#s8 .wrap > h2{order:0}#s8 .wrap > .team{order:1;width:100%}#s8 .wrap > .cta{order:3}#s8 .wrap > .cred,#s8 .wrap > .laurels{width:100%}
+.team img{background:#1b2c46}.team figure{text-wrap:balance}.team figure b{display:block;font-size:15px;margin-bottom:2px}.team figure br{display:none}
+.cred-list > div{display:flex;gap:12px;align-items:flex-start}.cred-list > div::before{content:"\2713";flex:0 0 22px;height:22px;border-radius:50%;background:var(--gold);color:var(--navy);font:700 13px/22px var(--font-body);text-align:center}
+.laurels{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;max-width:760px}
+.laurels::before{content:"Dr. Joey has been a guest on:";flex:0 0 100%;text-align:center;font:700 15px/1.3 var(--font-body);opacity:.8;margin-bottom:4px}
+.laurels .laurel{flex:0 1 auto;max-width:100%;white-space:normal;text-wrap:balance;background:none;border:1px solid rgba(8,13,26,.2);border-radius:999px;padding:8px 16px;font-size:13px}.laurel:before{display:none}
+
+/* Comparison table */
+@media (min-width:768px){table.cmp,.cmp-wrap table.cmp{box-shadow:none;border:1px solid rgba(8,13,26,.10)}}
+
+/* Guarantee */
+#s10 .col.lines{border:1px solid var(--gold);border-radius:12px;padding:20px 22px;background:rgba(200,169,110,.08);text-align:center}
+#s10 .col.lines p{margin:0}
+.three > div{border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:22px}
+
+/* What you get: phases strip */
+.phases{display:grid;grid-template-columns:repeat(3,1fr);max-width:860px;margin:30px auto 0;position:relative;text-align:center}
+.phases::before{content:"";position:absolute;top:17px;left:16.6%;right:16.6%;height:2px;background:var(--gold)}
+.phases div{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 6px}
+.phases span{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--navy);font:700 16px/36px var(--font-body);display:block}
+.phases b{font:400 19px/1.2 var(--font-serif);margin-top:4px}.phases small{font-size:14px;line-height:1.35;color:var(--muted);text-wrap:balance}
+
+/* How it works, two paths, FAQ */
+#s12 .icon-badge{display:none}
+.path:not(.p1){background:var(--navy);border:2px solid var(--gold)}.path:not(.p1) h3,.path:not(.p1) li{color:#fff}.path:not(.p1) .n{color:var(--gold)}
+summary::after{content:"+";margin-left:auto;font:400 24px/1 var(--font-body);color:var(--gold-ink)}details[open] summary::after{content:"\2212"}
+
+/* Apply form */
+#apply form.form{background:#141a2b;border:1px solid rgba(201,168,106,.35);border-radius:16px;padding:22px 18px}
+.form select{appearance:none;-webkit-appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23080D1A' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.form input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold);flex:0 0 20px}
+#apply form .btn{width:100%;white-space:nowrap;padding-left:12px;padding-right:12px}
+@media (max-width:767px){#apply form .btn{font-size:16px}}
+
+@media (min-width:768px){
+  .three h3{min-height:2.3em;display:flex;align-items:flex-end}.nofor div{font-size:17px}
+  .ba-row.flip{grid-template-columns:1fr 1.2fr}
+  .case .body{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  #s7 .wrap.col{max-width:760px;padding:48px 56px}
+  #s13 .wrap{max-width:760px;background:#141a2b;border:1px solid rgba(201,168,106,.35);border-radius:16px;padding:36px 56px}#s13 h2{text-wrap:balance}
+  #apply form.form{padding:36px 40px}
+}
+
+/* --- structural pass 2 --- */
+.proof-one{max-width:560px;margin:28px auto 0;text-align:left}.proof-one .review{height:auto}
+#s13 .proof-one .review{color:var(--navy)}
+@media (min-width:768px){.mo{display:none}.reviews{grid-template-columns:repeat(3,1fr)}}
+.pull2{font-size:22px !important}
+@media (min-width:768px){.pull2{font-size:26px !important;text-align:left;border-left:3px solid var(--gold);padding-left:18px}}
+.pull-dark{font:400 28px/1.2 var(--font-serif) !important;color:var(--gold) !important;margin:26px 0 !important}
+@media (min-width:768px){.pull-dark{font-size:36px !important;text-align:center}}
+.pillar{border-top:3px solid var(--gold);background:#F6F8FB}
+.cmp .us{border-left:2px solid var(--gold);border-right:2px solid var(--gold)}
+.cmp thead .us{background:var(--navy);color:var(--gold)}
+@media (min-width:768px){.cmp td.us{position:relative;padding-left:40px}.cmp td.us::before{content:"\2713";position:absolute;left:14px;top:16px;width:18px;height:18px;border-radius:50%;background:var(--gold);color:var(--navy);font:700 11px/18px var(--font-body);text-align:center}}
+@media (max-width:767px){.cmp td.us{border-left:3px solid var(--gold);border-right:0}}
+#s10 h2::before{content:"STRONG\A STANDARD\A GUARANTEE";white-space:pre;display:flex;align-items:center;justify-content:center;width:96px;height:96px;margin:0 auto 18px;border-radius:50%;border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:4px;font:700 11px/1.3 var(--font-body);letter-spacing:.12em;color:var(--gold);text-align:center}
+.apply-proof{margin:18px 0 22px;padding:14px 18px;border-left:3px solid var(--gold);background:rgba(255,255,255,.05);border-radius:0 12px 12px 0;text-align:left}
+.apply-proof img{flex:0 0 64px;width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 12%}
+.apply-proof p{margin:0 0 4px !important;font:400 19px/1.3 var(--font-serif)}.apply-proof b{display:block;font-size:14px}.apply-proof span{font-size:13px;opacity:.8}
+.form label{margin-bottom:6px}
+@media (max-width:767px){#s7 .btn{white-space:nowrap;font-size:16px;padding-left:14px;padding-right:14px}}
+@media (min-width:1024px){
+  #apply .wrap.col{max-width:1060px;display:grid;grid-template-columns:1fr 520px;column-gap:64px;align-content:center;align-items:start}
+  #apply .wrap.col > *{grid-column:1;text-align:left;margin-left:0;margin-right:0;max-width:none}
+  #apply .wrap.col > .friction{justify-content:flex-start;flex-direction:column;align-items:flex-start;gap:10px;margin-top:6px}
+  #apply .wrap.col > form.form{grid-column:2;grid-row:1 / span 8;margin-top:0}
+}
+
+/* --- final polish --- */
+.pull2{text-wrap:balance}
+#s4 .col.lines,#s4 .wrap > p{text-align:center}
+.apply-who{display:flex;gap:12px;align-items:center;margin-top:4px;text-align:left}
+.apply-who i{flex:0 0 56px;width:56px;height:56px;border-radius:50%;border:2px solid var(--gold);background:#1c2a4a url(assets/69e11b0150b9a3263a54cd77.webp) 60% 34%/250% no-repeat}
+.apply-who b{display:block;font-size:15px}.apply-who span{font-size:13px;opacity:.8}
+.path .cta{margin-top:auto;padding-top:18px;text-align:left}.path{display:flex;flex-direction:column}.path .cta .under{color:rgba(255,255,255,.75)}
+footer .wrap::before{content:"STRONG STANDARD";display:block;font:26px/1 var(--font-display);letter-spacing:.08em;color:var(--gold);margin-bottom:14px}
+@media (min-width:1024px){
+  .hero-grid > div:first-child{display:contents}
+  .hero-grid{grid-template-columns:1.2fr 1fr;column-gap:56px;row-gap:0;align-items:start}
+  .hero-grid .eyebrow,.hero-grid h1,.hero-grid .sub,.hero-grid .cta{grid-column:1}
+  .hero-grid .hero-photo{grid-column:2;grid-row:1 / span 4;align-self:stretch;max-width:none;margin:0;display:flex}
+  .hero-grid .hero-photo > img{height:100%;width:100%;aspect-ratio:auto;min-height:0;object-fit:cover;object-position:40% 0}
+  .hero-grid .stats{grid-column:1 / -1;grid-template-columns:repeat(4,1fr);margin-top:40px}
+  #apply .wrap.col{align-items:center}
+  #apply .wrap.col > form.form{grid-row:1 / span 8;align-self:start}
+}
+
+/* --- after the last score: defects named by both reviewers --- */
+.pillar .num{font:56px/1 var(--font-serif)}
+#s2 .wrap > h2 + p{text-align:center}
+.cmp thead th{vertical-align:middle}
+#s13 .proof-one{max-width:none}
+.team figure{font-size:13px}
+.hero-photo{overflow:hidden;border-radius:var(--r-lg)}
+.path .cta .btn{display:block;text-align:center;white-space:nowrap;padding-left:10px;padding-right:10px}
+@media (max-width:767px){.path .cta .btn{font-size:16px}}
+@media (min-width:768px){.path.p1{align-self:center}}
+@media (min-width:1024px){
+  .hero-grid .hero-photo > img{object-position:45% 100%;transform:scale(1.14);transform-origin:50% 100%}
+  #apply .wrap.col > .apply-left{align-self:center;text-align:left}
+  #apply .wrap.col > .apply-left > *{text-align:left;margin-left:0;margin-right:0;max-width:none}
+  #apply .wrap.col > form.form{grid-row:1}
+}
+
+/* Hero photo tag as an Instagram line */
+.hero-photo .tag{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:9px 16px}
+.hero-photo .tag b{font-weight:700}.hero-photo .tag .vb{flex:0 0 17px}
+.hero-photo .tag .fc{font-weight:500;color:#4A5A6E;padding-left:8px;margin-left:2px;border-left:1px solid rgba(8,13,26,.18)}
+@media (max-width:767px){.hero-photo .tag{font-size:13px;padding:8px 12px;gap:5px}.hero-photo .tag .fc{padding-left:6px}}
+
+/* Method section: phases as three cards */
+.disc-card h3{font:22px/1.2 var(--font-serif)}
+#s4 .discover{margin-top:18px}
+@media (max-width:767px){.hero .eyebrow{font-size:17px;line-height:1.2}}
+.hero h1{text-wrap:balance}
+@media (min-width:1024px){.hero h1{font-size:38px}}
+
+/* Hero headline: gold swipe under the method name (Gray, 2026-11-24) */
+.hero h1 .hl{color:#fff;background:none;padding:0;margin:0;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:.2em;text-underline-offset:.1em;text-decoration-skip-ink:none}
+.hero h1{line-height:1.3 !important}
+
+/* Method section: the two recipes side by side */
+.recipes{display:grid;gap:12px;margin:22px 0;text-align:left}
+.rc{border-radius:12px;padding:18px 20px;border:1px solid rgba(8,13,26,.12);background:#fff}
+.rc b{display:block;font:22px/1.2 var(--font-serif);margin-bottom:6px}.rc span{display:block;line-height:1.5}
+.rc.old{background:#F1F3F6;color:#4A5A6E}.rc.old b{color:#4A5A6E}
+.rc.new{border:2px solid var(--gold);background:#FBF7EF;color:var(--navy)}
+@media (min-width:768px){.recipes{grid-template-columns:1fr 1fr;gap:16px;width:min(860px,92vw);position:relative;left:50%;transform:translateX(-50%)}}
+.cmp thead .us{white-space:normal;font-size:21px}
+
+/* after round 8 */
+.hero h1 .hl{text-underline-offset:.17em}
+@media (max-width:767px){.hero h1{margin-bottom:4px !important}.hero .sub{margin:0 !important}.hero .cta{margin-top:10px !important}.hero .under{margin-top:4px}.hero-grid .stats{margin-top:8px}.rc b{font-size:19px}}
+.who-t .role{color:var(--navy);font-weight:600}
+#s13 li{text-wrap:pretty}
+@media (min-width:1024px){.hero-grid .hero-photo > img{object-position:30% 100%;transform:scale(1.12);transform-origin:0% 100%}}
+@media (max-width:767px){.hero h1{font-size:22.5px !important;line-height:1.32 !important;text-wrap:pretty !important}}
+@media (max-width:767px){.hero h1{font-size:25px !important;line-height:1.3 !important;text-wrap:balance !important}.hero .eyebrow{font-size:19px}}
+
+/* --- round 9 revisions --- */
+@media (max-width:767px){
+  .hero-grid{gap:12px !important}
+  .hero h1{font-size:24px !important}
+  .hero .eyebrow{margin-bottom:0 !important}
+  .hero-grid .stats{margin-top:6px !important}.hero-photo{margin-top:16px !important}
+  .team figure.team-joey{grid-column:1 / -1;max-width:190px;margin:0 auto}
+}
+.team figure.team-joey img{outline:2px solid var(--gold);outline-offset:3px;object-position:58% 12%}
+#s3 .under.center.col{text-align:center;margin-inline:auto}
+.ocard p{text-wrap:pretty}
+.case .body{align-items:center}
+#s10 .three{align-items:stretch}#s10 .three > div{padding-bottom:22px}
+.pillar{padding-bottom:22px}
+@media (min-width:1024px){
+  .hero-grid .stats div{padding:18px 22px;font-size:16px;text-align:center}.hero-grid .stats strong{font-size:36px;margin-bottom:6px}
+  .hero-grid .sub{max-width:600px;text-wrap:balance}
+  .get .nb,#s10 .three .nb{white-space:normal}
+  #s2 .wrap.col.lines{max-width:760px}
+  #s5 .col.lines{max-width:860px}
+  #s11 .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:26px 44px;align-items:center;max-width:1100px}
+  #s11 .wrap > .icon-badge,#s11 .wrap > h2,#s11 .wrap > .cta{grid-column:1 / -1}
+  #s11 .wrap > .icon-badge{justify-self:center}
+  #s11 .get{margin:0;max-width:none}#s11 .proof-one{margin:0;max-width:none}
+}
+@media (min-width:1024px){.hero-grid .hero-photo{max-width:450px;width:100%;justify-self:end}}
+
+/* round 10: visible layout faults */
+@media (min-width:1024px){#s8 .team figure{flex:0 1 134px}#s5 .offer-cards{max-width:860px;margin-inline:auto}#s11 .wrap{max-width:var(--wide)}}
+
+/* ===== SPACING PASS (frameworks/px-page-build/SPACING-SOP.md v1.1; Gray, 2026-11-25) =====
+   One scale: 4 8 12 16 24 32 48 64 96. Section padding 64 phone / 96 desktop. Heading to text 16, to cards 24
+   (24 / 32 desktop). 32 above every button, 8 under it. Inside a group is always tighter than between groups. */
+section{padding:64px 0}
+@media(min-width:768px){section{padding:96px 0}}
+.icon-badge{margin-bottom:12px}
+section h2{margin-bottom:16px}
+section h2 + .reviews,section h2 + .cred,section h2 + .cmp-wrap,section h2 + .get,section h2 + .steps,section h2 + .nofor,section h2 + .paths,section h2 + .faq,section h2 + .case{margin-top:24px}
+@media(min-width:768px){
+  section h2{margin-bottom:24px}
+  section h2 + .reviews,section h2 + .cred,section h2 + .cmp-wrap,section h2 + .get,section h2 + .steps,section h2 + .nofor,section h2 + .paths,section h2 + .faq,section h2 + .case{margin-top:32px}
+}
+section .lines > p{margin-bottom:16px}
+section .lines > p:last-child{margin-bottom:0}
+.cta{margin-top:32px}
+.under,.lines p.under{margin-top:8px}
+.discover{gap:24px;margin-top:32px}
+#s4 .discover{margin-top:16px}
+.cred{gap:24px}
+.cred-list{gap:12px}
+.team{gap:16px;margin-top:32px}
+.three{gap:24px;margin-top:32px}
+.three > div,#s10 .three > div{padding:24px}
+.case{margin-bottom:32px}
+.faq details{margin-bottom:12px}
+.form{margin-top:24px;gap:16px}
+.form label{margin-bottom:8px}
+.pull{margin:32px 0 !important}
+.pull-dark{margin:24px 0 !important}
+.pains{gap:12px;margin:24px 0}
+.recipes{gap:12px;margin:24px 0}
+.proof-one{margin-top:32px}
+.apply-proof{margin:16px 0 24px}
+.friction{margin-top:24px}
+.ocard p{margin-bottom:8px}
+.path{padding:24px}
+.step{padding:24px 20px}
+#apply form.form{padding:24px 16px}
+#s7 .wrap.col{padding:32px 20px}
+@media(max-width:767px){
+  .form .two{grid-template-columns:1fr;gap:16px}
+  .hero.dark{padding-top:16px !important}
+  .hero .eyebrow{margin-bottom:8px !important}
+  .hero h1{margin-bottom:12px !important}
+  .hero .sub{margin:0 !important;font-size:16px !important;line-height:1.5 !important}
+  .hero .hero-grid{row-gap:0 !important}
+  .hero .cta{margin-top:24px !important}
+  .hero .under{margin-top:8px !important}
+  .hero-grid .stats{margin-top:48px !important}
+  .hero-photo{margin-top:24px !important}
+}
+
+/* Natalya copy update 2026-11-25: the longer headline needs a tablet size (768-1023px), or "PhD-led" sits alone on a line */
+@media (min-width:768px) and (max-width:1023px){.hero h1{font-size:36px}}
+/* Polish audit r5: product-name headings fit narrow phones (320 to 400px) */
+@media (max-width:400px){#s4 h2,#s9 h2,#apply h2{font-size:min(28px,6.4vw)}}
+</style><style>/* ===== v2: Keystone's formula in Strong Standard's kit (tokens: --navy --gold --gold-ink --muted, DM Serif Display / DM Sans / Bebas Neue,
+   radius 6/12/20, spacing scale 4 8 12 16 24 32 48 64 96) ===== */
+.hl2{background:linear-gradient(transparent 52%,color-mix(in srgb,var(--gold) 40%,transparent) 52%);color:inherit;padding:0 2px}
+.v2-tile{width:48px;height:48px;border-radius:var(--r-md);background:var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.v2-tile .ico{width:26px;height:26px;stroke:var(--navy)}
+.ico{fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:24px;height:24px;flex:0 0 auto}
+section h2{font-size:44px !important;line-height:1.15 !important;text-wrap:balance}
+@media (max-width:767px){section h2{font-size:30px !important;line-height:1.18 !important}}
+/* every section keeps the page rhythm; v2 sections centre their headline and run copy in a left-aligned column */
+.v2{padding:96px 0}.v2.tint2{background:var(--surface,#EEF3F7)}
+@media (max-width:767px){.v2{padding:64px 0}}
+.v2-wrap{width:min(1080px,100% - 32px);margin:0 auto;text-align:center}
+.v2-col{max-width:640px;margin:32px auto 0;text-align:left}
+.v2-col p,.v2-col li{font:400 18px/1.75 var(--font-body);color:var(--ink,#080D1A)}
+.v2-col p{margin:0 0 24px}
+.v2-kicker{font:400 18px/1 var(--font-display);letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin:0 0 12px}
+.v2-lede{max-width:640px;margin:16px auto 0;font:400 18px/1.6 var(--font-body);color:var(--muted)}
+/* tight check lists */
+.v2-checks{list-style:none;margin:0 0 32px;padding:0;text-align:left}
+.v2-checks li{position:relative;padding-left:36px;margin:0 0 16px;font:400 18px/1.55 var(--font-body)}
+.v2-checks.tight li{margin-bottom:12px}
+.v2-checks li::before{content:"";position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23080D1A' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.v2-turn{font:400 26px/1.35 var(--font-serif) !important;margin:8px 0 24px !important}
+.v2-sig{display:flex;align-items:center;gap:16px;margin-top:32px;padding-top:24px;border-top:1px solid var(--border,rgba(8,13,26,.10))}
+.v2-sig img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:60% 25%;border:2px solid var(--gold)}
+.v2-sig b{display:block;font:700 17px/1.3 var(--font-body)}.v2-sig span{font:400 15px/1.4 var(--font-body);color:var(--muted)}
+.v2 .cta{margin-top:48px}
+/* ----- hero: full-width headline over a darkened photo, stats bar with an icon each ----- */
+.v2-hero{position:relative;color:#fff;text-align:center;background:var(--navy) url(assets/v2-hero-bg.webp) 62% 30%/cover no-repeat;padding:96px 16px 0}
+.v2-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(color-mix(in srgb,var(--navy) 72%,transparent),color-mix(in srgb,var(--navy) 58%,transparent) 50%,color-mix(in srgb,var(--navy) 92%,transparent) 88%,var(--navy))}
+.v2-hero h1,.v2-sub,.v2-eyebrow{text-shadow:0 2px 16px var(--navy)}
+.v2-hero > *{position:relative}
+.v2-hero-in{max-width:1000px;margin:0 auto}
+.v2-eyebrow{display:inline-flex;align-items:center;gap:12px;font:400 20px/1 var(--font-display);letter-spacing:.08em;color:var(--gold);text-transform:uppercase;margin:0 0 24px}
+.v2-eyebrow i{width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:var(--navy) url(assets/69e11b0150b9a3263a54cd77.webp) 60% 34%/250% no-repeat}
+.v2-hero h1{font:400 56px/1.12 var(--font-serif);color:#fff;margin:0 0 24px;text-wrap:balance}
+.v2-hero h1 .hl2{background:none;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:.12em;text-underline-offset:.14em}
+.v2-sub{max-width:720px;margin:0 auto 32px;font:400 20px/1.55 var(--font-body);color:color-mix(in srgb,#fff 86%,transparent)}
+.v2-hero .cta{margin:0}.v2-hero .under{color:color-mix(in srgb,#fff 70%,transparent)}
+.v2-stats{display:grid;grid-template-columns:repeat(4,1fr);max-width:1000px;margin:64px auto 0;border-top:1px solid color-mix(in srgb,var(--gold) 40%,transparent)}
+.v2-stats div{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 8px 32px}
+.v2-stats .ico{width:32px;height:32px}
+.v2-stats strong{font:400 30px/1 var(--font-display);color:var(--gold);letter-spacing:.04em}
+.v2-stats span{font:400 15px/1.3 var(--font-body);color:color-mix(in srgb,#fff 80%,transparent)}
+@media (max-width:767px){
+  .v2-hero{padding:48px 16px 0;background-position:64% 20%}
+  .v2-eyebrow{font-size:16px;gap:8px;margin-bottom:16px}.v2-eyebrow i{width:40px;height:40px}
+  .v2-hero h1{font-size:32px;line-height:1.16;margin-bottom:16px}
+  .v2-sub{font-size:17px;margin-bottom:24px}
+  .v2-stats{grid-template-columns:1fr 1fr;margin-top:32px}
+  .v2-stats div{padding:16px 4px 16px}.v2-stats strong{font-size:24px}.v2-stats span{font-size:13px}
+}
+/* ----- results: stacked pairs, a result note beside each, alternating ----- */
+.v2-results{display:flex;flex-direction:column;gap:48px;margin:48px auto 0;max-width:960px}
+.v2-res{display:grid;grid-template-columns:1fr 440px 1fr;align-items:center;gap:24px}
+.v2-res .v2-pair{grid-column:2}
+.v2-res.left .v2-note{grid-column:1;grid-row:1;text-align:right}
+.v2-res.right .v2-note{grid-column:3;grid-row:1;text-align:left}
+.v2-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff;padding:12px 12px 8px;border-radius:var(--r-md);box-shadow:var(--shadow)}
+.v2-pair figure{margin:0;position:relative}
+.v2-pair img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:var(--r-sm);display:block}
+.v2-pair figcaption{position:absolute;left:8px;top:8px;font:400 13px/1 var(--font-display);letter-spacing:.1em;background:var(--navy);color:#fff;padding:4px 8px;border-radius:var(--r-sm)}
+.v2-pair figure + figure figcaption{background:var(--gold);color:var(--navy)}
+.v2-name{grid-column:1/-1;margin:8px 0 4px;font:400 20px/1 var(--font-display);letter-spacing:.06em;text-align:center}
+.v2-result{font:700 18px/1.35 var(--font-body);margin:0 0 8px}
+.v2-q{font:400 16px/1.55 var(--font-body);color:var(--muted);margin:0}
+.v2-arrow{width:80px;height:40px;fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 0 8px}
+.v2-res.left .v2-arrow{margin-left:auto;transform:scaleX(-1)}
+.v2-disc{margin:32px auto 0;font:400 14px/1.5 var(--font-body);color:var(--muted)}
+@media (max-width:767px){
+  .v2-results{gap:40px}
+  .v2-res{grid-template-columns:1fr;gap:12px}
+  .v2-res .v2-pair,.v2-res.left .v2-note,.v2-res.right .v2-note{grid-column:1;grid-row:auto;text-align:left}
+  .v2-arrow{display:none}
+}
+/* ----- method ----- */
+/* 2b. method art with live labels (desktop: labels on the art; phones: art, then the stacked lists) */
+.mmap-stage{position:relative;margin:24px 0 0;border-radius:var(--r-md);overflow:hidden}
+.mmap-stage img{display:block;width:100%;height:auto}
+.ml{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;color:#fff;text-shadow:0 1px 8px var(--navy);text-align:center}
+.ml i{font-style:normal;font-weight:400;color:var(--gold);font-family:var(--font-display)}
+.ml-r{font:700 clamp(14px,1.7vw,17px)/1.2 var(--font-body)}
+.ml-r i{display:block;font-size:clamp(20px,2.4vw,24px);line-height:1;margin-bottom:4px}
+.ml-s{font:400 clamp(14px,1.7vw,17px)/1.2 var(--font-serif)}
+.ml-s i{font-size:clamp(16px,2vw,20px);margin-right:8px}
+@media (min-width:768px){.mmap .mmap-pillars,.mmap .mmap-phases{display:none}}
+@media (max-width:767px){.ml{display:none}.mmap-stage{margin-top:16px}}
+
+.mmap-stage img{aspect-ratio:16/9;object-fit:cover}
+
+.v2-mech{margin:32px auto 0;max-width:880px;background:var(--navy);border-radius:var(--r-lg);padding:16px}
+.v2-mech .mmap-stage{margin:0}
+#s4 .recipes{margin:8px 0 32px}
+.v2-blocks{display:flex;flex-direction:column;gap:48px;margin:48px auto 0;max-width:960px;text-align:left}
+.v2-block{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.v2-block.img-left .v2-block-i{order:-1}
+.v2-block-t{border:1px dashed color-mix(in srgb,var(--gold) 60%,transparent);border-radius:var(--r-md);padding:0 24px 8px;background:#fff}
+.v2-bar{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;margin:0 -24px 24px;padding:16px 24px;border-radius:var(--r-md) var(--r-md) 0 0;font:400 24px/1 var(--font-display);letter-spacing:.08em;text-transform:uppercase}
+.v2-bar span{color:var(--gold)}
+.v2-block-i img{width:100%;border-radius:var(--r-md);display:block;aspect-ratio:4/3;object-fit:cover;object-position:60% 30%;box-shadow:var(--shadow)}
+.v2-coaches{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v2-coaches img{aspect-ratio:1/1 !important;object-position:50% 20% !important;box-shadow:none !important}
+@media (max-width:767px){.v2-block{grid-template-columns:1fr;gap:16px}.v2-block.img-left .v2-block-i{order:0}.v2-bar{font-size:20px}}
+/* ----- credentials ----- */
+.v2-founders{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:48px auto 0;max-width:960px;text-align:left}
+.v2-founder{display:grid;grid-template-columns:160px 1fr;gap:24px;align-items:start;background:#fff;border-radius:var(--r-md);padding:24px;box-shadow:var(--shadow)}
+.v2-founder img{width:160px;height:200px;object-fit:cover;object-position:55% 20%;border-radius:var(--r-md);border:2px solid var(--gold)}
+.v2-founder h3{font:400 26px/1.15 var(--font-serif);margin:0 0 4px}
+.v2-role{font:400 16px/1.2 var(--font-display) !important;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 12px !important}
+.v2-founder p{font:400 16px/1.6 var(--font-body);margin:0}
+.v2-creds{list-style:none;padding:0;margin:32px auto 0;max-width:720px;text-align:left;display:grid;gap:12px}
+.v2-creds li{display:flex;gap:16px;align-items:center;background:var(--surface,#EEF3F7);border-radius:var(--r-md);padding:16px 24px;font:400 17px/1.45 var(--font-body)}
+.v2-laurels{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 16px;max-width:960px;margin:48px auto 0}
+.v2-laurel{display:flex;align-items:center;justify-content:center;gap:4px}
+.v2-laurel span{font:400 16px/1.25 var(--font-display);letter-spacing:.06em;text-transform:uppercase;max-width:200px}
+.v2-wreath{width:24px;height:56px;flex:0 0 24px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round}
+.v2-wreath.r{transform:scaleX(-1)}
+.v2-staff-h{font:400 28px/1.2 var(--font-serif);margin:64px 0 24px}
+.v2-staff{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;max-width:960px;margin:0 auto}
+.v2-staff figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.v2-staff img{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--gold);margin-bottom:8px}
+.v2-staff b{font:700 15px/1.3 var(--font-body)}.v2-staff span{font:400 13px/1.35 var(--font-body);color:var(--muted)}
+@media (max-width:767px){
+  .v2-founders{grid-template-columns:1fr}.v2-founder{grid-template-columns:96px 1fr;gap:16px;padding:16px}.v2-founder img{width:96px;height:120px}
+  .v2-founder h3{font-size:22px}
+  .v2-laurels{grid-template-columns:1fr 1fr;gap:16px 8px}.v2-laurel span{font-size:14px}
+  .v2-staff{grid-template-columns:1fr 1fr}
+}
+/* ----- what you get ----- */
+.v2-get-grid{display:grid;grid-template-columns:1fr 340px;gap:32px;align-items:center;max-width:960px;margin:48px auto 0;text-align:left}
+.v2-get{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.v2-get li{display:flex;align-items:center;gap:16px;background:var(--surface,#EEF3F7);border-radius:var(--r-md);padding:16px 24px;font:700 18px/1.4 var(--font-body)}
+.v2-get .ico{width:28px;height:28px}
+@media (max-width:767px){.v2-get-grid{grid-template-columns:1fr}.v2-get li{font-size:16px;padding:16px}}
+/* ----- sections kept from the review build, restyled to the formula ----- */
+#s5 .col.lines,#s7 .lines,#s13.dark .wrap.col{text-align:left}
+#s5 .col.lines{max-width:640px}
+#s5 .col.lines p{font-size:18px;line-height:1.75;margin:0 0 20px}
+.ocard .pill{background:var(--gold) !important;color:var(--navy) !important}
+#s6 .reviews{gap:24px}#s6 .review p{font-size:17px;line-height:1.65}
+#s7 .wrap.col{max-width:760px}#s7 .lines > p{font-size:18px !important;line-height:1.75 !important;margin:0 0 20px !important}
+#s7 .lines > p:first-of-type{font-weight:700}
+.cmp th,.cmp td{padding:20px 16px !important;vertical-align:top;font-size:15px;line-height:1.55}
+.cmp td.us{border-left:2px dashed var(--gold) !important;border-right:2px dashed var(--gold) !important}
+
+.cmp tbody td:not(.us){color:var(--muted)}
+#s10 .three > div{text-align:left;padding:24px}
+#s10 .three .n{font:400 56px/1 var(--font-serif) !important;color:var(--gold)}
+#s10 .three h3{font:400 18px/1.25 var(--font-display) !important;letter-spacing:.08em;text-transform:uppercase}
+#s10 .three p{font-size:16px;line-height:1.65}
+.steps .step h3{display:flex;align-items:center;justify-content:center;gap:8px}
+.steps .step:nth-child(2){transform:translateY(-16px)}
+.ico.in{width:22px;height:22px}
+#s13 ul.check li{font-size:18px;line-height:1.55;margin-bottom:16px}
+.nofor > div{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 16px}
+.nofor .ico{width:32px;height:32px}
+.path .n{font:400 64px/1 var(--font-serif) !important}
+.path h3{font:400 22px/1.2 var(--font-display) !important;letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:767px){.steps .step:nth-child(2){transform:none}}
+
+.nw{white-space:nowrap}
+
+@media (min-width:768px){
+  #s6 .reviews{display:grid !important;grid-template-columns:repeat(2,1fr) !important;max-width:880px;margin-left:auto;margin-right:auto}
+}
+.nofor > div::before{display:none !important}
+
+#s13 h2{font-size:36px !important}@media (max-width:767px){#s13 h2{font-size:26px !important}}
+
+.v2-hero h1 br.dk{display:none}@media (min-width:1024px){.v2-hero h1 br.dk{display:inline}}
+.v2-laurel span{max-width:240px}
+
+.v2-hero-in{max-width:1120px}
+@media (max-width:767px){.v2-hero h1{font-size:29px}}
+
+@media (max-width:400px){section h2{font-size:26px !important}}
+@media (max-width:767px){.v2-mech{display:none}}
+
+@media (max-width:400px){.v2-laurels{grid-template-columns:1fr}}
+@media (max-width:359px){.v2-hero h1{font-size:25px}}
+
+/* ===== round 2: the rest of the page, section by section ===== */
+/* offer: photo-backed dark band, highlighted lines, one card per line with a tag ribbon and a big faded number */
+.v2-photo{position:relative;background:var(--navy) url(assets/v2-hero-bg.webp) 30% 40%/cover no-repeat;color:#fff}
+.v2-photo::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--navy) 90%,transparent)}
+.v2-photo > *{position:relative}
+.v2-photo h2{color:#fff}
+.v2-col.on-dark p{color:color-mix(in srgb,#fff 88%,transparent)}
+.v2-col.on-dark b{color:#fff}
+.hl2.dk{background:var(--gold);color:var(--navy);padding:2px 6px;border-radius:var(--r-sm);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.v2-rcards{display:flex;flex-direction:column;gap:48px;max-width:560px;margin:48px auto 0;text-align:left}
+.v2-rcard{position:relative;background:#fff;color:var(--ink);border-radius:var(--r-sm);padding:32px 24px 24px;overflow:visible}
+.v2-ribbon{position:absolute;top:-16px;background:var(--gold);color:var(--navy);font:400 17px/1 var(--font-display);letter-spacing:.1em;text-transform:uppercase;padding:8px 16px;border-radius:999px;box-shadow:var(--shadow)}
+.v2-rcard.tl .v2-ribbon{left:-24px}.v2-rcard.tr .v2-ribbon{right:-24px}
+.v2-rcard h3{display:flex;gap:12px;align-items:flex-start;font:700 19px/1.35 var(--font-body);margin:0 0 12px;padding-right:48px}
+.v2-rcard p{font:400 16px/1.6 var(--font-body);color:var(--muted);margin:0 0 8px;padding-right:48px}
+.v2-bignum{position:absolute;right:16px;bottom:8px;font:400 88px/1 var(--font-serif);color:color-mix(in srgb,var(--gold) 22%,transparent)}
+.v2-after{max-width:640px;margin:48px auto 0;font:400 18px/1.6 var(--font-body);color:color-mix(in srgb,#fff 88%,transparent)}
+.v2-friction{list-style:none;padding:0;margin:16px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 24px}
+.v2-friction li{display:flex;align-items:center;gap:8px;font:400 16px/1.3 var(--font-body);color:#fff}
+.v2-friction li::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23080D1A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/13px no-repeat}
+@media (max-width:767px){.v2-rcard.tl .v2-ribbon{left:16px}.v2-rcard.tr .v2-ribbon{right:16px}.v2-bignum{font-size:64px}}
+/* memo: a letter */
+.v2-from{display:flex;align-items:center;gap:12px;font:400 16px/1.3 var(--font-body);margin:0 0 24px !important}
+.v2-from img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:60% 25%;border:2px solid var(--gold)}
+/* guarantee: numerals beside titles, no boxes */
+.v2-dark{background:var(--navy);color:#fff}.v2-dark h2{color:#fff}
+.v2-seal{width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.v2-seal .ico{width:32px;height:32px}
+.v2-promise{max-width:640px;margin:16px auto 0;font:400 20px/1.6 var(--font-body);color:color-mix(in srgb,#fff 90%,transparent)}
+.v2-three{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;max-width:1000px;margin:48px auto 0;text-align:left}
+.v2-numrow{display:flex;align-items:center;gap:12px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid color-mix(in srgb,var(--gold) 50%,transparent)}
+.v2-numrow span{font:400 64px/1 var(--font-serif);color:var(--gold)}
+.v2-numrow h3{font:400 18px/1.2 var(--font-display);letter-spacing:.08em;text-transform:uppercase;color:#fff;margin:0}
+.v2-three p{font:400 16px/1.65 var(--font-body);color:color-mix(in srgb,#fff 82%,transparent);margin:0 0 12px}
+@media (max-width:767px){.v2-three{grid-template-columns:1fr;gap:32px}}
+/* comparison: check in our column, cross in the others, icon on its own line above the text */
+.cmp .ci,.cmp .xi{display:block;width:20px;height:20px;border-radius:var(--r-sm);margin-bottom:8px;background:center/14px no-repeat}
+.cmp .ci{background-color:var(--gold);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23080D1A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
+.cmp .xi{background-color:var(--ink,#080D1A);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7L7 17' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
+@media (min-width:768px){.cmp td.us::before{display:none !important}.cmp td.us{padding-left:16px !important}}
+.cmp tbody th{font:700 16px/1.4 var(--font-body) !important}
+/* steps: left-aligned cards, big pale number */
+.steps .step{text-align:left !important;padding:32px 24px !important}
+.steps .step .circle{width:72px !important;height:72px !important;font:400 32px/72px var(--font-serif) !important;background:color-mix(in srgb,var(--gold) 25%,#fff) !important;color:var(--navy) !important;margin:0 auto 24px !important;text-align:center}
+.steps .step h3{justify-content:flex-start !important;font:700 18px/1.3 var(--font-body) !important}
+.steps .step p{font-size:16px !important;line-height:1.6 !important}
+/* two paths: equal cards, huge numbers */
+.v2-paths{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:960px;margin:48px auto 0;text-align:left}
+.v2-path{background:#fff;border-radius:var(--r-md);padding:32px;box-shadow:var(--shadow)}
+.v2-path.yes{border-top:4px solid var(--gold)}
+.v2-pn{display:block;font:400 72px/1 var(--font-serif);color:var(--ink,#080D1A);margin-bottom:16px}
+.v2-path h3{font:400 24px/1.25 var(--font-serif);margin:0 0 24px}
+.v2-path.no ul{list-style:none;padding:0;margin:0}
+.v2-path.no li{display:flex;gap:12px;align-items:flex-start;font:400 17px/1.55 var(--font-body);color:var(--muted);margin:0 0 16px}
+.v2-path.no .ico{stroke:var(--muted);width:22px;height:22px;margin-top:2px}
+.v2-path .v2-checks li{font-size:17px}
+@media (max-width:767px){.v2-paths{grid-template-columns:1fr}.v2-pn{font-size:56px}}
+/* form: one centred column */
+#apply .wrap.col{display:block !important;max-width:600px !important;margin:0 auto;text-align:center}
+#apply .apply-left{display:contents}
+#apply h2{text-align:center}
+#apply .apply-left > p{max-width:560px;margin:0 auto 16px;text-align:left;font-size:18px;line-height:1.7}
+#apply .form{max-width:560px;margin:32px auto 0;text-align:left}
+#apply .apply-proof,#apply .apply-who{max-width:560px;margin:24px auto 0;text-align:left}
+/* FAQ: bigger Q labels and rows, first open */
+#s16 summary{font:700 17px/1.4 var(--font-body) !important;padding:20px 24px !important}
+#s16 summary .q,#s16 summary b:first-child{font:400 24px/1 var(--font-serif) !important;margin-right:12px}
+#s16 details{background:#fff;border-radius:var(--r-md);margin-bottom:12px}
+#s16 details[open]{box-shadow:var(--shadow)}
+#s16 details p{font-size:16px;line-height:1.65;padding:0 24px}
+
+#s7 h2::before{display:none !important}
+#apply .wrap.col{display:flex !important;flex-direction:column;align-items:stretch}
+#apply h2{text-align:center !important}
+#apply .v2-tile{margin-left:auto !important;margin-right:auto !important}
+#apply .form{order:2}#apply .apply-proof{order:3}#apply .apply-who{order:4}
+
+#apply .form{width:100%;box-sizing:border-box}
+@media (max-width:767px){.v2-rcard h3,.v2-rcard p{padding-right:24px}}
+
+/* continuous gold underline (hero headline + results heading, Gray 2026-11-26) */
+.v2-hero h1 .hl2,.hl2.ul{background:linear-gradient(var(--gold),var(--gold)) 0 100%/100% .1em no-repeat !important;text-decoration:none !important;padding:0 0 .06em !important;box-decoration-break:clone;-webkit-box-decoration-break:clone;color:inherit}
+
+.v2-photo .under,.v2-dark .under,.v2-photo .cta .under,.v2-dark .cta .under{color:color-mix(in srgb,#fff 80%,transparent) !important}
+.v2-block-i img[src*="v2-podcast"]{aspect-ratio:1/1 !important;object-position:50% 0 !important}
+.v2-photo{background-size:min(100%,1440px) auto !important;background-position:50% 0 !important}
+
+/* ===== phone hero clean-up (Gray, 2026-11-27: "fix this formatting") =====
+   Set headline lines, no face behind the words, even subhead lines, compact stats with the icon beside the number. */
+.v2-hero h1 br.mb{display:none}
+@media (max-width:1023px){.v2-hero h1 br.mb{display:inline}}
+@media (max-width:767px){
+  .v2-hero{padding:40px 16px 0;background-position:70% 0}
+  .v2-hero::before{background:linear-gradient(color-mix(in srgb,var(--navy) 86%,transparent),color-mix(in srgb,var(--navy) 90%,transparent) 55%,var(--navy) 92%)}
+  .v2-eyebrow{margin-bottom:16px}
+  .v2-hero h1{font-size:clamp(22px,6.9vw,29px) !important;line-height:1.18;margin-bottom:16px;text-wrap:wrap}
+  .v2-sub{font-size:16px;line-height:1.55;max-width:34ch;margin:0 auto 24px;text-wrap:balance}
+  .v2-hero .under{margin-top:8px}
+  .v2-stats{grid-template-columns:1fr 1fr;margin:32px 0 0;border-top:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+  .v2-stats div{display:grid;grid-template-columns:24px 1fr;column-gap:8px;row-gap:4px;align-items:center;text-align:left;padding:16px 4px}
+  .v2-stats .ico{width:24px;height:24px;grid-row:1}
+  .v2-stats strong{font-size:22px;grid-column:2}
+  .v2-stats span{font-size:13px;grid-column:1 / -1}
+}
+@media (max-width:767px){.v2-hero .cta .btn{display:block;width:100%;box-sizing:border-box;padding-left:12px;padding-right:12px;white-space:nowrap}}
+@media (max-width:389px){.v2-hero .cta .btn{font-size:16px}}
+@media (max-width:767px){
+  .v2-stats div{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;text-align:center}
+  .v2-stats span{flex-basis:100%}
+}
+/* team cards: let the text column shrink so nothing runs past the card at 375 (was 26px over) */
+.v2-founder,.v2-founder > *{min-width:0}.v2-founder{overflow-wrap:anywhere}
+@media (max-width:379px){.v2-eyebrow{font-size:14px;letter-spacing:.06em;gap:8px}.v2-eyebrow i{flex:0 0 36px;width:36px;height:36px}.v2-eyebrow{max-width:100%}}
+/* phone hero, round 2 after a fresh review (2026-11-27) */
+.v2-stats strong .st{font-style:normal;margin-left:3px}
+@media (max-width:767px){
+  .v2-hero{padding-bottom:24px}
+  .v2-eyebrow{margin-bottom:8px !important}
+  .v2-hero h1{line-height:1.26;margin-bottom:12px}
+  .v2-sub{text-wrap:pretty;max-width:20.5em}
+  .v2-stats{margin-top:48px}
+}
+/* method Venn (inline SVG, Gray 2026-11-27): replaces the rings picture */
+.v2-mech{max-width:640px;padding:0;overflow:hidden}
+.v2-venn svg{display:block;width:100%;height:auto}
+@media (max-width:767px){.v2-mech{display:block;margin:24px auto 0;border-radius:var(--r-md)}}
+/* review cards: headshot + name ABOVE the quote (Gray, 2026-11-27) */
+.review .who{order:-1;margin:0 0 16px !important;padding:0 0 16px !important;align-items:center;border-bottom:1px solid color-mix(in srgb,var(--gold) 30%,transparent)}
+/* punchline highlight on dark bands: gold text, no muddy fill */
+#apply mark.hl2,#s5 mark.hl2,#s10 mark.hl2{background:none;color:var(--gold)}
+/* guarantee seal (inline SVG, Gray 2026-11-27): replaces the plain CSS ring */
+#s10 h2::before{content:none !important;display:none !important}
+.v2-seal-wrap{width:168px;margin:0 auto 24px}
+.v2-seal{display:block;width:100%;height:auto}
+@media (max-width:767px){.v2-seal-wrap{width:136px;margin-bottom:16px}}
+#s10 .v2-three p{text-wrap:pretty}
+#s10 .under{color:rgba(255,255,255,.82)}
+@media (max-width:767px){.v2-seal-wrap{width:156px;margin-bottom:28px}}
+/* old way vs new way (Gray 2026-11-27) */
+.v2-vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:0;margin:32px 0;text-align:left}
+.vs-card{border-radius:var(--r-lg);padding:24px 24px 20px}
+.vs-card b{display:block;font:400 24px/1.2 var(--font-serif);margin:0 0 16px}
+.vs-tag{font:400 15px/1 var(--font-display) !important;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px !important}
+.vs-card ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.vs-card li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.4;margin:0}
+.vs-card li i{flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;margin-top:-1px}
+.vs-card li svg{width:15px;height:15px;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.vs-old{background:#F1F3F6;border:1px solid #D7E0E8;color:#5B6676}
+.vs-old .vs-tag{color:#8A94A3}
+.vs-old b{color:#5B6676}
+.vs-old li{text-decoration:line-through;text-decoration-color:rgba(176,58,46,.55);text-decoration-thickness:1.5px}
+.vs-old li i{background:rgba(176,58,46,.12)}.vs-old li svg{stroke:#B03A2E}
+.vs-new{background:var(--navy);border:2px solid var(--gold);color:#fff;box-shadow:0 18px 40px -18px rgba(8,13,26,.55)}
+.vs-new .vs-tag{color:var(--gold)}
+.vs-new b{color:#fff}
+.vs-new li i{background:var(--gold)}.vs-new li svg{stroke:var(--navy)}
+.vs-mid{align-self:center;width:52px;height:52px;margin:0 -14px;z-index:1;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font:400 20px/1 var(--font-display);letter-spacing:.06em;box-shadow:0 0 0 6px #fff}
+@media (max-width:767px){
+  .v2-vs{grid-template-columns:1fr}
+  .vs-mid{margin:-14px auto;width:48px;height:48px}
+  .vs-card{padding:20px}
+  .vs-card b{font-size:21px}
+  .vs-card li{font-size:16px}
+}
+/* credentials: three big laurels (guest laurels removed, Gray 2026-11-27) */
+.v2-laurels{grid-template-columns:repeat(3,1fr);gap:24px;max-width:1040px}
+.v2-laurel.big{gap:8px}
+.v2-laurel.big .v2-wreath{width:38px;height:96px;flex:0 0 38px;stroke-width:2.2}
+.v2-laurel.big span{max-width:230px;text-align:center;display:flex;flex-direction:column;gap:6px;text-transform:none;font:inherit}
+.v2-laurel.big strong{font:400 54px/1 var(--font-display);color:var(--navy);letter-spacing:.02em}
+.v2-laurel.big em{font:600 15px/1.35 var(--font-body);font-style:normal;color:var(--navy)}
+@media (max-width:767px){.v2-laurels{grid-template-columns:1fr;gap:20px}.v2-laurel.big strong{font-size:46px}.v2-laurel.big em{font-size:15px}}
+.vs-new li{color:#fff !important}
+.vs-old li{color:#5B6676 !important}
+.v2-laurel.big .star{font-size:.62em;vertical-align:.32em;margin-left:2px;color:var(--gold)}
+.v2-laurel.big span.star{display:inline !important;font-size:.6em;vertical-align:.35em}
+.v2-gname{font:400 18px/1.3 var(--font-display) !important;letter-spacing:.12em;text-transform:uppercase;color:var(--gold) !important;text-align:center;margin:0 auto 12px !important;max-width:none !important}
+@media (max-width:767px){.v2-gname{font-size:16px !important;letter-spacing:.08em}}
+.v2-seal-wrap{width:200px}
+@media (max-width:767px){.v2-seal-wrap{width:160px}}
+#s10 .v2-three p{text-wrap:wrap}
+@media (max-width:767px){.v2-seal-wrap{width:176px}}
+@media (min-width:1024px){.v2-vs{width:min(920px,calc(100vw - 64px));position:relative;left:50%;transform:translateX(-50%)}}
+.vs-card ul{gap:14px}
+/* polish pass (2026-11-27): no line ends on a dangling word */
+.review p,.v2-q,.v2-result,.v2-note p,td,#s10 .v2-three p,.v2-founder p,.faq p,.v2-col p{text-wrap:pretty}
+.v2-result,.v2-disc,.who-t .role{text-wrap:balance}
+@media (max-width:400px){#s3 h2,#s4 h2{font-size:24px !important}}
+/* ===== first-screen fix (2026-11-27): sharper headshot, Penny's result on screen 1, Joey clear on desktop ===== */
+.v2-eyebrow i{background:var(--navy) url(assets/joey-headshot.webp) center/cover no-repeat !important}
+.apply-who i,#s7 .icon-badge{background:#1c2a4a url(assets/joey-headshot.webp) center/cover no-repeat !important}
+.v2-sig img,.v2-from img{object-position:center}
+.v2-hero-joey{display:none}
+.v2-proofchip{display:inline-flex;align-items:center;gap:12px;margin:24px auto 0;padding:10px 16px 10px 10px;border-radius:var(--r-md);background:rgba(255,255,255,.07);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);text-align:left;max-width:100%;box-sizing:border-box}
+.pc-imgs{display:flex;gap:4px;flex:0 0 auto}
+.pc-imgs img{width:44px;height:58px;object-fit:cover;object-position:50% 30%;border-radius:6px;display:block}
+.pc-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pc-t b{font:700 15px/1.25 var(--font-body);color:#fff}
+.pc-t > span{font:500 14px/1.35 var(--font-body);color:#fff}
+.pc-t small{font:400 12px/1.3 var(--font-body);color:rgba(255,255,255,.72)}
+/* round 3: neutral rival marker in the comparison table; letter pull line */
+td i.ni{display:inline-block;width:16px;height:2px;background:#9aa3b2;vertical-align:middle;margin-right:8px;border-radius:2px}
+.v2-pullline{font:400 26px/1.3 var(--font-serif) !important;color:var(--navy);border-left:3px solid var(--gold);padding:4px 0 4px 20px;margin:32px 0 !important}
+@media (max-width:767px){.v2-pullline{font-size:22px !important}}
+@media (max-width:767px){
+  .v2-proofchip{display:flex;margin:20px 0 0;width:100%}
+  .pc-imgs img{width:64px;height:84px}
+  .v2-eyebrow i{width:48px !important;height:48px !important;flex:0 0 48px !important}
+}
+@media (min-width:1200px){
+  .v2-hero{text-align:left;padding-top:40px !important;background:radial-gradient(ellipse 34% 70% at 78% 58%,#1c2c46 0%,#1c2c46 35%,var(--navy) 100%)}
+  .v2-hero::before{display:none}
+  .v2-hero-in{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:end;max-width:1300px}
+  .v2-hero-t{padding-bottom:24px}
+  .v2-hero .v2-eyebrow{justify-content:flex-start;margin-bottom:16px}
+  .v2-hero h1{font-size:44px !important;line-height:1.14 !important;margin-bottom:16px !important;text-wrap:wrap}
+  .v2-hero h1 br.dk{display:inline !important}
+  .v2-hero h1 mark{white-space:nowrap}
+  .v2-hero .v2-sub{margin-bottom:20px !important}
+  .v2-hero .v2-stats{margin-top:8px}
+  .v2-sub{margin-left:0 !important;max-width:560px !important}
+  .v2-hero .cta{text-align:left}
+  .v2-proofchip{margin-left:0}
+  .v2-hero-joey{display:block;width:360px;height:450px;object-fit:cover;object-position:50% 20%;
+    -webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 74%,transparent),linear-gradient(to right,transparent,#000 22%,#000 80%,transparent);
+    -webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 74%,transparent),linear-gradient(to right,transparent,#000 22%,#000 80%,transparent);mask-composite:intersect}
+}
+/* the method name, highlighted everywhere it appears (Gray, 2026-11-27) */
+.ssm{background:color-mix(in srgb,var(--gold) 30%,transparent);color:inherit;padding:0 .14em;border-radius:.22em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.v2-hero .ssm,.v2-photo .ssm,.v2-dark .ssm,.dark .ssm,footer .ssm{background:color-mix(in srgb,var(--gold) 34%,transparent)}
+@media (max-width:767px){.cmp td.us:before{display:inline-block;background:color-mix(in srgb,var(--gold) 30%,transparent);color:var(--ink);padding:1px 6px;border-radius:4px;margin-bottom:4px}}
+.ssm{white-space:nowrap}
+/* ===== 2026-12-04 MarkUp round (Joey + Natalya) */
+/* Logo at the top (Natalya) */
+.v2-logo{position:relative;margin:-56px 0 40px}
+.v2-logo img{display:inline-block;width:240px;height:auto}
+@media (max-width:767px){.v2-logo{margin:-16px 0 24px}.v2-logo img{width:180px}}
+@media (min-width:1200px){.v2-logo{margin:0 0 32px}}
+/* Career and family under each result (Joey) */
+.v2-life{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin:0 0 8px;font:400 15px/1.4 var(--font-body);color:var(--muted);text-align:center}
+.v2-life span{display:inline-flex;align-items:center;gap:8px}
+.v2-life .li{width:16px;height:16px;flex:none;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Polish audit 2026-12-04: second sentence of the method h2 on one line on phones; wider result notes on desktop */
+@media (max-width:480px){#s4 h2 .h2b{display:block;font-size:.86em}}
+@media (min-width:1200px){#s3 .v2-results{max-width:1080px}}
+/* Kit QA 2026-12-04 N8: no sideways scroll at 320 */
+@media (max-width:359px){.ssm,.hl2.ul{white-space:normal}}
+</style></head>
+<body data-v="2" class="">
+
+
+<section class="v2-hero" id="s1">
+  <div class="v2-hero-in">
+   <div class="v2-hero-t">
+    <div class="v2-logo"><img src="assets/ss-logo-white.webp" alt="Strong Standard" width="640" height="76"></div>
+    <p class="v2-eyebrow"><i></i><span>1,000+&nbsp;people&nbsp;coached&nbsp;<span class="nw">1-on-1</span></span></p>
+    <h1>Lose fat, build muscle<br> and protect your&nbsp;health<br class="mb"> for&nbsp;decades<br class="dk"> with&nbsp;the&nbsp;<mark class="hl2"><span class="nw">PhD-led</span><br class="mb"> Strong&nbsp;Standard&nbsp;Method™</mark></h1>
+    <p class="v2-sub">Training, eating well, and your body still won't change? Find out what's holding you back on a free <span class="nw">60-minute</span> call with Dr.&nbsp;Joey&nbsp;Munoz's&nbsp;team at Strong&nbsp;Standard.</p>
+    <div class="cta"><a class="btn" href="#apply">Apply for my free Game&nbsp;Plan&nbsp;Call</a><p class="under">Takes under&nbsp;3&nbsp;minutes.</p></div>
+    <div class="v2-proofchip"><span class="pc-imgs"><img src="assets/69de5c29d8d5f6ae836d61a1.webp" alt="Penny English before coaching"><img src="assets/69de5b88d8d5f6ae836d36d8.webp" alt="Penny English after coaching"></span><span class="pc-t"><b>Penny English, 58</b><span>Lost 10&nbsp;lbs and 2&nbsp;inches in 3&nbsp;months, during&nbsp;menopause</span><small>Individual result, not typical.</small></span></div>
+   </div>
+   <img class="v2-hero-joey" src="assets/69e11b0150b9a3263a54cd77.webp" alt="Dr. Joey Munoz, PhD" fetchpriority="high">
+  </div>
+  <div class="v2-stats"><div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v5"/></svg><strong>PhD</strong><span>in Nutritional&nbsp;Sciences</span></div><div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><strong>10+ years</strong><span>coaching clients</span></div><div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5.5"/></svg><strong>7</strong><span>credentialed coaches</span></div><div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg><strong>4.8<i class="st">★</i></strong><span>on Apple&nbsp;Podcasts</span></div></div>
+</section>
+
+
+<section class="v2" id="s2">
+  <div class="v2-wrap">
+    <div class="v2-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+    <p class="v2-kicker">A note from Dr. Joey Munoz, PhD</p>
+    <h2>You do hard things,<br>so why won't your&nbsp;body&nbsp;change?</h2>
+    <div class="v2-col">
+      <ul class="v2-checks tight"><li>You work out, you watch what you eat, and you still can't lose the weight.</li><li>Everyone tells you something different, and you don't know who to believe.</li><li>You've paid trainers and programs that told you what you already knew.</li><li>Or you start strong, then a work trip or a sick kid throws you off, and weeks go by before you work out again.</li><li>Work and family get your time first, and you end up putting yourself last.</li></ul>
+      <p class="v2-turn"><mark class="hl2">Your effort isn't&nbsp;the&nbsp;problem.</mark></p>
+      <p>The problem is you've been following plans that weren't built for your body or your schedule.</p>
+      <p>I'm Dr. Joey Munoz.</p><p>I have a <b>PhD in Nutritional Sciences</b> from Florida&nbsp;State&nbsp;University, and I've been training clients for over a decade.</p><p class="v2-pullline">I was 11 when a doctor told my mom I was 1% body fat away from being obese.</p><p>My mom, trying to help, put me on strict diets, which backfired and taught me to fear food.</p><p>And this followed me into adulthood, even while I was getting my PhD in nutrition.</p><p>I gained and lost upwards of 30 pounds more times than I can count.</p><p>Fitness and flexible eating changed that, and I learned the missing piece was never effort; it was the right system, the&nbsp;right&nbsp;education and the&nbsp;right&nbsp;support.</p><p>That became the <span class="ssm">Strong Standard Method™</span>: <b>Strategy, Education and&nbsp;Accountability</b>.</p><p>Today I'm in the best shape of my&nbsp;life.</p><p>Now my team uses the same method to coach people <span class="nw">1-on-1</span>, so they can <b>lose fat, build muscle and protect their health</b> without tracking every bite for the rest of their lives.</p>
+      <p>The first step is a free <span class="nw">60-minute</span> Strong Standard Game Plan Call.</p><p>We'll go over what you've tried and what's getting in the way, and name the 2 or 3 things holding you back.</p>
+      <div class="v2-sig"><img src="assets/joey-headshot.webp" alt="Dr. Joey Munoz" loading="lazy"><div><b>Dr. Joey Munoz, PhD</b><span>Founder and CEO, Strong Standard Coaching</span></div></div>
+    </div>
+    <div class="cta"><a class="btn" href="#apply">Apply for my free Game&nbsp;Plan&nbsp;Call</a><p class="under">Takes under&nbsp;3&nbsp;minutes.</p></div>
+  </div>
+</section>
+
+
+<section class="v2 tint2" id="s3">
+  <div class="v2-wrap">
+    <div class="v2-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 13v4M8 20h8M10 17h4"/></svg></div>
+    <h2>Our clients have been changing their bodies<br>by implementing the&nbsp;<mark class="hl2 ul">Strong&nbsp;Standard&nbsp;Method™</mark></h2>
+    <p class="v2-lede">Each one came in with a busy life and a history of attempts that didn't last.</p>
+    <div class="v2-results"><div class="v2-res left">
+      <div class="v2-pair"><figure><img src="assets/69de5c29d8d5f6ae836d61a1.webp" alt="Penny English before coaching" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="assets/69de5b88d8d5f6ae836d36d8.webp" alt="Penny English after coaching" loading="lazy"><figcaption>After</figcaption></figure><p class="v2-name">Penny English</p><p class="v2-life"><span><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>Vice president</span><span><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Wife and mother</span></p></div>
+      <div class="v2-note"><svg class="v2-arrow" viewBox="0 0 80 40" aria-hidden="true"><path d="M76 8C52 2 26 8 8 28"/><path d="M8 16v13h13"/></svg><p class="v2-result"><span class="nw">Lost 10&nbsp;lbs and 2&nbsp;inches</span> <span class="nw">in 3&nbsp;months</span> <span class="nw">during menopause, at&nbsp;58</span></p><p class="v2-q">"<mark class="hl2">The best money we have ever spent as a family.</mark> I am a better wife, a better mother, and a better VP."</p></div>
+    </div><div class="v2-res right">
+      <div class="v2-pair"><figure><img src="assets/69dd472ce34cc263fb774681.webp" alt="Randy Splinter before coaching" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="assets/69de5a7b3677cf2ce259dc65.webp" alt="Randy Splinter after coaching" loading="lazy"><figcaption>After</figcaption></figure><p class="v2-name">Randy Splinter</p></div>
+      <div class="v2-note"><svg class="v2-arrow" viewBox="0 0 80 40" aria-hidden="true"><path d="M76 8C52 2 26 8 8 28"/><path d="M8 16v13h13"/></svg><p class="v2-result">Lost 60+ lbs and feels stronger&nbsp;than&nbsp;ever at&nbsp;62</p><p class="v2-q">"My coach helped me redesign my training to <mark class="hl2">fit not just my goals, but my life at 62</mark>."</p></div>
+    </div><div class="v2-res left">
+      <div class="v2-pair"><figure><img src="assets/69dd46411774270f1d874989.webp" alt="Nate Waldron before coaching" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="assets/69fe46e47285562721cfed91.webp" alt="Nate Waldron after coaching" loading="lazy"><figcaption>After</figcaption></figure><p class="v2-name">Nate Waldron</p><p class="v2-life"><span><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>Works at a bank, coaches executives</span><span><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Husband and father of four</span></p></div>
+      <div class="v2-note"><svg class="v2-arrow" viewBox="0 0 80 40" aria-hidden="true"><path d="M76 8C52 2 26 8 8 28"/><path d="M8 16v13h13"/></svg><p class="v2-result">Lost 25&nbsp;lbs in 5&nbsp;months while&nbsp;raising&nbsp;four&nbsp;kids</p><p class="v2-q">"The big difference here is <mark class="hl2">the habits they build so that you can do this on your own</mark>."</p></div>
+    </div><div class="v2-res right">
+      <div class="v2-pair"><figure><img src="assets/v2-lauren-before.webp" alt="Lauren Luna before coaching" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="assets/v2-lauren-after.webp" alt="Lauren Luna after coaching" loading="lazy"><figcaption>After</figcaption></figure><p class="v2-name">Lauren Luna</p></div>
+      <div class="v2-note"><svg class="v2-arrow" viewBox="0 0 80 40" aria-hidden="true"><path d="M76 8C52 2 26 8 8 28"/><path d="M8 16v13h13"/></svg><p class="v2-result">Lost 20 lbs in her 40s</p></div>
+    </div><div class="v2-res left">
+      <div class="v2-pair"><figure><img src="assets/v2-andrea-before.webp" alt="Andrea Shannon before coaching" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="assets/v2-andrea-after.webp" alt="Andrea Shannon after coaching" loading="lazy"><figcaption>After</figcaption></figure><p class="v2-name">Andrea Shannon</p><p class="v2-life"><span><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Mother of two</span></p></div>
+      <div class="v2-note"><svg class="v2-arrow" viewBox="0 0 80 40" aria-hidden="true"><path d="M76 8C52 2 26 8 8 28"/><path d="M8 16v13h13"/></svg><p class="v2-result">Lost her <span class="nw">post-pregnancy</span> weight</p></div>
+    </div><div class="v2-res right">
+      <div class="v2-pair"><figure><img src="assets/v2-aj-before.webp" alt="AJ Gracely before coaching" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="assets/v2-aj-after.webp" alt="AJ Gracely after coaching" loading="lazy"><figcaption>After</figcaption></figure><p class="v2-name">AJ Gracely</p><p class="v2-life"><span><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>Working professional, 44</span></p></div>
+      <div class="v2-note"><svg class="v2-arrow" viewBox="0 0 80 40" aria-hidden="true"><path d="M76 8C52 2 26 8 8 28"/><path d="M8 16v13h13"/></svg><p class="v2-result">Aligned his nutrition and training <span class="nw">for the first time</span></p></div>
+    </div></div>
+    <p class="v2-disc">The client results on this page are individual, and they are not typical.</p>
+    <div class="cta"><a class="btn" href="#apply">Apply for my free Game&nbsp;Plan&nbsp;Call</a><p class="under">Takes under&nbsp;3&nbsp;minutes.</p></div>
+  </div>
+</section>
+
+
+<section class="v2" id="s4">
+  <div class="v2-wrap">
+    <div class="v2-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
+    <h2>Conventional <span class="nw">weight-loss</span> advice&nbsp;sucks.<br><span class="h2b">Meet&nbsp;the <span class="ssm">Strong&nbsp;Standard&nbsp;Method™</span></span></h2>
+    <figure class="v2-mech" role="img" aria-label="The Strong Standard Method™: Strategy, Education and Accountability"><div class="v2-venn"><svg viewBox="0 130 1200 984" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><radialGradient id="ssv-bg" cx="50%" cy="52%" r="60%"><stop offset="0" stop-color="#18213A"/><stop offset=".55" stop-color="#0C1324"/><stop offset="1" stop-color="#080D1A"/></radialGradient><radialGradient id="ssv-halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#E9D3A0" stop-opacity=".30"/><stop offset=".45" stop-color="#C8A96E" stop-opacity=".10"/><stop offset="1" stop-color="#C8A96E" stop-opacity="0"/></radialGradient><radialGradient id="ssv-fill" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#C8A96E" stop-opacity="0"/><stop offset=".75" stop-color="#C8A96E" stop-opacity=".07"/><stop offset="1" stop-color="#C8A96E" stop-opacity=".22"/></radialGradient><linearGradient id="ssv-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E7BE"/><stop offset=".28" stop-color="#C8A96E"/><stop offset=".5" stop-color="#8A6E3E"/><stop offset=".72" stop-color="#E4CB92"/><stop offset="1" stop-color="#9C7F4B"/></linearGradient><linearGradient id="ssv-gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3D1"/><stop offset=".45" stop-color="#D9BC80"/><stop offset="1" stop-color="#8E7444"/></linearGradient><filter id="ssv-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="ssv-softglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter><clipPath id="ssv-cT"><circle cx="600" cy="455" r="250"/></clipPath><clipPath id="ssv-cL"><circle cx="455" cy="706" r="250"/></clipPath><clipPath id="ssv-cR"><circle cx="745" cy="706" r="250"/></clipPath><symbol id="ssv-spark" viewBox="-10 -10 20 20"><path d="M0-10 1.6-1.6 10 0 1.6 1.6 0 10-1.6 1.6-10 0-1.6-1.6z" fill="#FFF3D1"/></symbol></defs><rect width="1200" height="1200" fill="url(#ssv-bg)"/><circle cx="600" cy="622" r="520" fill="url(#ssv-halo)"/><g fill="none" stroke="#C8A96E"><circle cx="600" cy="622" r="470" stroke-opacity=".18" stroke-width="1.5"/></g><g style="mix-blend-mode:screen"><circle cx="600" cy="455" r="250" fill="url(#ssv-fill)"/><circle cx="455" cy="706" r="250" fill="url(#ssv-fill)"/><circle cx="745" cy="706" r="250" fill="url(#ssv-fill)"/></g><g fill="#C8A96E" fill-opacity=".10"><g clip-path="url(#ssv-cT)"><circle cx="455" cy="706" r="250"/><circle cx="745" cy="706" r="250"/></g><g clip-path="url(#ssv-cL)"><circle cx="745" cy="706" r="250"/></g></g><g clip-path="url(#ssv-cT)"><g clip-path="url(#ssv-cL)"><circle cx="745" cy="706" r="250" fill="#E4CB92" fill-opacity=".28"/></g></g><g fill="none" stroke="url(#ssv-metal)" filter="url(#ssv-glow)"><circle cx="600" cy="455" r="250" stroke-width="5"/><circle cx="455" cy="706" r="250" stroke-width="5"/><circle cx="745" cy="706" r="250" stroke-width="5"/></g><g fill="none" stroke="#FFF3D1" stroke-opacity=".35" stroke-width="1"><circle cx="600" cy="455" r="241"/><circle cx="455" cy="706" r="241"/><circle cx="745" cy="706" r="241"/></g><g><use href="#ssv-spark" x="338" y="465" width="26" height="26"/><use href="#ssv-spark" x="691" y="669" width="26" height="26"/><use href="#ssv-spark" x="483" y="669" width="26" height="26"/><use href="#ssv-spark" x="836" y="465" width="26" height="26"/><use href="#ssv-spark" x="587" y="896" width="26" height="26"/><use href="#ssv-spark" x="587" y="489" width="26" height="26"/></g><circle cx="600" cy="622" r="70" fill="#E9D3A0" opacity=".55" filter="url(#ssv-softglow)"/><circle cx="600" cy="622" r="54" fill="#080D1A" stroke="url(#ssv-metal)" stroke-width="3"/><circle cx="600" cy="622" r="46" fill="none" stroke="#C8A96E" stroke-opacity=".45" stroke-width="1"/><path d="M600 586 l26 36 -26 36 -26 -36z" fill="url(#ssv-gem)"/><path d="M600 586 l26 36 -26 0z" fill="#FFF3D1" fill-opacity=".45"/><g text-anchor="middle"><text x="600" y="295" font-family="'Bebas Neue',sans-serif" font-size="44" letter-spacing="2" fill="#C8A96E">02</text><text x="600" y="347" font-family="'DM Sans',system-ui,sans-serif" font-size="46" font-weight="700" fill="#fff">Education</text><text x="368" y="762" font-family="'Bebas Neue',sans-serif" font-size="44" letter-spacing="2" fill="#C8A96E">01</text><text x="368" y="814" font-family="'DM Sans',system-ui,sans-serif" font-size="46" font-weight="700" fill="#fff">Strategy</text><text x="832" y="762" font-family="'Bebas Neue',sans-serif" font-size="44" letter-spacing="2" fill="#C8A96E">03</text><text x="832" y="814" font-family="'DM Sans',system-ui,sans-serif" font-size="38" font-weight="700" fill="#fff">Accountability</text></g></svg></div></figure>
+    <div class="v2-col">
+      <p>It's the method I built over more than ten&nbsp;years of coaching clients, getting my&nbsp;PhD in nutritional sciences, and doing a&nbsp;postdoc in sports nutrition.</p><p>Most people who train hard and eat well are following the wrong recipe for the result they want.</p>
+      <div class="v2-vs"><div class="vs-card vs-old"><p class="vs-tag">The old way</p><b>The fitness failure loop</b><ul><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span>Eat less and do more cardio</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span>Chase a lower number on the scale</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span>Follow a plan <span class="nw">that makes you miserable</span></span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span>Quit after 2&nbsp;months <span class="nw">because you can&#39;t keep it up</span></span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span>Slowly lose <span class="nw">the progress you worked for</span></span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><span>Something happens, <span class="nw">and you start over</span></span></li></ul></div><div class="vs-mid" aria-hidden="true">VS</div><div class="vs-card vs-new"><p class="vs-tag">The new way</p><b>The <span class="ssm">Strong&nbsp;Standard&nbsp;Method™</span></b><ul><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Strength train first, <span class="nw">and eat as much as possible,</span> <span class="nw">not as little as possible</span></span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Like what you see in the mirror</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Follow a plan built around your life <span class="nw">and the food you like</span></span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Spend your first 8&nbsp;weeks <span class="nw">building habits,</span> <span class="nw">not changing everything at once</span></span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>Keep your results without tracking every bite for the rest of your life</span></li><li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>When life changes, your coach changes&nbsp;the&nbsp;plan&nbsp;with&nbsp;you</span></li></ul></div></div>
+      <p>Here's why the usual recipe stops working: when you eat less and do more cardio, you lose muscle too.</p><p>And the less muscle you have, the harder it is to lose weight.</p><p>The method is built to help you build muscle, lose fat and protect your health for the years ahead.</p><p>That's the recipe.</p>
+      <p><b>Here's how your coach helps you stick to it:</b></p>
+    </div>
+    <div class="v2-blocks"><div class="v2-block img-right">
+      <div class="v2-block-t"><div class="v2-bar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>01.</span> Strategy</div><ul class="v2-checks"><li>A plan built like a GPS for your real week</li><li><span class="nw">Evidence-based</span>, so it works, and shaped around your life, so you can stick to it</li><li>Recalculated when life pulls you off course</li></ul></div>
+      <div class="v2-block-i"><img src="assets/v2-joey-studio.webp" alt="Dr. Joey Munoz in the Strong Standard studio" loading="lazy"></div>
+    </div><div class="v2-block img-left">
+      <div class="v2-block-t"><div class="v2-bar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span>02.</span> Education</div><ul class="v2-checks"><li>Your coach explains why you're doing each thing</li><li>How nutrition works, and why your training is structured the way it is</li><li>How to adjust when progress slows or life changes</li></ul></div>
+      <div class="v2-block-i"><img src="assets/v2-podcast.webp" alt="The Dr. Joey Munoz Show" loading="lazy"></div>
+    </div><div class="v2-block img-right">
+      <div class="v2-block-t"><div class="v2-bar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span>03.</span> Accountability</div><ul class="v2-checks"><li>Your coach checks in with you every week</li><li>You can message them any day</li><li>Until the habits feel automatic</li></ul></div>
+      <div class="v2-block-i"><div class="v2-coaches"><img src="assets/69e11b010b562c7281204e18.webp" alt="Bernardo Lopez" loading="lazy"><img src="assets/69de931bd8d5f6ae837c9b21.webp" alt="Ceci Gonzalez" loading="lazy"><img src="assets/69de92fae7237c4dd30f36ad.webp" alt="Jacqueline Llovet" loading="lazy"><img src="assets/69de93853d447256448daee5.webp" alt="Miguel Mendes" loading="lazy"></div></div>
+    </div></div>
+    <div class="cta"><a class="btn" href="#apply">Apply for my free Game&nbsp;Plan&nbsp;Call</a><p class="under">Takes under&nbsp;3&nbsp;minutes.</p></div>
+  </div>
+</section>
+
+
+<section class="v2 v2-photo" id="s5">
+  <div class="v2-wrap">
+    <div class="v2-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
+    <h2>This is not your standard free consultation</h2>
+    <div class="v2-col on-dark"><p>Most plans work for a while, then stop working, and you don't know what to change because nobody explained why they worked.</p><p><mark class="hl2 dk">Everybody online is trying to sell you the one thing.</mark></p><p><mark class="hl2 dk">It's your hormones. It's carbs. It's gluten. It's your metabolism.</mark></p><p class="pull-dark">It's never one&nbsp;thing.<br>It's much more multifaceted than&nbsp;that.</p><p>And I'd be lying if I said anyone could tell you what to do for the next 30 days after one hour with you.</p><p>So there's no <span class="nw">30-day</span> plan in an hour, no "metabolic reset" and no <span class="nw">one-fix</span> promise.</p><p><b>Here's what happens on your Game&nbsp;Plan&nbsp;Call with my team instead:</b></p></div>
+    <div class="v2-rcards"><div class="v2-rcard tl"><span class="v2-ribbon">The reason</span>
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>Find out why you're stuck</span></h3><p>We'll go over how you eat, how you train, and what you've tried, then name the 2 or 3 things holding you back and the reason behind each.</p><p>For most people, the answer isn't more effort.</p><span class="v2-bignum">1</span></div><div class="v2-rcard tr"><span class="v2-ribbon">Your body</span>
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>See what's still&nbsp;possible for your&nbsp;body</span></h3><p>Feel like you're getting too old, in or past menopause, recovering after surgery, on a <span class="nw">weight-loss</span> drug, or too busy with work and family?</p><p>We'll show you how you can still build muscle, lose fat and protect your health for the years ahead.</p><span class="v2-bignum">2</span></div><div class="v2-rcard tl"><span class="v2-ribbon">Your strategy</span>
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>See how a <span class="nw">PhD-led</span> team builds a strategy around your life</span></h3><p>We take what's holding you back and show you how each part of the <span class="ssm">Strong Standard Method™</span> would handle it, around your schedule, your travel and the foods you like.</p><p>If you join, you'll get your full plan and roadmap at your kickoff&nbsp;call.</p><span class="v2-bignum">3</span></div><div class="v2-rcard tr"><span class="v2-ribbon">Straight answers</span>
+      <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span>Get a straight answer on fit and cost</span></h3><p>We'll tell you honestly whether coaching is the right move for you right now, what it costs, and the ways you can pay.</p><p>If you make these decisions with a spouse or partner, bring them.</p><span class="v2-bignum">4</span></div></div>
+    <p class="v2-after">Coaching is a <span class="nw">6-month</span>, <span class="nw">one-on-one</span> program, and the call is where you find out if it's right for you.</p>
+    <ul class="v2-friction"><li><span>Free <span class="nw">60-minute</span> call</span></li><li><span>Your spouse or partner is welcome to join</span></li><li><span>An honest answer on fit</span></li></ul>
+    <div class="cta"><a class="btn" href="#apply">Apply for my free Game&nbsp;Plan&nbsp;Call</a><p class="under">Takes under&nbsp;3&nbsp;minutes.</p></div>
+  </div>
+</section>
+
+
+<section id="s6">
+  
+  <div class="wrap">
+    <div class="v2-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H5v6h4v-2c0 2-1 4-3 4M19 7h-4v6h4v-2c0 2-1 4-3 4"/></svg></div><h2>Busy, capable people who had tried before,<br>in their own words</h2>
+    
+    
+    <div class="reviews"><div class="review" data-cut-with="S6.12"><p>"My coach was there every step along the way during the frustrated times. She helped me see that a difficult moment was not going to stop me from seeing results. <mark class="hl2">Having that constant feedback changed everything.</mark>"</p><div class="who"><img src="assets/69e107010b562c72811a976f.webp" alt="Shannon Slack" loading="lazy"><span class="who-t"><b>Shannon&nbsp;Slack</b><span class="role">From out of control around food to at peace with it</span></span></div></div>
+      
+      <div class="review"><p>"I used to think there was nothing I could do to change my habits. I thought I was just too busy. What has been eye opening is learning how to incorporate <mark class="hl2">daily habits in a way that fits within the busy lifestyle</mark>."</p><div class="who"><img src="assets/69e106972c135a8c8390b0e7.webp" alt="Andrea Shannon" loading="lazy"><span class="who-t"><b>Andrea&nbsp;Shannon</b><span class="role">Strong Standard client</span></span></div></div>
+      <div class="review"><p><span>"I was in a constant state of information overload. I would constantly switch things up without having the consistency of a <span class="nb">long-term</span> plan. What&nbsp;I needed was <mark class="hl2">someone to help me build that plan and actually stick to it</mark>."</span></p><div class="who"><img src="assets/69e10730a2661c2e8f91a922.webp" alt="Steve Saldivar" loading="lazy"><span class="who-t"><b>Steve&nbsp;Saldivar</b><span class="role">Went from information overload to a plan that works</span></span></div></div>
+      
+      <div class="review" data-cut-with="S6.15"><p>"I had conflicting objectives. I was under fueled for my training, not building the muscle I wanted, and overtraining all at once. The program <mark class="hl2">changed everything by aligning my nutrition and training for the first time</mark>."</p><div class="who"><img src="assets/69e1080f12a3b92a680d6bd9.webp" alt="AJ Gracely" loading="lazy"><span class="who-t"><b>AJ&nbsp;Gracely</b><span class="role">Strong Standard client</span></span></div></div>
+      
+    </div>
+    <div class="cta"><a class="btn" href="#apply">Apply for my free Game&nbsp;Plan&nbsp;Call</a><p class="under">Takes under&nbsp;3&nbsp;minutes.</p></div>
+  </div>
+</section>
+
+
+<section class="v2 tint2" id="s7">
+  <div class="v2-wrap">
+    <div class="v2-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></div>
+    <h2>RE: Who you'll&nbsp;talk&nbsp;to on the call,<br>and why there's&nbsp;no&nbsp;charge</h2>
+    <div class="v2-col">
+      <p class="v2-from"><img src="assets/joey-headshot.webp" alt="" loading="lazy"><span><b>From:</b> Dr. Joey Munoz, PhD</span></p>
+      <p><b>Your call is with a member of my team.</b></p>
+      <p>I built the method they coach with, and I oversee the program.</p>
+      <p><mark class="hl2">There's no charge because the call is how we both find out whether coaching fits you.</mark></p>
+      <p>If it does, we'll tell you what it costs and the ways you can pay, and if it doesn't, we'll tell you that too.</p>
+    </div>
+    <div class="cta"><a class="btn" href="#apply">Apply for my free Game&nbsp;Plan&nbsp;Call</a><p class="under">Takes under&nbsp;3&nbsp;minutes.</p></div>
+  </div>
+</section>
+
+
+<section class="v2" id="s8">
+  <div class="v2-wrap">
+    <div class="v2-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v5"/></svg></div>
+    <h2>A <span class="nw">PhD-led</span> team<br>with graduate degrees and&nbsp;health&nbsp;licenses</h2>
+    <div class="v2-founders"><div class="v2-founder"><img src="assets/69e11b0150b9a3263a54cd77.webp" alt="Dr. Joey Munoz" loading="lazy"><div><h3>Dr. Joey Munoz</h3><p class="v2-role">Founder,<br>PhD&nbsp;in&nbsp;Nutritional&nbsp;Sciences</p><p>Dr. Joey holds a PhD in Nutritional Sciences from Florida State University and has spent his career translating complex nutrition and exercise science into practical systems that work for real people in real life.</p></div></div><div class="v2-founder"><img src="assets/69e11b010b562c7281204e18.webp" alt="Bernardo Lopez" loading="lazy"><div><h3>Bernardo Lopez</h3><p class="v2-role">Co-Founder and Head Coach</p><p>He holds a Master's in Body Composition Improvement and helps clients build muscle, lose fat, and optimize performance through an evidence-based approach.</p></div></div></div>
+    <ul class="v2-creds"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5.5"/></svg><span>Coaches with master's degrees, a PhD in muscle biology, a registered dietitian and a registered nurse</span></li></ul>
+    <div class="v2-laurels"><div class="v2-laurel big"><svg class="v2-wreath" viewBox="0 0 40 80" aria-hidden="true"><path d="M30 76C10 62 6 36 16 6"/><path d="M17 16c-6-1-9-6-9-6s6-1 9 4M15 28c-6 0-9-5-9-5s6-2 9 3M14 40c-6 1-10-3-10-3s6-3 10 1M15 52c-5 2-10-1-10-1s5-4 10-1M19 63c-4 3-9 1-9 1s4-5 9-3M18 16c1-6 6-8 6-8s0 6-5 9M17 28c2-6 7-7 7-7s-1 6-6 8M16 40c3-5 8-5 8-5s-2 6-7 7"/></svg><span><strong>1,000+</strong><em>people coached <span class="nw">1-on-1</span></em></span><svg class="v2-wreath r" viewBox="0 0 40 80" aria-hidden="true"><path d="M30 76C10 62 6 36 16 6"/><path d="M17 16c-6-1-9-6-9-6s6-1 9 4M15 28c-6 0-9-5-9-5s6-2 9 3M14 40c-6 1-10-3-10-3s6-3 10 1M15 52c-5 2-10-1-10-1s5-4 10-1M19 63c-4 3-9 1-9 1s4-5 9-3M18 16c1-6 6-8 6-8s0 6-5 9M17 28c2-6 7-7 7-7s-1 6-6 8M16 40c3-5 8-5 8-5s-2 6-7 7"/></svg></div><div class="v2-laurel big"><svg class="v2-wreath" viewBox="0 0 40 80" aria-hidden="true"><path d="M30 76C10 62 6 36 16 6"/><path d="M17 16c-6-1-9-6-9-6s6-1 9 4M15 28c-6 0-9-5-9-5s6-2 9 3M14 40c-6 1-10-3-10-3s6-3 10 1M15 52c-5 2-10-1-10-1s5-4 10-1M19 63c-4 3-9 1-9 1s4-5 9-3M18 16c1-6 6-8 6-8s0 6-5 9M17 28c2-6 7-7 7-7s-1 6-6 8M16 40c3-5 8-5 8-5s-2 6-7 7"/></svg><span><strong>483K</strong><em>following Dr.&nbsp;Joey on&nbsp;Instagram</em></span><svg class="v2-wreath r" viewBox="0 0 40 80" aria-hidden="true"><path d="M30 76C10 62 6 36 16 6"/><path d="M17 16c-6-1-9-6-9-6s6-1 9 4M15 28c-6 0-9-5-9-5s6-2 9 3M14 40c-6 1-10-3-10-3s6-3 10 1M15 52c-5 2-10-1-10-1s5-4 10-1M19 63c-4 3-9 1-9 1s4-5 9-3M18 16c1-6 6-8 6-8s0 6-5 9M17 28c2-6 7-7 7-7s-1 6-6 8M16 40c3-5 8-5 8-5s-2 6-7 7"/></svg></div><div class="v2-laurel big"><svg class="v2-wreath" viewBox="0 0 40 80" aria-hidden="true"><path d="M30 76C10 62 6 36 16 6"/><path d="M17 16c-6-1-9-6-9-6s6-1 9 4M15 28c-6 0-9-5-9-5s6-2 9 3M14 40c-6 1-10-3-10-3s6-3 10 1M15 52c-5 2-10-1-10-1s5-4 10-1M19 63c-4 3-9 1-9 1s4-5 9-3M18 16c1-6 6-8 6-8s0 6-5 9M17 28c2-6 7-7 7-7s-1 6-6 8M16 40c3-5 8-5 8-5s-2 6-7 7"/></svg><span><strong>4.8<span class="star">★</span></strong><em>The Dr.&nbsp;Joey&nbsp;Munoz&nbsp;Show on Apple&nbsp;Podcasts</em></span><svg class="v2-wreath r" viewBox="0 0 40 80" aria-hidden="true"><path d="M30 76C10 62 6 36 16 6"/><path d="M17 16c-6-1-9-6-9-6s6-1 9 4M15 28c-6 0-9-5-9-5s6-2 9 3M14 40c-6 1-10-3-10-3s6-3 10 1M15 52c-5 2-10-1-10-1s5-4 10-1M19 63c-4 3-9 1-9 1s4-5 9-3M18 16c1-6 6-8 6-8s0 6-5 9M17 28c2-6 7-7 7-7s-1 6-6 8M16 40c3-5 8-5 8-5s-2 6-7 7"/></svg></div></div>
+    <h3 class="v2-staff-h">The coaching staff</h3>
+    <div class="v2-staff"><figure><img src="assets/69de92d39ef76eebec5600fb.webp" alt="Dr. Brent Momb" loading="lazy"><b>Dr.&nbsp;Brent Momb</b><span>PhD Muscle&nbsp;Biology, UMass</span></figure><figure><img src="assets/69de931bd8d5f6ae837c9b21.webp" alt="Ceci Gonzalez" loading="lazy"><b>Ceci Gonzalez</b><span>M.S. Body Composition</span></figure><figure><img src="assets/69de93853d447256448daee5.webp" alt="Miguel Mendes" loading="lazy"><b>Miguel Mendes</b><span>M.S. Sport and Exercise Nutrition</span></figure><figure><img src="assets/69de92fae7237c4dd30f36ad.webp" alt="Jacqueline Llovet" loading="lazy"><b>Jacqueline Llovet</b><span>Registered&nbsp;Nurse, women's&nbsp;health since&nbsp;1997</span></figure><figure><img src="assets/mikari.webp" alt="Mikari" loading="lazy"><b>Mikari</b><span>Registered Dietitian</span></figure></div>
+    <div class="cta"><a class="btn" href="#apply">Apply for my free Game&nbsp;Plan&nbsp;Call</a><p class="under">Takes under&nbsp;3&nbsp;minutes.</p></div>
+  </div>
+</section>
+
+
+<section class="tint" id="s9">
+  
+  <div class="wrap">
+    <div class="v2-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 20h14M6 8h12M6 8l-3 6a3 3 0 0 0 6 0zM18 8l-3 6a3 3 0 0 0 6 0z"/></svg></div><h2>How the <span class="ssm">Strong&nbsp;Standard&nbsp;Method™</span> compares with what&nbsp;you've&nbsp;already&nbsp;tried</h2>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead><tr><th></th><th class="us"><span class="ssm">Strong Standard Method™</span></th><th>A personal trainer</th><th>A diet, app or&nbsp;online program</th></tr></thead>
+        <tbody>
+          <tr><th>Will someone tell&nbsp;me what&nbsp;to&nbsp;change?</th><td class="us" data-label="Strong Standard Method™"><i class="ci"></i>Yes, your coach reviews your food and training and gives you the reason for every change</td><td data-label="A personal trainer"><i class="ni"></i>Varies by trainer</td><td data-label="A diet, app or&nbsp;online program"><i class="ni"></i>Varies by program</td></tr>
+          <tr><th>Will it fit my schedule?</th><td class="us" data-label="Strong Standard Method™"><i class="ci"></i>Built around your schedule, the food you like and your travel, and changed with you when life changes</td><td data-label="A personal trainer"><i class="ni"></i>Varies by trainer</td><td data-label="A diet, app or&nbsp;online program"><i class="ni"></i>Varies by program</td></tr>
+          <tr><th>Will someone hold me to it?</th><td class="us" data-label="Strong Standard Method™"><i class="ci"></i>A weekly check-in with your coach, and daily access through the app</td><td data-label="A personal trainer"><i class="ni"></i>Varies by trainer</td><td data-label="A diet, app or&nbsp;online program"><i class="ni"></i>Varies by program</td></tr>
+          <tr><th>Is it real science, from&nbsp;someone&nbsp;I&nbsp;can&nbsp;trust?</th><td class="us" data-label="Strong Standard Method™"><i class="ci"></i>Led by a PhD in Nutritional Sciences, with coaches who hold graduate degrees or health licenses</td><td data-label="A personal trainer"><i class="ni"></i>Depends on the trainer's own training</td><td data-label="A diet, app or&nbsp;online program"><i class="ni"></i>Varies by program</td></tr>
+          <tr><th>What if it isn't right for me?</th><td class="us" data-label="Strong Standard Method™"><i class="ci"></i>A new coach or a full refund if you ask within 24&nbsp;hours of your kickoff call, no questions asked</td><td data-label="A personal trainer"><i class="ni"></i>Depends on the trainer's own policy</td><td data-label="A diet, app or&nbsp;online program"><i class="ni"></i>Depends on the program's own policy</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="swipe">Swipe to compare →</p>
+    <div class="cta"><a class="btn" href="#apply">Apply for my free Game&nbsp;Plan&nbsp;Call</a><p class="under">Takes under&nbsp;3&nbsp;minutes.</p></div>
+  </div>
+</section>
+
+
+<section class="v2 v2-dark" id="s10">
+  <div class="v2-wrap">
+    <div class="v2-seal-wrap"><svg class="v2-seal" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The 24-Hour Love Your Coach and Plan Guarantee"><defs><linearGradient id="gsG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3DFAE"/><stop offset=".35" stop-color="#C8A96E"/><stop offset=".6" stop-color="#9A7C46"/><stop offset="1" stop-color="#E2C88E"/></linearGradient><radialGradient id="gsN" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#1A2340"/><stop offset="1" stop-color="#080D1A"/></radialGradient><path id="gsTop" d="M110,110 m-74,0 a74,74 0 1,1 148,0"/><path id="gsBot" d="M110,110 m-84,0 a84,84 0 0,0 168,0"/><filter id="gsGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs><circle cx="110" cy="110" r="100" fill="#C8A96E" opacity=".35" filter="url(#gsGlow)"/><polygon fill="url(#gsG)" points="110.0,6.0 118.4,14.4 128.1,7.6 134.8,17.3 145.6,12.3 150.6,23.0 162.0,19.9 165.1,31.4 176.8,30.3 177.9,42.1 189.7,43.2 188.6,54.9 200.1,58.0 197.0,69.4 207.7,74.4 202.7,85.2 212.4,91.9 205.6,101.6 214.0,110.0 205.6,118.4 212.4,128.1 202.7,134.8 207.7,145.6 197.0,150.6 200.1,162.0 188.6,165.1 189.7,176.8 177.9,177.9 176.8,189.7 165.1,188.6 162.0,200.1 150.6,197.0 145.6,207.7 134.8,202.7 128.1,212.4 118.4,205.6 110.0,214.0 101.6,205.6 91.9,212.4 85.2,202.7 74.4,207.7 69.4,197.0 58.0,200.1 54.9,188.6 43.2,189.7 42.1,177.9 30.3,176.8 31.4,165.1 19.9,162.0 23.0,150.6 12.3,145.6 17.3,134.8 7.6,128.1 14.4,118.4 6.0,110.0 14.4,101.6 7.6,91.9 17.3,85.2 12.3,74.4 23.0,69.4 19.9,58.0 31.4,54.9 30.3,43.2 42.1,42.1 43.2,30.3 54.9,31.4 58.0,19.9 69.4,23.0 74.4,12.3 85.2,17.3 91.9,7.6 101.6,14.4"/><circle cx="110" cy="110" r="92" fill="url(#gsN)"/><circle cx="110" cy="110" r="88" fill="none" stroke="url(#gsG)" stroke-width="2.5"/><circle cx="110" cy="110" r="60" fill="none" stroke="url(#gsG)" stroke-width="1.5"/><circle cx="110" cy="110" r="56" fill="none" stroke="#C8A96E" stroke-opacity=".4" stroke-width="1"/><text font-family="'DM Sans',system-ui,sans-serif" font-weight="700" font-size="12.5" letter-spacing="1.4" fill="#F0D9A4"><textPath href="#gsTop" startOffset="50%" text-anchor="middle">LOVE YOUR COACH &amp; PLAN</textPath></text><text font-family="'DM Sans',system-ui,sans-serif" font-weight="700" font-size="15" letter-spacing="3.4" fill="#F0D9A4"><textPath href="#gsBot" startOffset="50%" text-anchor="middle">GUARANTEE</textPath></text><g fill="#E2C88E"><path d="M30 110 l3.5-7 3.5 7-3.5 7z" transform="translate(-6 0)"/><path d="M184 110 l3.5-7 3.5 7-3.5 7z" transform="translate(6 0)"/></g><text x="110" y="128" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="66" fill="#FFFFFF">24</text><text x="110" y="150" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="19" letter-spacing="5" fill="#C8A96E">HOUR</text></svg></div>
+    <p class="v2-gname">The 24-Hour &ldquo;Love Your Coach &amp;&nbsp;Plan&rdquo; Guarantee</p>
+    <h2>Judge us after your&nbsp;first&nbsp;coaching&nbsp;call</h2>
+    <p class="v2-promise">If you join and it's not the right fit, tell&nbsp;us within 24&nbsp;hours of your&nbsp;kickoff&nbsp;call.<br>We'll switch your coach or give you a&nbsp;full&nbsp;refund, no&nbsp;questions&nbsp;asked.</p>
+    <div class="v2-three"><div><div class="v2-numrow"><span>01</span><h3>See your whole plan before you decide</h3></div><p>At your kickoff call, your coach walks you through your plan and your&nbsp;roadmap.</p><p>You decide with the whole plan in front of&nbsp;you.</p></div><div><div class="v2-numrow"><span>02</span><h3>The wrong coach<br>is our problem, not yours</h3></div><p>Coaching only works with the right&nbsp;match.</p><p>If yours isn't, tell us and we'll move you to another coach on the&nbsp;team.</p></div><div><div class="v2-numrow"><span>03</span><h3>One method,<br>built by a PhD</h3></div><p>Dr. Joey holds a PhD in Nutritional Sciences from Florida State University.</p><p>He has coached clients for over a decade and built the method every coach&nbsp;follows.</p><p>Your coach holds a master's degree, a PhD or a health&nbsp;license.</p></div></div>
+    <div class="cta"><a class="btn" href="#apply">Apply for my free Game&nbsp;Plan&nbsp;Call</a><p class="under">Takes under&nbsp;3&nbsp;minutes.</p></div>
+  </div>
+</section>
+
+
+<section class="v2" id="s11">
+  <div class="v2-wrap">
+    <div class="v2-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></div>
+    <h2>Six months of&nbsp;<span class="nw">one-on-one</span> coaching<br>that ends with you running&nbsp;your&nbsp;own&nbsp;plan</h2>
+    <div class="v2-get-grid"><ul class="v2-get"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/></svg><span>One plan for training, food and habits</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>A weekly check-in with your coach</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span>Daily access to your coach through the app</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>A roadmap at your kickoff call</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span>The reason behind every change</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>Three phases that end with you in charge: Foundation, Body Composition and Lifestyle</span></li></ul><div class="proof-one"><div class="review" data-cut-with="S6.18"><p>"I feel like I was really taught how to navigate food and fitness in the midst of a busy life. <mark class="hl2">I was empowered to make these decisions myself</mark> while being guided in a really kind and encouraging way."</p><div class="who"><img src="assets/69e108fb0b562c72811b24d4.webp" alt="Lauren Luna" loading="lazy"><span class="who-t"><b>Lauren&nbsp;Luna</b><span class="role">Strong Standard client</span></span></div></div></div></div>
+    <div class="cta"><a class="btn" href="#apply">Apply for my free Game&nbsp;Plan&nbsp;Call</a><p class="under">Takes under&nbsp;3&nbsp;minutes.</p></div>
+  </div>
+</section>
+
+
+<section class="tint" id="s12">
+  
+  <div class="wrap">
+    <div class="v2-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h5v-5h5v-5h6"/><path d="M4 20V4"/></svg></div><h2>Your next 3&nbsp;steps</h2>
+    <div class="steps">
+      <div class="step"><div class="circle">1</div><h3><svg class="ico in" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>Apply</h3><p>Answer a few short questions about how ready you are and who else is part of the decision, which takes under&nbsp;3&nbsp;minutes.</p></div>
+      <div class="step"><div class="circle">2</div><h3><svg class="ico in" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Strong&nbsp;Standard Game&nbsp;Plan&nbsp;Call</h3><p><span>If it looks like a fit, you'll book a <span class="nb">60-minute</span> call with a member of Dr.&nbsp;Joey's team, who will go through what you've tried and show you how we'd build your strategy.</span></p></div>
+      <div class="step"><div class="circle">3</div><h3><svg class="ico in" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Decide and start</h3><p>If you join, you start with a kickoff&nbsp;call. After it, you have 24&nbsp;hours to ask for a new coach or a full refund if it's not the right&nbsp;fit.</p></div>
+    </div>
+    <div class="cta"><a class="btn" href="#apply">Apply for my free Game&nbsp;Plan&nbsp;Call</a><p class="under">Takes under&nbsp;3&nbsp;minutes.</p></div>
+  </div>
+</section>
+
+
+<section class="dark" id="s13">
+  
+  <div class="wrap col">
+    <div class="v2-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17v.5"/></svg></div><h2>Do&nbsp;I qualify<br>for the Strong&nbsp;Standard Game&nbsp;Plan&nbsp;Call?</h2>
+    <p><b>The answer is <span class="hl">yes</span> if:</b></p>
+    <ul class="check">
+      <li>you're doing all the right things and&nbsp;it's&nbsp;not&nbsp;working</li>
+      <li>you stop every time life gets busy, and&nbsp;you're tired of&nbsp;starting&nbsp;over</li>
+      <li>you have a demanding job and&nbsp;a&nbsp;full&nbsp;life, and you need a&nbsp;plan that&nbsp;fits&nbsp;around&nbsp;it</li>
+      <li>you want to be strong, lean and&nbsp;healthy for decades</li>
+      <li>you're ready to invest in six&nbsp;months of&nbsp;coaching and make your&nbsp;health a&nbsp;priority, knowing it takes time&nbsp;and&nbsp;effort</li>
+    </ul>
+  <div class="proof-one"><div class="review"><p><span>"I was working out consistently, meal prepping every week, getting seven hours of sleep, <mark class="hl2">and still wasn't seeing results</mark>. I was stuck in the <span class="nb">all-or-nothing</span> mindset trap."</span></p><div class="who"><img src="assets/69e10fe20b562c72811d250c.webp" alt="Kristin Kilburg" loading="lazy"><span class="who-t"><b>Kristin&nbsp;Kilburg</b><span class="role">Consistent workouts and meal&nbsp;prep, still&nbsp;stuck</span></span></div></div></div></div>
+</section>
+<section id="s13b">
+  
+  <div class="wrap">
+    <div class="v2-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div><h2>This isn't for you if you:</h2>
+    <div class="nofor">
+      <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>want to lose 30&nbsp;lbs in&nbsp;30&nbsp;days, or any other quick fix</div>
+      <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5.5"/></svg>want someone to hand you a plan and take full responsibility for your results</div>
+      <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>aren't ready to be consistent yet, or tend to go silent when things get hard</div>
+      <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>are mainly looking for the cheapest option available</div>
+    </div>
+    <div class="cta"><a class="btn" href="#apply">Apply for my free Game&nbsp;Plan&nbsp;Call</a><p class="under">Takes under&nbsp;3&nbsp;minutes.</p></div>
+  </div>
+</section>
+
+
+<section class="v2 tint2" id="s14">
+  <div class="v2-wrap">
+    <div class="v2-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-7M12 14L6 8M12 14l6-6M6 8V4M6 4L3 7M6 4l3 3M18 8V4M18 4l-3 3M18 4l3 3"/></svg></div>
+    <h2>Now you have 2 paths in front of you</h2>
+    <div class="v2-paths">
+      <div class="v2-path no"><span class="v2-pn">01</span><h3>Keep doing what you're doing</h3><ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span>More hours of working out and&nbsp;tracking your&nbsp;food, and&nbsp;your&nbsp;weight still&nbsp;doesn't&nbsp;change</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span>Something comes up, you take a&nbsp;few&nbsp;weeks&nbsp;off, and&nbsp;you&nbsp;start&nbsp;over&nbsp;again</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span>Still wondering whether your&nbsp;body&nbsp;can&nbsp;change at&nbsp;this&nbsp;age</span></li></ul></div>
+      <div class="v2-path yes"><span class="v2-pn">02</span><h3>Apply for the&nbsp;Strong&nbsp;Standard Game&nbsp;Plan&nbsp;Call</h3><ul class="v2-checks"><li>Find out why you're not seeing results from&nbsp;the&nbsp;work you're&nbsp;putting&nbsp;in</li><li>See how we'd build your strategy</li><li>Leave knowing whether coaching is the right move for you</li></ul></div>
+    </div>
+    <div class="cta"><a class="btn" href="#apply">Apply for my free Game&nbsp;Plan&nbsp;Call</a><p class="under">Takes under&nbsp;3&nbsp;minutes.</p></div>
+  </div>
+</section>
+
+
+<section id="s15" data-cut-with="S15.1">
+  
+  <div class="wrap">
+    <div class="v2-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></svg></div><h2>Three clients who had tried before,<br>and what finally&nbsp;worked</h2>
+    
+    <article class="case">
+      <header><h3><span class="blk n" style="color:var(--gold-ink)">01</span>She knew the nutrition, and needed the framework</h3><small>Linda&nbsp;Abaray</small></header>
+      <div class="body">
+        <div class="imgs ba-mini"><figure><img src="assets/69de5859e7237c4dd3fee7f4.webp" alt="Linda Abaray before coaching" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="assets/69de58593d447256447d52f7.webp" alt="Linda Abaray after coaching" loading="lazy"><figcaption>After</figcaption></figure></div>
+        <div><p>Linda played rugby in high school and college, then lost her structure when life took over.</p><p>She was educated on nutrition, watched the videos and read the articles.</p><p>As a vegetarian, she still couldn't put the pieces together.</p><p>Coaching gave her the framework she had been missing.</p><p>"<mark class="hl2">I feel great in my body now.</mark> I feel comfortable with how I look and how I feel."</p></div>
+      </div>
+    </article>
+    <article class="case" data-cut-with="S15.9">
+      <header><h3><span class="blk n" style="color:var(--gold-ink)">02</span>After a decade of&nbsp;the&nbsp;weight creeping&nbsp;back,<br>a system that&nbsp;lasts</h3><small>Jonathan&nbsp;Siesholtz</small></header>
+      <div class="body">
+        <div class="imgs ba-mini"><figure><img src="assets/69de5a103d447256447dca07.webp" alt="Jonathan Siesholtz before coaching" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="assets/69de5a0fb935a2d764b3b640.webp" alt="Jonathan Siesholtz after coaching" loading="lazy"><figcaption>After</figcaption></figure></div>
+        <div><p>Jonathan had lost a significant amount of weight before, but had no way to make it last.</p><p>Over a decade, the weight slowly came back.</p><p>He came away with a routine he can keep through work, family and real life.</p><p>"This time I needed help building <mark class="hl2">something that would actually stick</mark>."</p><ul class="facts"><li>40+ lbs lost</li></ul></div>
+      </div>
+    </article>
+    <article class="case" data-cut-with="S15.16">
+      <header><h3><span class="blk n" style="color:var(--gold-ink)">03</span>From losing and regaining the same&nbsp;weight<br>to being nicer to&nbsp;herself</h3><small>Brittni&nbsp;Mayagoitia</small></header>
+      <div class="body">
+        <div class="imgs ba-mini"><figure><img src="assets/69de55c6acf21ea88ad2ed9a.webp" alt="Brittni Mayagoitia before coaching" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="assets/69fe472b6ca44fd334a377c8.webp" alt="Brittni Mayagoitia after coaching" loading="lazy"><figcaption>After</figcaption></figure></div>
+        <div><p>Brittni knew what to do, and consistency was always the problem.</p><p>She had tried keto, competition prep diets and extreme cardio.</p><p>Each one worked short term, and then the weight came back.</p><p>"<mark class="hl2">The biggest change has been my mindset.</mark> I am a lot nicer to myself."</p><ul class="facts"><li>Lost fat and built muscle</li><li>6&nbsp;months of coaching, then signed&nbsp;up for&nbsp;6&nbsp;more</li></ul></div>
+      </div>
+    </article>
+    <div class="cta"><a class="btn" href="#apply">Apply for my free Game&nbsp;Plan&nbsp;Call</a><p class="under">Takes under&nbsp;3&nbsp;minutes.</p></div>
+  </div>
+</section>
+
+
+<section class="tint" id="s16">
+  
+  <div class="wrap">
+    <div class="v2-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17v.5"/></svg></div><h2>Frequently asked questions</h2>
+    
+    <div class="faq">
+      <details open=""><summary><span class="q"></span>When will I hear the&nbsp;price, and what if it doesn't fit my&nbsp;budget?</summary><p>On the call, before you decide anything.</p><p>We'll walk you through every way to pay, so you can see what fits your month.</p></details>
+      <details><summary><span class="q"></span>Can&nbsp;I spread the cost out?</summary><p>Yes.</p><p>You can pay in full or spread it out, and we'll go through both on the call.</p></details>
+      <details><summary><span class="q"></span>Can my spouse&nbsp;or&nbsp;partner join the call?</summary><p>Yes, please bring them.</p><p>If you make money decisions together, it helps for them to hear the plan and the price from us directly.</p></details>
+      <details><summary><span class="q"></span>What&nbsp;if&nbsp;I&nbsp;need&nbsp;time to&nbsp;think?</summary><p>That's fine, and it's a fair thing to want.</p><p>On the call, tell us what's still on your mind, whether it's the money, the coach or your partner, and we'll go through it with you plainly.</p></details>
+      <details><summary><span class="q"></span>Who will I be working with?</summary><p><span>You'll work <span class="nb">one-on-one</span> with a coach on Dr.&nbsp;Joey's team, and Dr.&nbsp;Joey oversees the whole program.</span></p><p>Your coach holds a master's degree, a PhD or a health license.</p><p>If your coach isn't the right fit, we'll switch you to another one.</p></details>
+      <details><summary><span class="q"></span>Is six months right for me, and what happens after?</summary><p>You commit to six months because that's how long it takes to learn the why, build the habits and work through a few setbacks with your coach.</p><p>By the end, the goal is for you to keep your results on your own, without us.</p></details>
+      <details><summary><span class="q"></span>Are the results on this page real?</summary><p><span>Yes, every <span class="nb">before-and-after</span> photo and every quote here belongs to a named Strong&nbsp;Standard client.</span></p><p>On the call, we'll tell you plainly what we think is possible for your body.</p></details>
+      
+    </div>
+  </div>
+</section>
+
+
+<section class="dark" id="apply">
+  
+  <div class="wrap col lines"><div class="apply-left lines">
+    <div class="v2-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></div><h2>Ready to apply<br>for&nbsp;your&nbsp;Strong&nbsp;Standard Game&nbsp;Plan&nbsp;Call?</h2>
+    <p>By the end of the call, you'll know what's still possible for your body and whether coaching fits.</p><p>After you apply, we review your answers and, if it looks like a fit, you book your call.</p>
+    <div class="apply-proof"><div><p>"Having the right coach <mark class="hl2">changes everything</mark>."</p><b>Brittni Mayagoitia</b><span>Strong Standard client</span></div></div><div class="apply-who"><i></i><div><b>Dr. Joey Munoz, PhD</b><span>Founder, Strong Standard Coaching</span></div></div></div><form class="form" onsubmit="event.preventDefault()">
+      <div class="two"><div><label for="fn">First name*</label><input id="fn" name="first_name" required="" autocomplete="given-name"></div><div><label for="ln">Last name*</label><input id="ln" name="last_name" required="" autocomplete="family-name"></div></div>
+      <div><label for="em">Email*</label><input id="em" name="email" type="email" required="" autocomplete="email"></div>
+      <div><label for="ph">Phone*</label><input id="ph" name="phone" type="tel" required="" autocomplete="tel"></div>
+      <div><label for="q1">If coaching is the right fit, are&nbsp;you&nbsp;ready to invest in it now?</label><select id="q1" name="q1" required=""><option value="">Choose one</option><option>Yes, I'm ready now</option><option>Yes, if a payment plan is available</option><option>Not sure yet</option></select></div>
+      <div><label for="q2">Who else is part of this decision?</label><select id="q2" name="q2" required=""><option value="">Choose one</option><option>Just me</option><option>My spouse or partner, and they can join the call</option><option>My spouse or partner, but they can't join the call</option></select></div>
+      <label class="radio"><input type="checkbox" name="commitment" value="yes" required=""> I am willing to make this a&nbsp;priority, communicate when&nbsp;I&nbsp;am&nbsp;struggling, and trust the&nbsp;process, even when it is uncomfortable.</label>
+      <button class="btn" type="submit">Apply for my free Game&nbsp;Plan&nbsp;Call</button>
+      <p class="under center">Led by Dr.&nbsp;Joey&nbsp;Munoz, PhD&nbsp;in&nbsp;Nutritional&nbsp;Sciences, Florida&nbsp;State&nbsp;University</p>
+      <p class="under">By submitting this form, you agree that Strong&nbsp;Standard&nbsp;Coaching may call, text and email you about your application. Message and data rates may apply. Reply&nbsp;STOP to opt out.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Strong&nbsp;Standard&nbsp;Coaching provides nutrition and fitness coaching, not medical advice. Talk to your doctor before you change your diet, exercise or medication.</p>
+    <p>Copyright&nbsp;2026&nbsp;Strong Standard Coaching. All&nbsp;rights&nbsp;reserved.<br><a href="https://strongstandard.com/privacy-policy">Privacy&nbsp;Policy</a> · <a href="https://strongstandard.com/terms-of-service">Terms of Service</a></p>
+  </div>
+</footer>
+
+
+
+</body></html>
