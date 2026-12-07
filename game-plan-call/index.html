@@ -942,6 +942,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-WHG7DNVZ');</script>
 <!-- End Google Tag Manager -->
+<script src="/scripts/utm-persist.js" defer></script>
+<style>#apply form.ghl-form{padding:10px !important}#apply form.ghl-form iframe{background:#fff}</style>
 </head>
 <body data-v="2" class="">
 <!-- Google Tag Manager (noscript) -->
@@ -1261,16 +1263,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap col lines"><div class="apply-left lines">
     <div class="v2-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></div><h2>Ready to apply<br>for&nbsp;your&nbsp;Strong&nbsp;Standard Game&nbsp;Plan&nbsp;Call?</h2>
     <p>By the end of the call, you'll know what's still possible for your body and whether coaching fits.</p><p>After you apply, we review your answers and, if it looks like a fit, you book your call.</p>
-    <div class="apply-proof"><div><p>"Having the right coach <mark class="hl2">changes everything</mark>."</p><b>Brittni Mayagoitia</b><span>Strong Standard client</span></div></div><div class="apply-who"><i></i><div><b>Dr. Joey Munoz, PhD</b><span>Founder, Strong Standard Coaching</span></div></div></div><form class="form" onsubmit="event.preventDefault()">
-      <div class="two"><div><label for="fn">First name*</label><input id="fn" name="first_name" required="" autocomplete="given-name"></div><div><label for="ln">Last name*</label><input id="ln" name="last_name" required="" autocomplete="family-name"></div></div>
-      <div><label for="em">Email*</label><input id="em" name="email" type="email" required="" autocomplete="email"></div>
-      <div><label for="ph">Phone*</label><input id="ph" name="phone" type="tel" required="" autocomplete="tel"></div>
-      <div><label for="q1">If coaching is the right fit, are&nbsp;you&nbsp;ready to invest in it now?</label><select id="q1" name="q1" required=""><option value="">Choose one</option><option>Yes, I'm ready now</option><option>Yes, if a payment plan is available</option><option>Not sure yet</option></select></div>
-      <div><label for="q2">Who else is part of this decision?</label><select id="q2" name="q2" required=""><option value="">Choose one</option><option>Just me</option><option>My spouse or partner, and they can join the call</option><option>My spouse or partner, but they can't join the call</option></select></div>
-      <label class="radio"><input type="checkbox" name="commitment" value="yes" required=""> I am willing to make this a&nbsp;priority, communicate when&nbsp;I&nbsp;am&nbsp;struggling, and trust the&nbsp;process, even when it is uncomfortable.</label>
-      <button class="btn" type="submit">Apply for my free Game&nbsp;Plan&nbsp;Call</button>
+    <div class="apply-proof"><div><p>"Having the right coach <mark class="hl2">changes everything</mark>."</p><b>Brittni Mayagoitia</b><span>Strong Standard client</span></div></div><div class="apply-who"><i></i><div><b>Dr. Joey Munoz, PhD</b><span>Founder, Strong Standard Coaching</span></div></div></div><form class="form ghl-form" onsubmit="return false">
+      <!-- GHL Application Form (same form as /schedule-call/) -->
+      <iframe
+        src="https://api.leadconnectorhq.com/widget/form/HYx1ddFptmoQovx2U5Y1"
+        style="width:100%;height:1400px;border:none;border-radius:8px;display:block;"
+        id="inline-HYx1ddFptmoQovx2U5Y1"
+        data-layout="{'id':'INLINE'}"
+        data-trigger-type="alwaysShow"
+        data-trigger-value=""
+        data-activation-type="alwaysActivated"
+        data-activation-value=""
+        data-deactivation-type="neverDeactivate"
+        data-deactivation-value=""
+        data-form-name="Qualyfier Form - TY Page Optin"
+        data-height="1400"
+        data-layout-iframe-id="inline-HYx1ddFptmoQovx2U5Y1"
+        data-form-id="HYx1ddFptmoQovx2U5Y1"
+        title="Qualyfier Form - TY Page Optin">
+      </iframe>
       <p class="under center">Led by Dr.&nbsp;Joey&nbsp;Munoz, PhD&nbsp;in&nbsp;Nutritional&nbsp;Sciences, Florida&nbsp;State&nbsp;University</p>
-      <p class="under">By submitting this form, you agree that Strong&nbsp;Standard&nbsp;Coaching may call, text and email you about your application. Message and data rates may apply. Reply&nbsp;STOP to opt out.</p>
     </form>
   </div>
 </section>
@@ -1284,4 +1296,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 
+<script>
+// After the GHL application form is submitted, send the visitor to the calendar step, keeping UTMs.
+(function() {
+  function withUTMs(url) {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('ss_utms') || '{}');
+      const u = new URL(url, window.location.origin);
+      Object.keys(saved).forEach(k => { if (saved[k]) u.searchParams.set(k, saved[k]); });
+      return u.toString();
+    } catch (e) { return url; }
+  }
+  let redirected = false;
+  window.addEventListener('message', function(event) {
+    if (redirected) return;
+    if (Object.prototype.toString.call(event.data) !== '[object Array]') return;
+    const payload = event.data[2];
+    if (typeof payload === 'string' && payload.includes('email')) {
+      redirected = true;
+      window.location.href = withUTMs('/schedule-call/calendar/');
+    }
+  });
+})();
+</script>
+<script src="https://link.msgsndr.com/js/form_embed.js"></script>
 </body></html>
