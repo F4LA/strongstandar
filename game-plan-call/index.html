@@ -1318,7 +1318,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     const payload = event.data[2];
     if (typeof payload === 'string' && payload.includes('email')) {
       redirected = true;
-      window.location.href = withUTMs('/game-plan-call/calendar/');
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'gpc_application_submitted', funnel: 'game_plan_call_dto' });
+      setTimeout(function() { window.location.href = withUTMs('/game-plan-call/calendar/'); }, 300);
     }
   });
 })();
