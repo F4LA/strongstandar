@@ -9,6 +9,7 @@ Single source of truth for how our internal tools and automations work: what the
 | Tool | URL | Doc |
 |---|---|---|
 | Invoices & Payments Dashboard | strongstandard.com/tools/invoices-payments-dashboard/ | [tools/invoices-payments-dashboard.md](tools/invoices-payments-dashboard.md) |
+| Mesa de revisión (reels) | strongstandard.com/tools/mesa-revision/ → Claude artifact | [tools/mesa-revision.md](tools/mesa-revision.md) |
 
 ## Automations
 
