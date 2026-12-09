@@ -1302,22 +1302,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 <script>
-// When the GHL application form is submitted, log it for GA4. GHL handles the redirect (qualified -> calendar, not qualified -> application review).
-(function() {
-  let submitted = false;
-  window.addEventListener('message', function(event) {
-    if (submitted) return;
-    if (Object.prototype.toString.call(event.data) !== '[object Array]') return;
-    const payload = event.data[2];
-    if (typeof payload === 'string' && payload.includes('email')) {
-      submitted = true;
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: 'gpc_application_submitted', funnel: 'game_plan_call_dto' });
-    }
-  });
-})();
-</script>
-<script>
 // Meta Pixel ViewContent: fires once, on the visitor's first click into the GHL application form iframe.
 (function() {
   var PIXEL_ID = '1888596535084582';
@@ -1326,8 +1310,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function sendViewContent() {
     if (sent) return;
     sent = true;
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: 'gpc_form_view_content', funnel: 'game_plan_call_dto' });
     if (typeof window.fbq === 'function') {
       window.fbq('trackSingle', PIXEL_ID, 'ViewContent', { content_name: 'Game Plan Call Application Form' });
     }
