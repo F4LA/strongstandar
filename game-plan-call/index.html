@@ -1326,5 +1326,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   });
 })();
 </script>
+<script>
+// Meta Pixel ViewContent: fires once, on the visitor's first click into the GHL application form iframe.
+(function() {
+  var PIXEL_ID = '1888596535084582';
+  var IFRAME_ID = 'inline-yortLFtyWQjjhAxdbb1g';
+  var sent = false;
+  function sendViewContent() {
+    if (sent) return;
+    sent = true;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'gpc_form_view_content', funnel: 'game_plan_call_dto' });
+    if (typeof window.fbq === 'function') {
+      window.fbq('trackSingle', PIXEL_ID, 'ViewContent', { content_name: 'Game Plan Call Application Form' });
+    }
+  }
+  window.addEventListener('blur', function() {
+    setTimeout(function() {
+      var el = document.activeElement;
+      if (el && el.id === IFRAME_ID) sendViewContent();
+    }, 0);
+  });
+})();
+</script>
 <script src="https://link.msgsndr.com/js/form_embed.js"></script>
 </body></html>
