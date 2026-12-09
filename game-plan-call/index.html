@@ -1302,26 +1302,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 <script>
-// After the GHL application form is submitted, send the visitor to the calendar step, keeping UTMs.
+// When the GHL application form is submitted, log it for GA4. GHL handles the redirect (qualified -> calendar, not qualified -> application review).
 (function() {
-  function withUTMs(url) {
-    try {
-      const saved = JSON.parse(sessionStorage.getItem('ss_utms') || '{}');
-      const u = new URL(url, window.location.origin);
-      Object.keys(saved).forEach(k => { if (saved[k]) u.searchParams.set(k, saved[k]); });
-      return u.toString();
-    } catch (e) { return url; }
-  }
-  let redirected = false;
+  let submitted = false;
   window.addEventListener('message', function(event) {
-    if (redirected) return;
+    if (submitted) return;
     if (Object.prototype.toString.call(event.data) !== '[object Array]') return;
     const payload = event.data[2];
     if (typeof payload === 'string' && payload.includes('email')) {
-      redirected = true;
+      submitted = true;
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ event: 'gpc_application_submitted', funnel: 'game_plan_call_dto' });
-      setTimeout(function() { window.location.href = withUTMs('/game-plan-call/calendar/'); }, 300);
     }
   });
 })();
