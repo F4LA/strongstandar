@@ -943,7 +943,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-WHG7DNVZ');</script>
 <!-- End Google Tag Manager -->
 <script src="/scripts/utm-persist.js" defer></script>
-<style>#apply form.ghl-form{padding:10px !important}#apply form.ghl-form iframe{background:#fff}</style>
 <script src="https://link.msgsndr.com/js/external-tracking.js" data-tracking-id="tk_64a7d969aad242139fef91e0e9c35c84"></script>
 <script src="/scripts/affiliate-tracking.js"></script>
 </head>
@@ -1266,27 +1265,67 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap col lines"><div class="apply-left lines">
     <div class="v2-tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></div><h2>Ready to apply<br>for&nbsp;your&nbsp;Strong&nbsp;Standard Game&nbsp;Plan&nbsp;Call?</h2>
     <p>By the end of the call, you'll know what's still possible for your body and whether coaching fits.</p><p>After you apply, we review your answers and, if it looks like a fit, you book your call.</p>
-    <div class="apply-proof"><div><p>"Having the right coach <mark class="hl2">changes everything</mark>."</p><b>Brittni Mayagoitia</b><span>Strong Standard client</span></div></div><div class="apply-who"><i></i><div><b>Dr. Joey Munoz, PhD</b><span>Founder, Strong Standard Coaching</span></div></div></div><form class="form ghl-form" onsubmit="return false">
-      <!-- GHL Application Form (same form as /schedule-call/) -->
-      <iframe
-        src="https://api.leadconnectorhq.com/widget/form/yortLFtyWQjjhAxdbb1g"
-        style="width:100%;height:1511px;border:none;border-radius:8px;display:block;"
-        id="inline-yortLFtyWQjjhAxdbb1g"
-        data-layout="{'id':'INLINE'}"
-        data-trigger-type="alwaysShow"
-        data-trigger-value=""
-        data-activation-type="alwaysActivated"
-        data-activation-value=""
-        data-deactivation-type="neverDeactivate"
-        data-deactivation-value=""
-        data-form-name="Qualyfier Form - DTO Funnel"
-        data-height="1511"
-        data-cookie-consent="true"
-        data-cookie-consent-provider="auto"
-        data-layout-iframe-id="inline-yortLFtyWQjjhAxdbb1g"
-        data-form-id="yortLFtyWQjjhAxdbb1g"
-        title="Qualyfier Form - DTO Funnel">
-      </iframe>
+    <div class="apply-proof"><div><p>"Having the right coach <mark class="hl2">changes everything</mark>."</p><b>Brittni Mayagoitia</b><span>Strong Standard client</span></div></div><div class="apply-who"><i></i><div><b>Dr. Joey Munoz, PhD</b><span>Founder, Strong Standard Coaching</span></div></div></div><form class="form ss-app" id="ss-app" novalidate>
+      <!-- Strong Standard 2-step application (replaces the GHL iframe) -->
+      <div class="ss-steps"><span class="on" data-dot="1">1. Your info</span><span data-dot="2">2. A few questions</span></div>
+
+      <div class="ss-step" data-step="1">
+        <div class="two">
+          <div><label for="ss-first">First name</label><input id="ss-first" name="first_name" autocomplete="given-name" required></div>
+          <div><label for="ss-last">Last name</label><input id="ss-last" name="last_name" autocomplete="family-name" required></div>
+        </div>
+        <div><label for="ss-email">Email</label><input id="ss-email" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="ss-phone">Phone</label><input id="ss-phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567" required></div>
+        <label class="radio ss-consent"><input type="checkbox" name="sms_consent" required><span>I agree to receive texts and calls from Strong Standard, including automated, pre-recorded or AI-voice calls and marketing messages. Reply STOP to opt out anytime.</span></label>
+        <p class="ss-err" hidden></p>
+        <button class="btn" type="submit">Continue</button>
+      </div>
+
+      <div class="ss-step" data-step="2" hidden>
+        <div class="ss-nav"><button type="button" class="ss-back">&larr; Back</button><span class="ss-count"></span></div>
+        <fieldset data-q="age" class="ss-q"><legend>Age</legend>
+          <label class="ss-opt"><input type="radio" name="age" value="Under 30" data-pts="0"><span>Under 30</span></label>
+          <label class="ss-opt"><input type="radio" name="age" value="31-40" data-pts="1"><span>31–40</span></label>
+          <label class="ss-opt"><input type="radio" name="age" value="41-55" data-pts="1"><span>41–55</span></label>
+          <label class="ss-opt"><input type="radio" name="age" value="56+" data-pts="1"><span>56+</span></label>
+        </fieldset>
+        <fieldset data-q="goal" class="ss-q" hidden><legend>What's your primary goal right now?</legend>
+          <label class="ss-opt"><input type="radio" name="goal" value="Lose fat" data-pts="1"><span>Lose fat</span></label>
+          <label class="ss-opt"><input type="radio" name="goal" value="Build muscle" data-pts="1"><span>Build muscle</span></label>
+          <label class="ss-opt"><input type="radio" name="goal" value="Recomp" data-pts="1"><span>Recomp (lose fat + build muscle)</span></label>
+          <label class="ss-opt"><input type="radio" name="goal" value="Improve health" data-pts="1"><span>Improve health</span></label>
+          <label class="ss-opt"><input type="radio" name="goal" value="Other" data-pts="0"><span>Other</span></label>
+        </fieldset>
+        <fieldset data-q="challenge" class="ss-q" hidden><legend>What best describes your biggest challenge right now?</legend>
+          <label class="ss-opt"><input type="radio" name="challenge" value="Knowledge – I don’t know what to do. I’ve tried different diets or workouts, but I feel confused, overwhelmed, and unsure what actually works." data-pts="1"><span>Knowledge – I don’t know what to do. I’ve tried different diets or workouts, but I feel confused, overwhelmed, and unsure what actually works.</span></label>
+          <label class="ss-opt"><input type="radio" name="challenge" value="Consistency / Mindset – I know what I should be doing, but I struggle to stick with it. I tend to fall off, start over, or get discouraged when things aren’t perfect." data-pts="1"><span>Consistency / Mindset – I know what I should be doing, but I struggle to stick with it. I tend to fall off, start over, or get discouraged when things aren’t perfect.</span></label>
+          <label class="ss-opt"><input type="radio" name="challenge" value="Time / Lifestyle – My schedule is hectic and unpredictable. Between work, family, or life stress, I just can’t seem to stay consistent or make time for fitness." data-pts="1"><span>Time / Lifestyle – My schedule is hectic and unpredictable. Between work, family, or life stress, I just can’t seem to stay consistent or make time for fitness.</span></label>
+        </fieldset>
+        <fieldset data-q="priority" class="ss-q" hidden><legend>How important is it for you to make meaningful progress toward your goal in the next 90 days?</legend>
+          <label class="ss-opt"><input type="radio" name="priority" value="Top priority (9-10)" data-pts="2"><span>It's a top priority (9–10 out of 10, I'm ready to go)</span></label>
+          <label class="ss-opt"><input type="radio" name="priority" value="Pretty important (7-8)" data-pts="1"><span>It's pretty important (7–8 out of 10)</span></label>
+          <label class="ss-opt"><input type="radio" name="priority" value="Not a major priority (<7)" data-pts="0"><span>It's not a major priority right now (below 7 out of 10)</span></label>
+        </fieldset>
+        <fieldset data-q="location" class="ss-q" hidden><legend>Where are you located?</legend>
+          <label class="ss-opt"><input type="radio" name="location" value="United States" data-pts="1"><span>United States</span></label>
+          <label class="ss-opt"><input type="radio" name="location" value="Canada" data-pts="1"><span>Canada</span></label>
+          <label class="ss-opt"><input type="radio" name="location" value="United Kingdom" data-pts="1"><span>United Kingdom</span></label>
+          <label class="ss-opt"><input type="radio" name="location" value="Australia" data-pts="1"><span>Australia</span></label>
+          <label class="ss-opt"><input type="radio" name="location" value="New Zealand" data-pts="1"><span>New Zealand</span></label>
+          <label class="ss-opt"><input type="radio" name="location" value="Other" data-pts="0"><span>Other</span></label>
+        </fieldset>
+        <fieldset data-q="value" class="ss-q" hidden><legend>How valuable would it be to have a clear plan, expert guidance, and accountability to ensure you achieve your goals efficiently?</legend>
+          <label class="ss-opt"><input type="radio" name="value" value="Extremely valuable — I know I need support and I'm ready for it" data-pts="2"><span>Extremely valuable — I know I need support and I'm ready for it</span></label>
+          <label class="ss-opt"><input type="radio" name="value" value="Somewhat valuable — I'm open to it, but I have questions or concerns" data-pts="1"><span>Somewhat valuable — I'm open to it, but I have questions or concerns</span></label>
+          <label class="ss-opt"><input type="radio" name="value" value="Not valuable at all — I'm not looking for that kind of support right now whatsoever" data-pts="0"><span>Not valuable at all — I'm not looking for that kind of support right now whatsoever</span></label>
+        </fieldset>
+        <fieldset data-q="price" class="ss-q" hidden><legend>Our coaching programs are a premium service and start at $400/month. If we both agree it's the right fit after your call, would you be in a position to invest in yourself at that level?</legend>
+          <label class="ss-opt"><input type="radio" name="price" value="Yes — I'm ready and able to invest if it's the right fit" data-pts="2"><span>Yes — I'm ready and able to invest if it's the right fit</span></label>
+          <label class="ss-opt"><input type="radio" name="price" value="No — that's not something I'd be able to commit to right now" data-pts="0"><span>No — that's not something I'd be able to commit to right now</span></label>
+        </fieldset>
+        <p class="ss-err" hidden></p>
+        <button class="btn ss-send" type="submit" hidden>Send Application</button>
+      </div>
       <p class="under center">Led by Dr.&nbsp;Joey&nbsp;Munoz, PhD&nbsp;in&nbsp;Nutritional&nbsp;Sciences, Florida&nbsp;State&nbsp;University</p>
     </form>
   </div>
@@ -1301,26 +1340,187 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 
+<style>
+.ss-steps{display:flex;gap:8px;font-size:13px;font-weight:600;margin-bottom:4px}
+.ss-steps span{flex:1;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.06);color:var(--off);opacity:.6;text-align:center}
+.ss-steps span.on{opacity:1;background:var(--gold-soft);color:#fff}
+.ss-step{display:grid;gap:16px}
+.ss-app [hidden]{display:none !important}
+.ss-app fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+.ss-app legend{font-size:14px;font-weight:600;color:var(--off);margin-bottom:8px;line-height:1.35;padding:0}
+.ss-app label.ss-opt{display:flex !important;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid rgba(255,255,255,.18);border-radius:10px;cursor:pointer;font-size:15px;color:var(--off);margin:0 !important;font-weight:500 !important}
+.ss-app label.ss-opt,.ss-app label.ss-opt span{text-wrap:wrap !important}
+.ss-app label.ss-opt span{flex:1}
+.ss-opt input{width:auto !important;margin-top:3px;accent-color:var(--gold)}
+.ss-opt:has(input:checked){border-color:var(--gold);background:var(--gold-soft);color:#fff}
+.ss-consent{font-size:12px !important;font-weight:400 !important;line-height:1.45;opacity:.85}
+.ss-err{color:#ff8a80;font-size:14px;margin:0}
+.ss-nav{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--off);opacity:.8}
+.ss-back{background:none;border:0;color:var(--off);font:inherit;cursor:pointer;padding:4px 0}
+.ss-q{animation:ssIn .25s ease}
+@keyframes ssIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#ss-mock{position:fixed;right:16px;bottom:16px;width:min(420px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:#0b0f1a;color:#d7e0ee;border:2px dashed #f5c542;border-radius:12px;padding:14px 16px;font:13px/1.45 ui-monospace,Consolas,monospace;z-index:9999;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#ss-mock h4{margin:0 0 6px;font:700 13px system-ui;color:#f5c542}
+#ss-mock pre{white-space:pre-wrap;margin:4px 0 12px;background:#141a2b;padding:8px;border-radius:6px}
+#ss-mock a{color:#7dd3fc}
+</style>
 <script>
-// Meta Pixel ViewContent: fires once, on the visitor's first click into the GHL application form iframe.
-(function() {
-  var PIXEL_ID = '1888596535084582';
-  var IFRAME_ID = 'inline-yortLFtyWQjjhAxdbb1g';
-  var sent = false;
-  function sendViewContent() {
-    if (sent) return;
-    sent = true;
-    if (typeof window.fbq === 'function') {
-      window.fbq('trackSingle', PIXEL_ID, 'ViewContent', { content_name: 'Game Plan Call Application Form' });
-    }
+// Strong Standard 2-step application.
+// Step 1 (contact info) -> GHL webhook #1: creates/updates the contact as "application started".
+// Step 2 (questions)    -> score + qualify -> GHL webhook #2 with lead score -> redirect.
+//   Qualified -> /game-plan-call/calendar/   (QF custom conversion: URL contains "calendar")
+//   Not qualified -> /game-plan-call/application-review/   (DQ custom conversion)
+(function () {
+  var CONFIG = {
+    // GHL workflow "Inbound Webhook" trigger URLs. Empty = that step is mocked (nothing sent; payload shown on screen).
+    WEBHOOK_STEP1: 'https://services.leadconnectorhq.com/hooks/cZF68TO3vzxTOnAdACdK/webhook-trigger/632d67e4-54f9-4813-b536-4b05812c9b3b',
+    WEBHOOK_STEP2: 'https://services.leadconnectorhq.com/hooks/cZF68TO3vzxTOnAdACdK/webhook-trigger/453b5731-f37c-4197-be96-48f70aa22837',
+    PIXEL_ID: '1888596535084582',
+    MIN_SCORE: 4,
+    URL_QUALIFIED: '/game-plan-call/calendar/',
+    URL_NOT_QUALIFIED: '/game-plan-call/application-review/'
+  };
+  // On localhost: no real Meta Pixel events, no redirect, and a debug panel shows what is sent.
+  var MOCK = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  // ?debug=1 shows the panel on the live site too (pixel + redirect still run normally).
+  var DEBUG = MOCK || /[?&]debug=1\b/.test(location.search);
+
+  var form = document.getElementById('ss-app');
+  if (!form) return;
+  var step1 = form.querySelector('[data-step="1"]');
+  var step2 = form.querySelector('[data-step="2"]');
+  var priceQ = form.querySelector('[data-q="price"]');
+  var contact = null;
+
+  function utms() {
+    var out = {}, keys = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'];
+    var qs = new URLSearchParams(location.search), saved = {};
+    try { saved = JSON.parse(sessionStorage.getItem('ss_utms') || '{}') || {}; } catch (e) {}
+    keys.forEach(function (k) { var v = qs.get(k) || saved[k]; if (v) out[k] = v; });
+    return out;
   }
-  window.addEventListener('blur', function() {
-    setTimeout(function() {
-      var el = document.activeElement;
-      if (el && el.id === IFRAME_ID) sendViewContent();
-    }, 0);
+  function withUTMs(path) {
+    var u = new URL(path, location.origin), p = utms();
+    Object.keys(p).forEach(function (k) { u.searchParams.set(k, p[k]); });
+    return u.pathname + u.search;
+  }
+  function pixel(evt, data) {
+    if (!MOCK && typeof window.fbq === 'function') window.fbq('trackSingle', CONFIG.PIXEL_ID, evt, data || {});
+    mockLog('Meta Pixel: ' + evt, data || {});
+  }
+  function send(url, payload, label) {
+    if (!url) { mockLog(label + ' (MOCK: no webhook yet, not sent)', payload); return Promise.resolve(); }
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), keepalive: true })
+      .then(function (r) { mockLog(label + ' → SENT to GHL (HTTP ' + r.status + ')', payload); })
+      .catch(function (e) { mockLog(label + ' → ERROR sending: ' + e.message, payload); }); // never block the visitor if GHL is slow/down
+  }
+  function mockLog(title, obj, html) {
+    if (!DEBUG) return;
+    var box = document.getElementById('ss-mock');
+    if (!box) { box = document.createElement('div'); box.id = 'ss-mock'; box.innerHTML = '<h4>MOCKUP: what would be sent</h4>'; document.body.appendChild(box); }
+    var h = document.createElement('div');
+    h.innerHTML = '<b>' + title + '</b>' + (obj ? '<pre></pre>' : '') + (html || '');
+    if (obj) h.querySelector('pre').textContent = JSON.stringify(obj, null, 2);
+    box.appendChild(h); box.scrollTop = box.scrollHeight;
+  }
+  function showErr(step, msg) { var e = step.querySelector('.ss-err'); e.textContent = msg || ''; e.hidden = !msg; }
+
+  // ViewContent ("application started" in Meta): first time the visitor touches the form.
+  var vcSent = false;
+  form.addEventListener('focusin', function () {
+    if (vcSent) return; vcSent = true;
+    pixel('ViewContent', { content_name: 'Game Plan Call Application Form' });
+  });
+
+  // Step 2 shows one question at a time, in the order of the Application Point System doc.
+  // The price question is added at the end only when Age = Under 30 or Location = Other.
+  var QS = ['age','goal','challenge','priority','location','value','price'];
+  var cur = 0;
+  var backBtn = form.querySelector('.ss-back'), countEl = form.querySelector('.ss-count'), sendBtn = form.querySelector('.ss-send');
+  function val(q) { var c = form.querySelector('input[name="' + q + '"]:checked'); return c ? c.value : ''; }
+  function seq() {
+    var needPrice = val('age') === 'Under 30' || val('location') === 'Other';
+    if (!needPrice) priceQ.querySelectorAll('input').forEach(function (i) { i.checked = false; });
+    return needPrice ? QS : QS.slice(0, 6);
+  }
+  function render() {
+    var list = seq();
+    if (cur > list.length - 1) cur = list.length - 1;
+    QS.forEach(function (q) { form.querySelector('[data-q="' + q + '"]').hidden = q !== list[cur]; });
+    countEl.textContent = 'Question ' + (cur + 1) + ' of ' + list.length;
+    backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+    sendBtn.hidden = !(cur === list.length - 1 && val(list[cur]));
+    showErr(step2, '');
+  }
+  // 'click' (not 'change') so re-picking the same answer after going Back still advances.
+  step2.addEventListener('click', function (e) {
+    if (e.target.type !== 'radio') return;
+    var list = seq();
+    if (cur < list.length - 1) setTimeout(function () { cur++; render(); }, 250);
+    else render();
+  });
+  backBtn.addEventListener('click', function () { if (cur > 0) { cur--; render(); } });
+
+  function scoreIt() {
+    var score = 0, answers = {};
+    ['age','location','goal','challenge','priority','value','price'].forEach(function (q) {
+      var c = form.querySelector('input[name="' + q + '"]:checked');
+      if (c) { answers[q] = c.value; score += Number(c.dataset.pts); }
+    });
+    var reasons = [];
+    if (answers.location === 'Other') reasons.push('Location = Other');
+    if (/^No\b/.test(answers.price || '')) reasons.push('Said No to price');
+    if (score < CONFIG.MIN_SCORE) reasons.push('Score below ' + CONFIG.MIN_SCORE);
+    return { score: score, answers: answers, qualified: reasons.length === 0, reasons: reasons };
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var btn;
+    if (!step1.hidden) {
+      var f = form.first_name.value.trim(), l = form.last_name.value.trim(), em = form.email.value.trim(), ph = form.phone.value.trim();
+      if (!f || !l || !em || !ph) return showErr(step1, 'Please fill in all fields.');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return showErr(step1, 'Please enter a valid email.');
+      if (ph.replace(/\D/g, '').length < 10) return showErr(step1, 'Please enter a valid phone number.');
+      if (!form.sms_consent.checked) return showErr(step1, 'Please check the box to continue.');
+      showErr(step1, '');
+      contact = { first_name: f, last_name: l, email: em, phone: ph, sms_consent: true };
+      btn = step1.querySelector('button'); btn.disabled = true;
+      // Meta Pixel Lead: fires when step 1 (contact info) is submitted.
+      pixel('Lead', { content_name: 'Game Plan Call Application - Step 1' });
+      send(CONFIG.WEBHOOK_STEP1, Object.assign({ step: 'application_started', source: 'game-plan-call', page_url: location.href }, contact, utms()), 'GHL webhook #1: application started')
+        .then(function () {
+          btn.disabled = false;
+          step1.hidden = true; step2.hidden = false; cur = 0; render();
+          form.querySelector('[data-dot="1"]').classList.remove('on');
+          form.querySelector('[data-dot="2"]').classList.add('on');
+          form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      return;
+    }
+    // Step 2
+    var needed = seq();
+    var missing = needed.filter(function (q) { return !form.querySelector('input[name="' + q + '"]:checked'); });
+    if (missing.length) return showErr(step2, 'Please answer every question.');
+    showErr(step2, '');
+    var r = scoreIt();
+    var payload = Object.assign({ step: 'application_submitted', source: 'game-plan-call' }, contact, r.answers, {
+      lead_score: r.score,
+      qualification: r.qualified ? 'Qualified' : 'Not Qualified',
+      dq_reasons: r.reasons.join(', ')
+    }, utms());
+    btn = step2.querySelector('button'); btn.disabled = true;
+    var dest = withUTMs(r.qualified ? CONFIG.URL_QUALIFIED : CONFIG.URL_NOT_QUALIFIED);
+    send(CONFIG.WEBHOOK_STEP2, payload, 'GHL webhook #2: application submitted').then(function () {
+      if (MOCK) {
+        mockLog('Redirect → ' + (r.qualified ? 'QUALIFIED' : 'NOT QUALIFIED'), null, '<p><a href="' + dest + '">' + dest + '</a></p>');
+        btn.disabled = false;
+        return;
+      }
+      if (DEBUG) { mockLog('Redirecting in 4s → ' + dest); setTimeout(function () { location.href = dest; }, 4000); return; }
+      location.href = dest;
+    });
   });
 })();
 </script>
-<script src="https://link.msgsndr.com/js/form_embed.js"></script>
 </body></html>
