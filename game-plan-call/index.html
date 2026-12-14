@@ -1378,7 +1378,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     PIXEL_ID: '1888596535084582',
     MIN_SCORE: 4,
     URL_QUALIFIED: '/game-plan-call/calendar/',
-    URL_NOT_QUALIFIED: '/game-plan-call/application-review/'
+    URL_NOT_QUALIFIED: '/game-plan-call/application-review/',
+    // Backup log (Google Sheet "Game Plan Form Log (DTO backup)", Apps Script web app). Compare with Meta's numbers.
+    LOG_URL: 'https://script.google.com/macros/s/AKfycbwCnaGfNEdC51yP38k-SuxHoNfmDz3wXuiAP3Upm3zdSqzuIIHr12dcXgnE4adAcm3NtA/exec'
   };
   // On localhost: no real Meta Pixel events, no redirect, and a debug panel shows what is sent.
   var MOCK = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -1413,6 +1415,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), keepalive: true })
       .then(function (r) { mockLog(label + ' → SENT to GHL (HTTP ' + r.status + ')', payload); })
       .catch(function (e) { mockLog(label + ' → ERROR sending: ' + e.message, payload); }); // never block the visitor if GHL is slow/down
+  }
+  // First fbclid (= arrived by clicking a Meta ad) and first referrer of the visit, kept for the backup log.
+  (function () {
+    try {
+      var fb = new URLSearchParams(location.search).get('fbclid');
+      if (fb) sessionStorage.setItem('ss_fbclid', fb);
+      if (sessionStorage.getItem('ss_ref') === null) sessionStorage.setItem('ss_ref', document.referrer || '');
+    } catch (e) {}
+  })();
+  // Backup copy of every submit in a Google Sheet. Fire-and-forget: never blocks or breaks the form.
+  function logSheet(payload) {
+    if (!CONFIG.LOG_URL) return;
+    var extra = {};
+    try { extra.fbclid = sessionStorage.getItem('ss_fbclid') || ''; extra.referrer = sessionStorage.getItem('ss_ref') || ''; } catch (e) {}
+    var data = Object.assign({}, payload, extra, { page_url: location.href });
+    if (MOCK) { mockLog('Backup Google Sheet (MOCK: not sent)', data); return; }
+    try {
+      fetch(CONFIG.LOG_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(data), keepalive: true })
+        .catch(function () {});
+    } catch (e) {}
   }
   function mockLog(title, obj, html) {
     if (!DEBUG) return;
@@ -1488,7 +1510,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       btn = step1.querySelector('button'); btn.disabled = true;
       // Meta Pixel Lead: fires when step 1 (contact info) is submitted.
       pixel('Lead', { content_name: 'Game Plan Call Application - Step 1' });
-      send(CONFIG.WEBHOOK_STEP1, Object.assign({ step: 'application_started', source: 'game-plan-call', page_url: location.href }, contact, utms()), 'GHL webhook #1: application started')
+      var p1 = Object.assign({ step: 'application_started', source: 'game-plan-call', page_url: location.href }, contact, utms());
+      logSheet(p1);
+      send(CONFIG.WEBHOOK_STEP1, p1, 'GHL webhook #1: application started')
         .then(function () {
           btn.disabled = false;
           step1.hidden = true; step2.hidden = false; cur = 0; render();
@@ -1510,6 +1534,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       dq_reasons: r.reasons.join(', ')
     }, utms());
     btn = step2.querySelector('button'); btn.disabled = true;
+    logSheet(payload);
     var dest = withUTMs(r.qualified ? CONFIG.URL_QUALIFIED : CONFIG.URL_NOT_QUALIFIED);
     send(CONFIG.WEBHOOK_STEP2, payload, 'GHL webhook #2: application submitted').then(function () {
       if (MOCK) {
