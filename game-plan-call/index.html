@@ -1535,6 +1535,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }, utms());
     btn = step2.querySelector('button'); btn.disabled = true;
     logSheet(payload);
+    // Meta Pixel SubmitApplication: once per application (qualified AND disqualified), at the moment step 2 is sent.
+    // QF/DQ are still measured by the page each person lands on (QFADTO on /calendar/, DQADTO on /application-review/).
+    pixel('SubmitApplication', {
+      content_name: 'Game Plan Call Application',
+      lead_score: r.score,
+      qualification: r.qualified ? 'Qualified' : 'Not Qualified'
+    });
     var dest = withUTMs(r.qualified ? CONFIG.URL_QUALIFIED : CONFIG.URL_NOT_QUALIFIED);
     send(CONFIG.WEBHOOK_STEP2, payload, 'GHL webhook #2: application submitted').then(function () {
       if (MOCK) {
