@@ -1511,6 +1511,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       if (!form.sms_consent.checked) return showErr(step1, 'Please check the box to continue.');
       showErr(step1, '');
       contact = { first_name: f, last_name: l, email: em, phone: ph, sms_consent: true };
+      // Saved for the confirmation page's add-to-calendar buttons (read there for up to 2 h).
+      try { var ssc = JSON.stringify({ first_name: f, last_name: l, email: em, phone: ph, t: Date.now() }); sessionStorage.setItem('ss_contact', ssc); localStorage.setItem('ss_contact', ssc); } catch (e) {}
       btn = step1.querySelector('button'); btn.disabled = true;
       // Meta Pixel Lead: fires when step 1 (contact info) is submitted.
       pixel('Lead', { content_name: 'Game Plan Call Application - Step 1' });
