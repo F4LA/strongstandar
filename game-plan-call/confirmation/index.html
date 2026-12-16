@@ -313,6 +313,13 @@ h3 { font-family: var(--font-serif); font-weight: 400; line-height: 1.25; }
 }
 .next-step-card p strong { color: var(--steel-light); }
 
+/* Add to calendar (filled from /api/appointment) */
+.ss-addcal{margin:0 auto 28px;max-width:560px;padding:18px 20px;border:1px solid rgba(200,169,110,.35);border-radius:14px;background:rgba(200,169,110,.06);text-align:center}
+.ss-addcal__when{font-weight:700;font-size:1.05rem;margin:0 0 4px}
+.ss-addcal__tz{font-size:.85rem;opacity:.7;margin:0 0 14px}
+.ss-addcal__btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ss-addcal__btns a{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;border:1px solid var(--gold);color:inherit;text-decoration:none;font-weight:600;font-size:.92rem}
+.ss-addcal__btns a:hover{background:var(--gold);color:#0b0f17}
 .confirm-hero__ctas {
   display: flex;
   justify-content: center;
@@ -1036,6 +1043,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="confirm-hero__sub">
       Check your email to confirm you qualified. Before you leave, <strong>go through the information on this page.</strong> It'll help you get the most out of our conversation.
     </p>
+
+    <div class="ss-addcal" id="ssAddCal" hidden>
+      <p class="ss-addcal__when" id="ssAddCalWhen"></p>
+      <p class="ss-addcal__tz" id="ssAddCalTz"></p>
+      <div class="ss-addcal__btns">
+        <a id="ssCalGoogle" href="#" target="_blank" rel="noopener">📅 Google Calendar</a>
+        <a id="ssCalOutlook" href="#" target="_blank" rel="noopener">📅 Outlook</a>
+        <a id="ssCalIcs" href="#" download="game-plan-call.ics">📅 Apple / Other</a>
+      </div>
+    </div>
 
     <div class="hero-video__embed reveal" id="heroVideo" style="transition-delay:0.15s">
       <img class="hero-video__thumb" src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https://assets.cdn.filesafe.space/cZF68TO3vzxTOnAdACdK/media/68c3249a462dd3b62e928ec3.png" alt="Watch this before your call">
@@ -1851,5 +1868,40 @@ function playVtVideo(el) {
 })();
 </script>
 
+<script>
+/* Add-to-calendar buttons: look up the call just booked (by the email saved in the form) and fill the buttons. */
+(function () {
+  var API = 'https://ss-appt-api.vercel.app/api/appointment';
+  var c; try { c = JSON.parse(sessionStorage.getItem('ss_contact') || 'null'); } catch (e) {}
+  if (!c || !c.email) return;
+  function fmt(d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
+  function show(a) {
+    var s = new Date(a.start), e = new Date(a.end), title = a.title || 'Strong Standard Game Plan Call';
+    var details = (a.meet ? 'Join on Google Meet: ' + a.meet + '\n\n' : '') + 'Your free Game Plan Call with the Strong Standard team.';
+    var loc = a.meet || 'Google Meet (link in your confirmation email)';
+    document.getElementById('ssAddCalWhen').textContent = s.toLocaleString(undefined, { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g, ' '); } catch (x) {}
+    document.getElementById('ssAddCalTz').textContent = 'Your time' + (tz ? ' (' + tz + ')' : '') + ' · Add it to your calendar so you don\'t miss it:';
+    document.getElementById('ssCalGoogle').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) +
+      '&dates=' + fmt(s) + '/' + fmt(e) + '&details=' + encodeURIComponent(details) + '&location=' + encodeURIComponent(loc);
+    document.getElementById('ssCalOutlook').href = 'https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject=' +
+      encodeURIComponent(title) + '&startdt=' + encodeURIComponent(s.toISOString()) + '&enddt=' + encodeURIComponent(e.toISOString()) +
+      '&body=' + encodeURIComponent(details) + '&location=' + encodeURIComponent(loc);
+    var esc = function (t) { return t.replace(/[\\;,]/g, '\\$&').replace(/\n/g, '\\n'); };
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Strong Standard//Game Plan Call//EN', 'BEGIN:VEVENT',
+      'UID:' + fmt(s) + '-' + Math.random().toString(36).slice(2) + '@strongstandard.com', 'DTSTAMP:' + fmt(new Date()),
+      'DTSTART:' + fmt(s), 'DTEND:' + fmt(e), 'SUMMARY:' + esc(title), 'DESCRIPTION:' + esc(details), 'LOCATION:' + esc(loc),
+      'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(title), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    document.getElementById('ssCalIcs').href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+    document.getElementById('ssAddCal').hidden = false;
+  }
+  var tries = 0;
+  (function go() {
+    fetch(API + '?email=' + encodeURIComponent(c.email)).then(function (r) { return r.json(); }).then(function (a) {
+      if (a && a.found) show(a); else if (++tries < 4) setTimeout(go, 2500);
+    }).catch(function () {});
+  })();
+})();
+</script>
 </body>
 </html>
