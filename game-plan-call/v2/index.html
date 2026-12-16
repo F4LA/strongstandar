@@ -1276,7 +1276,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div><label for="ss-last">Last name</label><input id="ss-last" name="last_name" autocomplete="family-name" required></div>
         </div>
         <div><label for="ss-email">Email</label><input id="ss-email" name="email" type="email" autocomplete="email" required></div>
-        <div><label for="ss-phone">Phone</label><input id="ss-phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567" required></div>
+        <div><label for="ss-phone">Phone</label><div class="ss-tel"><div class="ss-cc"><span class="ss-cc-show" aria-hidden="true">🇺🇸 +1</span><select id="ss-cc" aria-label="Country code"></select></div><input id="ss-phone" name="phone" type="tel" autocomplete="tel-national" placeholder="Phone number" required></div></div>
         <label class="radio ss-consent"><input type="checkbox" name="sms_consent" required><span>I agree to receive texts and calls from Strong Standard, including automated, pre-recorded or AI-voice calls and marketing messages. Reply STOP to opt out anytime.</span></label>
         <p class="ss-err" hidden></p>
         <button class="btn" type="submit">Continue</button>
@@ -1375,6 +1375,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   #apply .ss-cal{margin:0 -18px;border-radius:0}          /* calendar uses the full card width on phones */
   .ss-fit b{font-size:17px}
 }
+.ss-tel{display:flex;gap:8px}
+.ss-tel input{flex:1;min-width:0}
+.ss-cc{position:relative;flex:0 0 auto;display:flex;align-items:center;padding:0 30px 0 12px;border:1px solid #CBD5E1;border-radius:var(--r-sm);background:#fff;color:var(--ink);font:16px var(--font-body);white-space:nowrap}
+.ss-cc:after{content:"";position:absolute;right:12px;top:50%;margin-top:-3px;border:5px solid transparent;border-top:6px solid #080D1A}
+.ss-cc select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0}
 .ss-help{text-align:center;font-size:14px;color:var(--off);margin:0}
 .ss-help a{color:var(--steel-light,#9ec5ff);font-weight:700;white-space:nowrap}
 #ss-mock{position:fixed;right:16px;bottom:16px;width:min(420px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:#0b0f1a;color:#d7e0ee;border:2px dashed #f5c542;border-radius:12px;padding:14px 16px;font:13px/1.45 ui-monospace,Consolas,monospace;z-index:9999;box-shadow:0 10px 40px rgba(0,0,0,.5)}
@@ -1432,6 +1437,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function pixel(evt, data) {
     if (!MOCK && typeof window.fbq === 'function') window.fbq('trackSingle', CONFIG.PIXEL_ID, evt, data || {});
     mockLog('Meta Pixel: ' + evt + '  @ ' + location.pathname, data || {});
+  }
+  // Phone country code: dropdown preselected from the browser's time zone (fallback: browser language, then US).
+  // The phone is sent in international format (+52...), so GHL doesn't assume +1.
+  var CC = {}; 'AC247,AD376,AE971,AF93,AG1,AI1,AL355,AM374,AO244,AR54,AS1,AT43,AU61,AW297,AX358,AZ994,BA387,BB1,BD880,BE32,BF226,BG359,BH973,BI257,BJ229,BL590,BM1,BN673,BO591,BQ599,BR55,BS1,BT975,BW267,BY375,BZ501,CA1,CC61,CD243,CF236,CG242,CH41,CI225,CK682,CL56,CM237,CN86,CO57,CR506,CU53,CV238,CW599,CX61,CY357,CZ420,DE49,DJ253,DK45,DM1,DO1,DZ213,EC593,EE372,EG20,EH212,ER291,ES34,ET251,FI358,FJ679,FK500,FM691,FO298,FR33,GA241,GB44,GD1,GE995,GF594,GG44,GH233,GI350,GL299,GM220,GN224,GP590,GQ240,GR30,GT502,GU1,GW245,GY592,HK852,HN504,HR385,HT509,HU36,ID62,IE353,IL972,IM44,IN91,IO246,IQ964,IR98,IS354,IT39,JE44,JM1,JO962,JP81,KE254,KG996,KH855,KI686,KM269,KN1,KP850,KR82,KW965,KY1,KZ7,LA856,LB961,LC1,LI423,LK94,LR231,LS266,LT370,LU352,LV371,LY218,MA212,MC377,MD373,ME382,MF590,MG261,MH692,MK389,ML223,MM95,MN976,MO853,MP1,MQ596,MR222,MS1,MT356,MU230,MV960,MW265,MX52,MY60,MZ258,NA264,NC687,NE227,NF672,NG234,NI505,NL31,NO47,NP977,NR674,NU683,NZ64,OM968,PA507,PE51,PF689,PG675,PH63,PK92,PL48,PM508,PR1,PS970,PT351,PW680,PY595,QA974,RE262,RO40,RS381,RU7,RW250,SA966,SB677,SC248,SD249,SE46,SG65,SH290,SI386,SJ47,SK421,SL232,SM378,SN221,SO252,SR597,SS211,ST239,SV503,SX1,SY963,SZ268,TA290,TC1,TD235,TG228,TH66,TJ992,TK690,TL670,TM993,TN216,TO676,TR90,TT1,TV688,TW886,TZ255,UA380,UG256,US1,UY598,UZ998,VA39,VC1,VE58,VG1,VI1,VN84,VU678,WF681,WS685,XK383,YE967,YT262,ZA27,ZM260,ZW263'.split(',').forEach(function (x) { CC[x.slice(0, 2)] = x.slice(2); });
+  var TZ = {}; 'ACT=AU,Abidjan=CI,Accra=GH,Adak=US,Addis_Ababa=ET,Adelaide=AU,Aden=YE,Alaska=US,Algiers=DZ,Almaty=KZ,Amman=JO,Amsterdam=NL,Anadyr=RU,Anchorage=US,Andorra=AD,Anguilla=AI,Antananarivo=MG,Antigua=AG,Apia=WS,Aqtau=KZ,Aqtobe=KZ,Araguaina=BR,Arizona=US,Aruba=AW,Ashgabat=TM,Asmara=ER,Astrakhan=RU,Asuncion=PY,Athens=GR,Atikokan=CA,Atlantic=CA,Atyrau=KZ,Auckland=NZ,Azores=PT,Baghdad=IQ,Bahia=BR,Bahia_Banderas=MX,Bahrain=BH,BajaNorte=MX,Baku=AZ,Bamako=ML,Bangkok=TH,Bangui=CF,Banjul=GM,Barbados=BB,Barnaul=RU,Beirut=LB,Belem=BR,Belgrade=RS,Belize=BZ,Berlin=DE,Bermuda=BM,Beulah=US,Bishkek=KG,Bissau=GW,Blanc-Sablon=CA,Blantyre=MW,Boa_Vista=BR,Bogota=CO,Boise=US,Bougainville=PG,Bratislava=SK,Brazzaville=CG,Brisbane=AU,Broken_Hill=AU,Brunei=BN,Brussels=BE,Bucharest=RO,Budapest=HU,Buenos_Aires=AR,Bujumbura=BI,Busingen=DE,Cairo=EG,Calcutta=IN,Cambridge_Bay=CA,Campo_Grande=BR,Canary=ES,Cancun=MX,Cape_Verde=CV,Caracas=VE,Casablanca=MA,Casey=AQ,Catamarca=AR,Cayenne=GF,Cayman=KY,Center=US,Central=CA,Ceuta=ES,Chagos=IO,Chatham=NZ,Chicago=US,Chihuahua=MX,Chisinau=MD,Chita=RU,Christmas=CX,Chuuk=FM,Ciudad_Juarez=MX,Cocos=CC,Colombo=LK,Comoro=KM,Conakry=GN,Copenhagen=DK,Cordoba=AR,Costa_Rica=CR,Coyhaique=CL,Creston=CA,Cuiaba=BR,Curacao=CW,Dakar=SN,Damascus=SY,Danmarkshavn=GL,Dar_es_Salaam=TZ,Darwin=AU,Davis=AQ,Dawson=CA,Dawson_Creek=CA,Denver=US,Detroit=US,Dhaka=BD,Dili=TL,Djibouti=DJ,Dominica=DM,Douala=CM,Dubai=AE,Dublin=IE,DumontDUrville=AQ,Dushanbe=TJ,Easter=CL,Eastern=CA,Edmonton=CA,Efate=VU,Eirunepe=BR,El_Aaiun=EH,El_Salvador=SV,Eucla=AU,Faeroe=FO,Fakaofo=TK,Famagusta=CY,Faroe=FO,Fiji=FJ,Fort_Nelson=CA,Fortaleza=BR,Freetown=SL,Funafuti=TV,GB=GB,Gaborone=BW,Galapagos=EC,Gambier=PF,Gaza=PS,General=MX,Gibraltar=GI,Glace_Bay=CA,Godthab=GL,Goose_Bay=CA,Grand_Turk=TC,Grenada=GD,Guadalcanal=SB,Guadeloupe=GP,Guam=GU,Guatemala=GT,Guayaquil=EC,Guernsey=GG,Guyana=GY,Halifax=CA,Harare=ZW,Havana=CU,Hawaii=US,Hebron=PS,Helsinki=FI,Hermosillo=MX,Ho_Chi_Minh=VN,Hobart=AU,Hong_Kong=HK,Honolulu=US,Hovd=MN,Indianapolis=US,Inuvik=CA,Iqaluit=CA,Irkutsk=RU,Isle_of_Man=IM,Istanbul=TR,Jakarta=ID,Jamaica=JM,Jayapura=ID,Jersey=JE,Jerusalem=IL,Johannesburg=ZA,Juba=SS,Jujuy=AR,Juneau=US,Kabul=AF,Kaliningrad=RU,Kamchatka=RU,Kampala=UG,Kanton=KI,Karachi=PK,Kathmandu=NP,Katmandu=NP,Kerguelen=TF,Khandyga=RU,Khartoum=SD,Kiev=UA,Kigali=RW,Kinshasa=CD,Kiritimati=KI,Kirov=RU,Knox=US,Kolkata=IN,Kosrae=FM,Kralendijk=BQ,Krasnoyarsk=RU,Kuala_Lumpur=MY,Kuching=MY,Kuwait=KW,Kwajalein=MH,Kyiv=UA,La_Paz=BO,La_Rioja=AR,Lagos=NG,Libreville=GA,Lima=PE,Lindeman=AU,Lisbon=PT,Ljubljana=SI,Lome=TG,London=GB,Longyearbyen=SJ,Lord_Howe=AU,Los_Angeles=US,Louisville=US,Lower_Princes=SX,Luanda=AO,Lubumbashi=CD,Lusaka=ZM,Luxembourg=LU,Macau=MO,Maceio=BR,Macquarie=AU,Madeira=PT,Madrid=ES,Magadan=RU,Mahe=SC,Majuro=MH,Makassar=ID,Malabo=GQ,Maldives=MV,Malta=MT,Managua=NI,Manaus=BR,Manila=PH,Maputo=MZ,Marengo=US,Mariehamn=AX,Marigot=MF,Marquesas=PF,Martinique=MQ,Maseru=LS,Matamoros=MX,Mauritius=MU,Mawson=AQ,Mayotte=YT,Mazatlan=MX,Mbabane=SZ,McMurdo=AQ,Melbourne=AU,Mendoza=AR,Menominee=US,Merida=MX,Metlakatla=US,Mexico_City=MX,Midway=UM,Minsk=BY,Miquelon=PM,Mogadishu=SO,Monaco=MC,Moncton=CA,Monrovia=LR,Monterrey=MX,Montevideo=UY,Monticello=US,Montserrat=MS,Moscow=RU,Mountain=CA,Muscat=OM,NSW=AU,NZ=NZ,Nairobi=KE,Nassau=BS,Nauru=NR,Ndjamena=TD,New_Salem=US,New_York=US,Niamey=NE,Nicosia=CY,Niue=NU,Nome=US,Norfolk=NF,Noronha=BR,Nouakchott=MR,Noumea=NC,Novokuznetsk=RU,Novosibirsk=RU,Nuuk=GL,Ojinaga=MX,Omsk=RU,Oral=KZ,Oslo=NO,Ouagadougou=BF,Pacific=CA,Pago_Pago=AS,Palau=PW,Palmer=AQ,Panama=PA,Paramaribo=SR,Paris=FR,Perth=AU,Petersburg=US,Phnom_Penh=KH,Phoenix=US,Pitcairn=PN,Podgorica=ME,Pohnpei=FM,Ponape=FM,Pontianak=ID,Port-au-Prince=HT,Port_Moresby=PG,Port_of_Spain=TT,Porto-Novo=BJ,Porto_Velho=BR,Prague=CZ,Puerto_Rico=PR,Punta_Arenas=CL,Pyongyang=KP,Qatar=QA,Qostanay=KZ,Qyzylorda=KZ,Rangoon=MM,Rankin_Inlet=CA,Rarotonga=CK,Recife=BR,Regina=CA,Resolute=CA,Reunion=RE,Reykjavik=IS,Riga=LV,Rio_Branco=BR,Rio_Gallegos=AR,Riyadh=SA,Rome=IT,Rothera=AQ,Saigon=VN,Saipan=MP,Sakhalin=RU,Salta=AR,Samara=RU,Samarkand=UZ,San_Juan=AR,San_Luis=AR,San_Marino=SM,Santarem=BR,Santiago=CL,Santo_Domingo=DO,Sao_Paulo=BR,Sao_Tome=ST,Sarajevo=BA,Saratov=RU,Scoresbysund=GL,Seoul=KR,Shanghai=CN,Simferopol=UA,Singapore=SG,Sitka=US,Skopje=MK,Sofia=BG,South_Georgia=GS,Srednekolymsk=RU,St_Barthelemy=BL,St_Helena=SH,St_Johns=CA,St_Kitts=KN,St_Lucia=LC,St_Thomas=VI,St_Vincent=VC,Stanley=FK,Stockholm=SE,Swift_Current=CA,Sydney=AU,Syowa=AQ,Tahiti=PF,Taipei=TW,Tallinn=EE,Tarawa=KI,Tashkent=UZ,Tbilisi=GE,Tegucigalpa=HN,Tehran=IR,Tell_City=US,Thimphu=BT,Thule=GL,Tijuana=MX,Tirane=AL,Tokyo=JP,Tomsk=RU,Tongatapu=TO,Toronto=CA,Tortola=VG,Tripoli=LY,Troll=AQ,Truk=FM,Tucuman=AR,Tunis=TN,Ulaanbaatar=MN,Ulyanovsk=RU,Urumqi=CN,Ushuaia=AR,Ust-Nera=RU,Vaduz=LI,Vancouver=CA,Vatican=VA,Vevay=US,Vienna=AT,Vientiane=LA,Vilnius=LT,Vincennes=US,Vladivostok=RU,Volgograd=RU,Vostok=AQ,Wake=UM,Wallis=WF,Warsaw=PL,Whitehorse=CA,Winamac=US,Windhoek=NA,Winnipeg=CA,Yakutat=US,Yakutsk=RU,Yangon=MM,Yekaterinburg=RU,Yerevan=AM,Zagreb=HR,Zurich=CH'.split(',').forEach(function (x) { var i = x.indexOf('='); TZ[x.slice(0, i)] = x.slice(i + 1); });
+  var ccSel = document.getElementById('ss-cc'), ccShow = form.querySelector('.ss-cc-show');
+  function flag(r) { return String.fromCodePoint.apply(null, r.split('').map(function (c) { return 127397 + c.charCodeAt(0); })); }
+  function detectCountry() {
+    try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; var c = TZ[z.split('/').pop()]; if (c && CC[c]) return c; } catch (e) {}
+    var m = (navigator.language || '').match(/-([A-Z]{2})$/i); if (m && CC[m[1].toUpperCase()]) return m[1].toUpperCase();
+    return 'US';
+  }
+  (function buildCC() {
+    var names; try { names = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) {}
+    function nm(r) { try { return names ? names.of(r) : r; } catch (e) { return r; } }
+    var top = ['US', 'CA', 'MX', 'GB', 'AU', 'NZ'];
+    var rest = Object.keys(CC).filter(function (r) { return top.indexOf(r) < 0; }).sort(function (a, b) { return nm(a).localeCompare(nm(b)); });
+    function opt(r) { var o = document.createElement('option'); o.value = r; o.textContent = flag(r) + ' ' + nm(r) + ' (+' + CC[r] + ')'; return o; }
+    top.forEach(function (r) { ccSel.appendChild(opt(r)); });
+    var sep = document.createElement('option'); sep.disabled = true; sep.textContent = '──────────'; ccSel.appendChild(sep);
+    rest.forEach(function (r) { ccSel.appendChild(opt(r)); });
+    ccSel.value = detectCountry();
+    function show() { ccShow.textContent = flag(ccSel.value) + ' +' + CC[ccSel.value]; }
+    ccSel.addEventListener('change', show); show();
+  })();
+  // Returns the phone in international format (e.g. +526641234567), or '' if it doesn't look valid.
+  function intlPhone(raw) {
+    var d = raw.replace(/\D/g, '');
+    if (/^\s*\+/.test(raw)) return d.length >= 8 && d.length <= 15 ? '+' + d : '';   // typed with their own +code
+    if (/^\s*00/.test(raw)) { d = d.slice(2); return d.length >= 8 && d.length <= 15 ? '+' + d : ''; }
+    var code = CC[ccSel.value] || '1';
+    if (code === '1') { if (d.length === 11 && d[0] === '1') d = d.slice(1); return d.length === 10 ? '+1' + d : ''; }
+    if (d.indexOf(code) === 0 && d.length - code.length >= 8) d = d.slice(code.length);   // typed the code without +
+    d = d.replace(/^0+/, '');                                                               // national trunk 0 (e.g. UK 07...)
+    return d.length >= 6 && d.length <= 14 ? '+' + code + d : '';
   }
   function pixelCustom(evt, data) {
     if (!MOCK && typeof window.fbq === 'function') window.fbq('trackSingleCustom', CONFIG.PIXEL_ID, evt, data || {});
@@ -1563,7 +1603,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       var f = form.first_name.value.trim(), l = form.last_name.value.trim(), em = form.email.value.trim(), ph = form.phone.value.trim();
       if (!f || !l || !em || !ph) return showErr(step1, 'Please fill in all fields.');
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return showErr(step1, 'Please enter a valid email.');
-      if (ph.replace(/\D/g, '').length < 10) return showErr(step1, 'Please enter a valid phone number.');
+      var phIntl = intlPhone(ph);
+      if (!phIntl) return showErr(step1, 'Please enter a valid phone number (check the country code).');
+      ph = phIntl;
       if (!form.sms_consent.checked) return showErr(step1, 'Please check the box to continue.');
       showErr(step1, '');
       contact = { first_name: f, last_name: l, email: em, phone: ph, sms_consent: true };
