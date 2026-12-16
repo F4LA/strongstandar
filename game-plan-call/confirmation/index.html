@@ -1872,7 +1872,7 @@ function playVtVideo(el) {
 /* Add-to-calendar buttons: look up the call just booked (by the email saved in the form) and fill the buttons. */
 (function () {
   var API = 'https://ss-appt-api.vercel.app/api/appointment';
-  var c; try { c = JSON.parse(sessionStorage.getItem('ss_contact') || 'null'); } catch (e) {}
+  var c; try { c = JSON.parse(sessionStorage.getItem('ss_contact') || 'null'); if (!c) { c = JSON.parse(localStorage.getItem('ss_contact') || 'null'); if (c && !(Date.now() - (c.t || 0) < 2 * 3600e3)) c = null; } } catch (e) {}
   if (!c || !c.email) return;
   function fmt(d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
   function show(a) {
