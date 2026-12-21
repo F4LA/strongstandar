@@ -1267,7 +1267,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p>By the end of the call, you'll know what's still possible for your body and whether coaching fits.</p><p>After you apply, we review your answers and, if it looks like a fit, you book your call.</p>
     <div class="apply-proof"><div><p>"Having the right coach <mark class="hl2">changes everything</mark>."</p><b>Brittni Mayagoitia</b><span>Strong Standard client</span></div></div><div class="apply-who"><i></i><div><b>Dr. Joey Munoz, PhD</b><span>Founder, Strong Standard Coaching</span></div></div></div><form class="form ss-app" id="ss-app" novalidate>
       <!-- Strong Standard 2-step application (replaces the GHL iframe) -->
-      <div class="ss-steps"><span class="on" data-dot="1">1. Your info</span><span data-dot="2">2. A few questions</span></div>
+      <div class="ss-steps"><span class="on" data-dot="1">1. Your info</span><span data-dot="2">2. A few questions</span><span data-dot="3">3. Pick a time</span></div>
 
       <div class="ss-step" data-step="1">
         <div class="two">
@@ -1275,7 +1275,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div><label for="ss-last">Last name</label><input id="ss-last" name="last_name" autocomplete="family-name" required></div>
         </div>
         <div><label for="ss-email">Email</label><input id="ss-email" name="email" type="email" autocomplete="email" required></div>
-        <div><label for="ss-phone">Phone</label><input id="ss-phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567" required></div>
+        <div><label for="ss-phone">Phone</label><div class="ss-tel"><div class="ss-cc"><span class="ss-cc-show" aria-hidden="true">🇺🇸</span><select id="ss-cc" aria-label="Country"></select></div><input id="ss-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+1 555 123 4567" required></div></div>
         <label class="radio ss-consent"><input type="checkbox" name="sms_consent" required><span>I agree to receive texts and calls from Strong Standard, including automated, pre-recorded or AI-voice calls and marketing messages. Reply STOP to opt out anytime.</span></label>
         <p class="ss-err" hidden></p>
         <button class="btn" type="submit">Continue</button>
@@ -1326,6 +1326,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="ss-err" hidden></p>
         <button class="btn ss-send" type="submit" hidden>Send Application</button>
       </div>
+
+      <div class="ss-step" data-step="3" hidden>
+        <div class="ss-fit"><b>You're a great fit. Last step: pick a time for your free Game&nbsp;Plan&nbsp;Call.</b><span>Your details are already filled in. Just choose the day and time that works for you.</span></div>
+        <div class="ss-cal"></div>
+        <p class="ss-help">No times available? <a href="tel:+18136862306">Text us at +1&nbsp;(813)&nbsp;686-2306</a> and we'll help you find one.</p>
+      </div>
       <p class="under center">Led by Dr.&nbsp;Joey&nbsp;Munoz, PhD&nbsp;in&nbsp;Nutritional&nbsp;Sciences, Florida&nbsp;State&nbsp;University</p>
     </form>
   </div>
@@ -1359,6 +1365,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 .ss-back{background:none;border:0;color:var(--off);font:inherit;cursor:pointer;padding:4px 0}
 .ss-q{animation:ssIn .25s ease}
 @keyframes ssIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ss-fit{display:grid;gap:6px;text-align:center;color:var(--off)}
+.ss-fit b{font-size:18px;color:#fff;line-height:1.3}
+.ss-fit span{font-size:14px;opacity:.85}
+.ss-cal{background:#fff;border-radius:12px;overflow:hidden}
+.ss-cal iframe{width:100%;min-height:480px;border:0;display:block;overflow:hidden}
+@media (max-width:767px){
+  #apply .ss-cal{margin:0 -18px;border-radius:0}          /* calendar uses the full card width on phones */
+  .ss-fit b{font-size:17px}
+}
+.ss-tel{position:relative}
+.ss-tel input{padding-left:66px !important}
+.ss-cc{position:absolute;left:1px;top:1px;bottom:1px;width:56px;display:flex;align-items:center;justify-content:center;gap:4px;border-right:1px solid #E2E8F0;border-radius:var(--r-sm) 0 0 var(--r-sm);background:#F8FAFC;color:var(--ink);font:600 15px var(--font-body)}
+.ss-cc:after{content:"";border:4px solid transparent;border-top:5px solid #64748B;margin-top:5px}
+.ss-cc select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0;border:0}
+.ss-cc:focus-within{outline:2px solid var(--gold);outline-offset:-2px}
+.ss-help{text-align:center;font-size:14px;color:var(--off);margin:0}
+.ss-help a{color:var(--steel-light,#9ec5ff);font-weight:700;white-space:nowrap}
 #ss-mock{position:fixed;right:16px;bottom:16px;width:min(420px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:#0b0f1a;color:#d7e0ee;border:2px dashed #f5c542;border-radius:12px;padding:14px 16px;font:13px/1.45 ui-monospace,Consolas,monospace;z-index:9999;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 #ss-mock h4{margin:0 0 6px;font:700 13px system-ui;color:#f5c542}
 #ss-mock pre{white-space:pre-wrap;margin:4px 0 12px;background:#141a2b;padding:8px;border-radius:6px}
@@ -1367,9 +1390,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 // Strong Standard 2-step application.
 // Step 1 (contact info) -> GHL webhook #1: creates/updates the contact as "application started".
-// Step 2 (questions)    -> score + qualify -> GHL webhook #2 with lead score -> redirect.
-//   Qualified -> /game-plan-call/calendar/   (QF custom conversion: URL contains "calendar")
-//   Not qualified -> /game-plan-call/application-review/   (DQ custom conversion)
+// Step 2 (questions)    -> score + qualify -> GHL webhook #2 with lead score.
+//   Qualified     -> step 3 in this same form: GHL calendar embedded, prefilled. The address bar changes to
+//                    /game-plan-call/calendar/ (no reload) and THEN the form fires SubmitApplication + QFADTO,
+//                    so custom conversion "QF - Applications" (SubmitApplication + URL contains "calendar") still counts.
+//                    Requires: NO Events Manager URL rules on game-plan-call/calendar/ (else double count).
+//   Not qualified -> redirect to /game-plan-call/application-review/ (URL rules fire SubmitApplication + DQADTO there)
 (function () {
   var CONFIG = {
     // GHL workflow "Inbound Webhook" trigger URLs. Empty = that step is mocked (nothing sent; payload shown on screen).
@@ -1377,7 +1403,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     WEBHOOK_STEP2: 'https://services.leadconnectorhq.com/hooks/cZF68TO3vzxTOnAdACdK/webhook-trigger/453b5731-f37c-4197-be96-48f70aa22837',
     PIXEL_ID: '1888596535084582',
     MIN_SCORE: 4,
-    URL_QUALIFIED: '/game-plan-call/calendar/',
+    URL_QUALIFIED: '/game-plan-call/calendar/',   // address shown during step 3 (and the fallback calendar page)
+    CALENDAR_EMBED: 'https://api.leadconnectorhq.com/widget/booking/GVoM7ak5kbHihsFM9Ujg',
     URL_NOT_QUALIFIED: '/game-plan-call/application-review/',
     // Backup log (Google Sheet "Game Plan Form Log (DTO backup)", Apps Script web app). Compare with Meta's numbers.
     LOG_URL: 'https://script.google.com/macros/s/AKfycbwCnaGfNEdC51yP38k-SuxHoNfmDz3wXuiAP3Upm3zdSqzuIIHr12dcXgnE4adAcm3NtA/exec'
@@ -1391,6 +1418,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   if (!form) return;
   var step1 = form.querySelector('[data-step="1"]');
   var step2 = form.querySelector('[data-step="2"]');
+  var step3 = form.querySelector('[data-step="3"]');
   var priceQ = form.querySelector('[data-q="price"]');
   var contact = null;
 
@@ -1408,8 +1436,113 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
   function pixel(evt, data) {
     if (!MOCK && typeof window.fbq === 'function') window.fbq('trackSingle', CONFIG.PIXEL_ID, evt, data || {});
-    mockLog('Meta Pixel: ' + evt, data || {});
+    mockLog('Meta Pixel: ' + evt + '  @ ' + location.pathname, data || {});
   }
+  // Phone country code: dropdown preselected from the browser's time zone (fallback: browser language, then US).
+  // The phone is sent in international format (+52...), so GHL doesn't assume +1.
+  var CC = {}; 'AC247,AD376,AE971,AF93,AG1,AI1,AL355,AM374,AO244,AR54,AS1,AT43,AU61,AW297,AX358,AZ994,BA387,BB1,BD880,BE32,BF226,BG359,BH973,BI257,BJ229,BL590,BM1,BN673,BO591,BQ599,BR55,BS1,BT975,BW267,BY375,BZ501,CA1,CC61,CD243,CF236,CG242,CH41,CI225,CK682,CL56,CM237,CN86,CO57,CR506,CU53,CV238,CW599,CX61,CY357,CZ420,DE49,DJ253,DK45,DM1,DO1,DZ213,EC593,EE372,EG20,EH212,ER291,ES34,ET251,FI358,FJ679,FK500,FM691,FO298,FR33,GA241,GB44,GD1,GE995,GF594,GG44,GH233,GI350,GL299,GM220,GN224,GP590,GQ240,GR30,GT502,GU1,GW245,GY592,HK852,HN504,HR385,HT509,HU36,ID62,IE353,IL972,IM44,IN91,IO246,IQ964,IR98,IS354,IT39,JE44,JM1,JO962,JP81,KE254,KG996,KH855,KI686,KM269,KN1,KP850,KR82,KW965,KY1,KZ7,LA856,LB961,LC1,LI423,LK94,LR231,LS266,LT370,LU352,LV371,LY218,MA212,MC377,MD373,ME382,MF590,MG261,MH692,MK389,ML223,MM95,MN976,MO853,MP1,MQ596,MR222,MS1,MT356,MU230,MV960,MW265,MX52,MY60,MZ258,NA264,NC687,NE227,NF672,NG234,NI505,NL31,NO47,NP977,NR674,NU683,NZ64,OM968,PA507,PE51,PF689,PG675,PH63,PK92,PL48,PM508,PR1,PS970,PT351,PW680,PY595,QA974,RE262,RO40,RS381,RU7,RW250,SA966,SB677,SC248,SD249,SE46,SG65,SH290,SI386,SJ47,SK421,SL232,SM378,SN221,SO252,SR597,SS211,ST239,SV503,SX1,SY963,SZ268,TA290,TC1,TD235,TG228,TH66,TJ992,TK690,TL670,TM993,TN216,TO676,TR90,TT1,TV688,TW886,TZ255,UA380,UG256,US1,UY598,UZ998,VA39,VC1,VE58,VG1,VI1,VN84,VU678,WF681,WS685,XK383,YE967,YT262,ZA27,ZM260,ZW263'.split(',').forEach(function (x) { CC[x.slice(0, 2)] = x.slice(2); });
+  var TZ = {}; 'ACT=AU,Abidjan=CI,Accra=GH,Adak=US,Addis_Ababa=ET,Adelaide=AU,Aden=YE,Alaska=US,Algiers=DZ,Almaty=KZ,Amman=JO,Amsterdam=NL,Anadyr=RU,Anchorage=US,Andorra=AD,Anguilla=AI,Antananarivo=MG,Antigua=AG,Apia=WS,Aqtau=KZ,Aqtobe=KZ,Araguaina=BR,Arizona=US,Aruba=AW,Ashgabat=TM,Asmara=ER,Astrakhan=RU,Asuncion=PY,Athens=GR,Atikokan=CA,Atlantic=CA,Atyrau=KZ,Auckland=NZ,Azores=PT,Baghdad=IQ,Bahia=BR,Bahia_Banderas=MX,Bahrain=BH,BajaNorte=MX,Baku=AZ,Bamako=ML,Bangkok=TH,Bangui=CF,Banjul=GM,Barbados=BB,Barnaul=RU,Beirut=LB,Belem=BR,Belgrade=RS,Belize=BZ,Berlin=DE,Bermuda=BM,Beulah=US,Bishkek=KG,Bissau=GW,Blanc-Sablon=CA,Blantyre=MW,Boa_Vista=BR,Bogota=CO,Boise=US,Bougainville=PG,Bratislava=SK,Brazzaville=CG,Brisbane=AU,Broken_Hill=AU,Brunei=BN,Brussels=BE,Bucharest=RO,Budapest=HU,Buenos_Aires=AR,Bujumbura=BI,Busingen=DE,Cairo=EG,Calcutta=IN,Cambridge_Bay=CA,Campo_Grande=BR,Canary=ES,Cancun=MX,Cape_Verde=CV,Caracas=VE,Casablanca=MA,Casey=AQ,Catamarca=AR,Cayenne=GF,Cayman=KY,Center=US,Central=CA,Ceuta=ES,Chagos=IO,Chatham=NZ,Chicago=US,Chihuahua=MX,Chisinau=MD,Chita=RU,Christmas=CX,Chuuk=FM,Ciudad_Juarez=MX,Cocos=CC,Colombo=LK,Comoro=KM,Conakry=GN,Copenhagen=DK,Cordoba=AR,Costa_Rica=CR,Coyhaique=CL,Creston=CA,Cuiaba=BR,Curacao=CW,Dakar=SN,Damascus=SY,Danmarkshavn=GL,Dar_es_Salaam=TZ,Darwin=AU,Davis=AQ,Dawson=CA,Dawson_Creek=CA,Denver=US,Detroit=US,Dhaka=BD,Dili=TL,Djibouti=DJ,Dominica=DM,Douala=CM,Dubai=AE,Dublin=IE,DumontDUrville=AQ,Dushanbe=TJ,Easter=CL,Eastern=CA,Edmonton=CA,Efate=VU,Eirunepe=BR,El_Aaiun=EH,El_Salvador=SV,Eucla=AU,Faeroe=FO,Fakaofo=TK,Famagusta=CY,Faroe=FO,Fiji=FJ,Fort_Nelson=CA,Fortaleza=BR,Freetown=SL,Funafuti=TV,GB=GB,Gaborone=BW,Galapagos=EC,Gambier=PF,Gaza=PS,General=MX,Gibraltar=GI,Glace_Bay=CA,Godthab=GL,Goose_Bay=CA,Grand_Turk=TC,Grenada=GD,Guadalcanal=SB,Guadeloupe=GP,Guam=GU,Guatemala=GT,Guayaquil=EC,Guernsey=GG,Guyana=GY,Halifax=CA,Harare=ZW,Havana=CU,Hawaii=US,Hebron=PS,Helsinki=FI,Hermosillo=MX,Ho_Chi_Minh=VN,Hobart=AU,Hong_Kong=HK,Honolulu=US,Hovd=MN,Indianapolis=US,Inuvik=CA,Iqaluit=CA,Irkutsk=RU,Isle_of_Man=IM,Istanbul=TR,Jakarta=ID,Jamaica=JM,Jayapura=ID,Jersey=JE,Jerusalem=IL,Johannesburg=ZA,Juba=SS,Jujuy=AR,Juneau=US,Kabul=AF,Kaliningrad=RU,Kamchatka=RU,Kampala=UG,Kanton=KI,Karachi=PK,Kathmandu=NP,Katmandu=NP,Kerguelen=TF,Khandyga=RU,Khartoum=SD,Kiev=UA,Kigali=RW,Kinshasa=CD,Kiritimati=KI,Kirov=RU,Knox=US,Kolkata=IN,Kosrae=FM,Kralendijk=BQ,Krasnoyarsk=RU,Kuala_Lumpur=MY,Kuching=MY,Kuwait=KW,Kwajalein=MH,Kyiv=UA,La_Paz=BO,La_Rioja=AR,Lagos=NG,Libreville=GA,Lima=PE,Lindeman=AU,Lisbon=PT,Ljubljana=SI,Lome=TG,London=GB,Longyearbyen=SJ,Lord_Howe=AU,Los_Angeles=US,Louisville=US,Lower_Princes=SX,Luanda=AO,Lubumbashi=CD,Lusaka=ZM,Luxembourg=LU,Macau=MO,Maceio=BR,Macquarie=AU,Madeira=PT,Madrid=ES,Magadan=RU,Mahe=SC,Majuro=MH,Makassar=ID,Malabo=GQ,Maldives=MV,Malta=MT,Managua=NI,Manaus=BR,Manila=PH,Maputo=MZ,Marengo=US,Mariehamn=AX,Marigot=MF,Marquesas=PF,Martinique=MQ,Maseru=LS,Matamoros=MX,Mauritius=MU,Mawson=AQ,Mayotte=YT,Mazatlan=MX,Mbabane=SZ,McMurdo=AQ,Melbourne=AU,Mendoza=AR,Menominee=US,Merida=MX,Metlakatla=US,Mexico_City=MX,Midway=UM,Minsk=BY,Miquelon=PM,Mogadishu=SO,Monaco=MC,Moncton=CA,Monrovia=LR,Monterrey=MX,Montevideo=UY,Monticello=US,Montserrat=MS,Moscow=RU,Mountain=CA,Muscat=OM,NSW=AU,NZ=NZ,Nairobi=KE,Nassau=BS,Nauru=NR,Ndjamena=TD,New_Salem=US,New_York=US,Niamey=NE,Nicosia=CY,Niue=NU,Nome=US,Norfolk=NF,Noronha=BR,Nouakchott=MR,Noumea=NC,Novokuznetsk=RU,Novosibirsk=RU,Nuuk=GL,Ojinaga=MX,Omsk=RU,Oral=KZ,Oslo=NO,Ouagadougou=BF,Pacific=CA,Pago_Pago=AS,Palau=PW,Palmer=AQ,Panama=PA,Paramaribo=SR,Paris=FR,Perth=AU,Petersburg=US,Phnom_Penh=KH,Phoenix=US,Pitcairn=PN,Podgorica=ME,Pohnpei=FM,Ponape=FM,Pontianak=ID,Port-au-Prince=HT,Port_Moresby=PG,Port_of_Spain=TT,Porto-Novo=BJ,Porto_Velho=BR,Prague=CZ,Puerto_Rico=PR,Punta_Arenas=CL,Pyongyang=KP,Qatar=QA,Qostanay=KZ,Qyzylorda=KZ,Rangoon=MM,Rankin_Inlet=CA,Rarotonga=CK,Recife=BR,Regina=CA,Resolute=CA,Reunion=RE,Reykjavik=IS,Riga=LV,Rio_Branco=BR,Rio_Gallegos=AR,Riyadh=SA,Rome=IT,Rothera=AQ,Saigon=VN,Saipan=MP,Sakhalin=RU,Salta=AR,Samara=RU,Samarkand=UZ,San_Juan=AR,San_Luis=AR,San_Marino=SM,Santarem=BR,Santiago=CL,Santo_Domingo=DO,Sao_Paulo=BR,Sao_Tome=ST,Sarajevo=BA,Saratov=RU,Scoresbysund=GL,Seoul=KR,Shanghai=CN,Simferopol=UA,Singapore=SG,Sitka=US,Skopje=MK,Sofia=BG,South_Georgia=GS,Srednekolymsk=RU,St_Barthelemy=BL,St_Helena=SH,St_Johns=CA,St_Kitts=KN,St_Lucia=LC,St_Thomas=VI,St_Vincent=VC,Stanley=FK,Stockholm=SE,Swift_Current=CA,Sydney=AU,Syowa=AQ,Tahiti=PF,Taipei=TW,Tallinn=EE,Tarawa=KI,Tashkent=UZ,Tbilisi=GE,Tegucigalpa=HN,Tehran=IR,Tell_City=US,Thimphu=BT,Thule=GL,Tijuana=MX,Tirane=AL,Tokyo=JP,Tomsk=RU,Tongatapu=TO,Toronto=CA,Tortola=VG,Tripoli=LY,Troll=AQ,Truk=FM,Tucuman=AR,Tunis=TN,Ulaanbaatar=MN,Ulyanovsk=RU,Urumqi=CN,Ushuaia=AR,Ust-Nera=RU,Vaduz=LI,Vancouver=CA,Vatican=VA,Vevay=US,Vienna=AT,Vientiane=LA,Vilnius=LT,Vincennes=US,Vladivostok=RU,Volgograd=RU,Vostok=AQ,Wake=UM,Wallis=WF,Warsaw=PL,Whitehorse=CA,Winamac=US,Windhoek=NA,Winnipeg=CA,Yakutat=US,Yakutsk=RU,Yangon=MM,Yekaterinburg=RU,Yerevan=AM,Zagreb=HR,Zurich=CH'.split(',').forEach(function (x) { var i = x.indexOf('='); TZ[x.slice(0, i)] = x.slice(i + 1); });
+  var ccSel = document.getElementById('ss-cc'), ccShow = form.querySelector('.ss-cc-show');
+  function flag(r) { return String.fromCodePoint.apply(null, r.split('').map(function (c) { return 127397 + c.charCodeAt(0); })); }
+  function detectCountry() {
+    try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; var c = TZ[z.split('/').pop()]; if (c && CC[c]) return c; } catch (e) {}
+    var m = (navigator.language || '').match(/-([A-Z]{2})$/i); if (m && CC[m[1].toUpperCase()]) return m[1].toUpperCase();
+    return 'US';
+  }
+  (function buildCC() {
+    var names; try { names = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) {}
+    function nm(r) { try { return names ? names.of(r) : r; } catch (e) { return r; } }
+    var top = ['US', 'CA', 'MX', 'GB', 'AU', 'NZ'];
+    var rest = Object.keys(CC).filter(function (r) { return top.indexOf(r) < 0; }).sort(function (a, b) { return nm(a).localeCompare(nm(b)); });
+    function opt(r) { var o = document.createElement('option'); o.value = r; o.textContent = flag(r) + ' ' + nm(r) + ' (+' + CC[r] + ')'; return o; }
+    top.forEach(function (r) { ccSel.appendChild(opt(r)); });
+    var sep = document.createElement('option'); sep.disabled = true; sep.textContent = '──────────'; ccSel.appendChild(sep);
+    rest.forEach(function (r) { ccSel.appendChild(opt(r)); });
+    ccSel.value = detectCountry();
+    var phoneIn = form.phone;
+    // Preferred country when several share a code (+1 US/CA..., +44 GB/JE..., +7 RU/KZ, +61 AU...).
+    var MAIN = { '1': 'US', '44': 'GB', '7': 'RU', '61': 'AU', '39': 'IT', '47': 'NO', '590': 'GP', '262': 'RE', '599': 'CW', '212': 'MA', '358': 'FI', '290': 'SH' };
+    function show() { ccShow.textContent = flag(ccSel.value); }
+    function codeOf(v) {   // longest dial code (1-3 digits) at the start of "+..."
+      var d = v.replace(/[^\d]/g, '');
+      for (var n = 3; n >= 1; n--) {
+        var c = d.slice(0, n); if (d.length < n) continue;
+        if (CC[ccSel.value] === c) return ccSel.value;
+        if (MAIN[c]) return MAIN[c];
+        var hit = Object.keys(CC).filter(function (r) { return CC[r] === c; });
+        if (hit.length) return hit[0];
+      }
+      return null;
+    }
+    // Typing "+52..." switches the flag to Mexico by itself.
+    phoneIn.addEventListener('input', function () {
+      var v = phoneIn.value.trim(); if (v.charAt(0) !== '+') return;
+      var r = codeOf(v); if (r && r !== ccSel.value) { ccSel.value = r; show(); }
+    });
+    // Picking a country in the list swaps the code at the start of the number.
+    ccSel.addEventListener('change', function () {
+      show();
+      var v = phoneIn.value.trim(), nc = '+' + CC[ccSel.value];
+      if (!v || v.charAt(0) !== '+') { phoneIn.value = nc + ' ' + v.replace(/^\s+/, ''); }
+      else { var old = codeOf(v) ? CC[codeOf(v)] : ''; phoneIn.value = nc + ' ' + v.replace(/^\+\s*/, '').slice(old.length).replace(/^\s+/, ''); }
+      phoneIn.focus();
+    });
+    // Start the field with the detected code, e.g. "+1 ".
+    if (!phoneIn.value) phoneIn.value = '+' + CC[ccSel.value] + ' ';
+    phoneIn.placeholder = '+' + CC[ccSel.value] + ' ' + (CC[ccSel.value] === '1' ? '555 123 4567' : '');
+    show();
+  })();
+  // Returns the phone in international format (e.g. +526641234567), or '' if it doesn't look valid.
+  function intlPhone(raw) {
+    var d = raw.replace(/\D/g, '');
+    if (/^\s*\+/.test(raw)) {                                                            // number with its +code
+      if (d.charAt(0) === '1') return d.length === 11 ? '+' + d : '';                     // +1: exactly 10 digits after
+      return d.length >= 8 && d.length <= 15 ? '+' + d : '';
+    }
+    if (/^\s*00/.test(raw)) { d = d.slice(2); return d.length >= 8 && d.length <= 15 ? '+' + d : ''; }
+    var code = CC[ccSel.value] || '1';
+    if (code === '1') { if (d.length === 11 && d[0] === '1') d = d.slice(1); return d.length === 10 ? '+1' + d : ''; }
+    if (d.indexOf(code) === 0 && d.length - code.length >= 8) d = d.slice(code.length);   // typed the code without +
+    d = d.replace(/^0+/, '');                                                               // national trunk 0 (e.g. UK 07...)
+    return d.length >= 6 && d.length <= 14 ? '+' + code + d : '';
+  }
+  function pixelCustom(evt, data) {
+    if (!MOCK && typeof window.fbq === 'function') window.fbq('trackSingleCustom', CONFIG.PIXEL_ID, evt, data || {});
+    mockLog('Meta Pixel (custom): ' + evt + '  @ ' + location.pathname, data || {});
+  }
+  // GHL calendar URL prefilled with the contact (so they don't type it again) + UTMs for attribution.
+  function calendarSrc(c) {
+    var u = new URL(CONFIG.CALENDAR_EMBED), p = utms();
+    if (c) { u.searchParams.set('first_name', c.first_name); u.searchParams.set('last_name', c.last_name);
+             u.searchParams.set('email', c.email); u.searchParams.set('phone', c.phone); }
+    Object.keys(p).forEach(function (k) { u.searchParams.set(k, p[k]); });
+    return u.toString();
+  }
+  function showCalendar(r) {
+    step2.hidden = true; step3.hidden = false;
+    form.querySelector('[data-dot="2"]').classList.remove('on');
+    form.querySelector('[data-dot="3"]').classList.add('on');
+    var box = step3.querySelector('.ss-cal');
+    if (!box.firstChild) {
+      var f = document.createElement('iframe');
+      f.src = calendarSrc(contact); f.scrolling = 'no'; f.title = 'Book Your Game Plan Call';
+      f.id = 'GVoM7ak5kbHihsFM9Ujg_' + Date.now();
+      box.appendChild(f);
+      if (!document.querySelector('script[src*="form_embed.js"]')) {   // GHL script: auto-height + post-booking redirect
+        var sc = document.createElement('script'); sc.src = 'https://link.msgsndr.com/js/form_embed.js'; document.body.appendChild(sc);
+      }
+      mockLog('Calendar loaded (prefilled)', { src: f.src });
+    }
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // 1) address bar -> /game-plan-call/calendar/ (only UTMs in the URL, never personal data), 2) then the events.
+    try { history.pushState({ ssStep: 3 }, '', withUTMs(CONFIG.URL_QUALIFIED)); } catch (e) {}
+    pixel('SubmitApplication', { content_name: 'Game Plan Call Application', lead_score: r.score, qualification: 'Qualified' });
+    pixelCustom('QFADTO', { lead_score: r.score });
+  }
+  // Back button while on step 3: stay on the calendar (it is the last step).
+  window.addEventListener('popstate', function () {
+    if (step3 && !step3.hidden) { try { history.pushState({ ssStep: 3 }, '', withUTMs(CONFIG.URL_QUALIFIED)); } catch (e) {} }
+  });
   function send(url, payload, label) {
     if (!url) { mockLog(label + ' (MOCK: no webhook yet, not sent)', payload); return Promise.resolve(); }
     return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), keepalive: true })
@@ -1507,11 +1640,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       var f = form.first_name.value.trim(), l = form.last_name.value.trim(), em = form.email.value.trim(), ph = form.phone.value.trim();
       if (!f || !l || !em || !ph) return showErr(step1, 'Please fill in all fields.');
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return showErr(step1, 'Please enter a valid email.');
-      if (ph.replace(/\D/g, '').length < 10) return showErr(step1, 'Please enter a valid phone number.');
+      var phIntl = intlPhone(ph);
+      if (!phIntl) return showErr(step1, 'Please enter a valid phone number (check the country code).');
+      ph = phIntl;
       if (!form.sms_consent.checked) return showErr(step1, 'Please check the box to continue.');
       showErr(step1, '');
       contact = { first_name: f, last_name: l, email: em, phone: ph, sms_consent: true };
-      // Saved for the confirmation page's add-to-calendar buttons (read there for up to 2 h).
       try { var ssc = JSON.stringify({ first_name: f, last_name: l, email: em, phone: ph, t: Date.now() }); sessionStorage.setItem('ss_contact', ssc); localStorage.setItem('ss_contact', ssc); } catch (e) {}
       btn = step1.querySelector('button'); btn.disabled = true;
       // Meta Pixel Lead: fires when step 1 (contact info) is submitted.
@@ -1542,10 +1676,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }, utms());
     btn = step2.querySelector('button'); btn.disabled = true;
     logSheet(payload);
-    var dest = withUTMs(r.qualified ? CONFIG.URL_QUALIFIED : CONFIG.URL_NOT_QUALIFIED);
+    var dest = withUTMs(CONFIG.URL_NOT_QUALIFIED);
     send(CONFIG.WEBHOOK_STEP2, payload, 'GHL webhook #2: application submitted').then(function () {
+      btn.disabled = false;
+      if (r.qualified) { showCalendar(r); return; }   // qualified: no redirect, step 3 right here
       if (MOCK) {
-        mockLog('Redirect → ' + (r.qualified ? 'QUALIFIED' : 'NOT QUALIFIED'), null, '<p><a href="' + dest + '">' + dest + '</a></p>');
+        mockLog('Redirect → NOT QUALIFIED', null, '<p><a href="' + dest + '">' + dest + '</a></p>');
         btn.disabled = false;
         return;
       }

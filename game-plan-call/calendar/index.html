@@ -634,6 +634,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         title="Book Your 60-Minute Discovery Call">
       </iframe>
     </div>
+    <script>
+    // Prefill the GHL calendar with the contact from the Game Plan form (same browser tab session) + UTMs.
+    (function () {
+      try {
+        var c = JSON.parse(sessionStorage.getItem('ss_contact') || 'null');
+        var f = document.querySelector('.booking__embed-wrapper iframe'), u = new URL(f.src), q = new URLSearchParams(location.search);
+        ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(function (k) { if (q.get(k)) u.searchParams.set(k, q.get(k)); });
+        if (c) ['first_name','last_name','email','phone'].forEach(function (k) { if (c[k]) u.searchParams.set(k, c[k]); });
+        if (u.toString() !== f.src) f.src = u.toString();
+      } catch (e) {}
+    })();
+    </script>
 
   </div>
 </section>
