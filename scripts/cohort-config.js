@@ -19,7 +19,7 @@ window.SS_COHORT = {
 
   // Date literal matching the "Challenge Month" column (AJ) for the CURRENT cohort.
   // Format must stay 'YYYY-MM-01' (matched as text against the public counter sheet).
-  CHALLENGE_MONTH_DATE: '2026-12-01',
+  CHALLENGE_MONTH_DATE: '2027-01-01',
 
   // Spot counts / pricing tiers
   TOTAL_SPOTS: 60,
@@ -36,10 +36,10 @@ window.SS_COHORT = {
   // the dates written on the challenge page and the kickoff/closing call
   // registration pages.
   REGISTRATION_CLOSE_DATE: '2026-10-30', // doors close (shown on 21dc-offer)
-  CHALLENGE_START_DATE: '2026-12-07',
-  CHALLENGE_END_DATE: '2026-12-27',
-  KICKOFF_CALL_DATE: '2026-12-05',
+  CHALLENGE_START_DATE: '2027-01-04',
+  CHALLENGE_END_DATE: '2027-01-24',
+  KICKOFF_CALL_DATE: '2027-01-02',
   KICKOFF_CALL_TIME: '10:00 AM ET',
-  CLOSING_CALL_DATE: '2026-12-28',
+  CLOSING_CALL_DATE: '2027-01-25',
   CLOSING_CALL_TIME: '6:30 PM ET'
 };
