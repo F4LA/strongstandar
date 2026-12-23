@@ -580,7 +580,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="guarantee-line reveal" style="transition-delay:0.2s">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      21-day 100% money-back guarantee. You have nothing to lose.<span id="doors-close-1" style="display:none;"> Doors close <span class="doors-close-date"></span>.</span>
+      21-day 100% money-back guarantee. You have nothing to lose.
     </div>
 
   </div>
@@ -703,16 +703,6 @@ const LINK_147 = LINK_97;
   if (el) el.href = LINK_97;
 });
 
-// ── Doors close date (from cohort-config.js) ──
-(function fillDoorsClose() {
-  const d = window.SS_COHORT && window.SS_COHORT.REGISTRATION_CLOSE_DATE;
-  if (!d) return;
-  const [y, m, day] = d.split('-').map(Number);
-  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  document.querySelectorAll('.doors-close-date').forEach(el => el.textContent = months[m - 1] + ' ' + day);
-  const w = document.getElementById('doors-close-1');
-  if (w) w.style.display = 'inline';
-})();
 // ── Challenge start date — pulled from cohort-config.js so this page stays
 // in sync with whatever the Launch Checklist has set, instead of a
 // hardcoded date that goes stale every cohort ──
