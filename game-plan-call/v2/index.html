@@ -1373,9 +1373,8 @@ var Q=[
 ['price',"Our coaching programs are a premium service and start at $400/month. If we both agree it's the right fit after your call, would you be in a position to invest in yourself at that level?",[["Yes — I'm ready and able to invest if it's the right fit",2],["No — that's not something I'd be able to commit to right now",0]]]
 ];
 var S={c:{},a:{},q:0,sent:'',open:false,slots:null,err:false,day:null,time:null,msg:'',busy:false,m:null,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'America/New_York'},req=0;
-root.innerHTML='<div class="g-test"></div><div class="g-steps"><span class="g-on">Your application</span><span>Book your call</span></div><div class="g-cols"><div class="g-pane g-left"></div><div class="g-pane g-right"><div class="g-cal"></div><div class="g-veil"><div>Complete your application to choose a time.</div></div></div></div>';
+root.innerHTML=(DEMO?'<div class="g-test">DEMO: nothing is sent or booked.</div>':'')+'<div class="g-steps"><span class="g-on">Your application</span><span>Book your call</span></div><div class="g-cols"><div class="g-pane g-left"></div><div class="g-pane g-right"><div class="g-cal"></div><div class="g-veil"><div>Complete your application to choose a time.</div></div></div></div>';
 var $=function(s){return root.querySelector(s)},left=$('.g-left'),cal=$('.g-cal'),veil=$('.g-veil'),dots=root.querySelectorAll('.g-steps span');
-$('.g-test').textContent=DEMO?'DEMO: nothing is sent or booked.':'TEST PAGE: applications and bookings are real.';
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
 function btn(c,txt,fn){var b=el('button',c,txt);b.type='button';b.onclick=fn;return b}
 function head(c,txt){var h=el('div',c,txt);h.setAttribute('role','heading');h.setAttribute('aria-level','3');h.tabIndex=-1;return h}
