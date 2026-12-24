@@ -944,7 +944,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-WHG7DNVZ');</script>
 <!-- End Google Tag Manager -->
 <script src="/scripts/utm-persist.js" defer></script>
-<script src="https://link.msgsndr.com/js/external-tracking.js" data-tracking-id="tk_64a7d969aad242139fef91e0e9c35c84"></script>
+<script>if(!/[?&]demo=1\b/.test(location.search))document.write('<script src="https://link.msgsndr.com/js/external-tracking.js" data-tracking-id="tk_64a7d969aad242139fef91e0e9c35c84"><\/script>')</script>
 <script src="/scripts/affiliate-tracking.js"></script>
 </head>
 <body data-v="2" class="">
@@ -1293,7 +1293,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 #gp .g-h{font:400 32px/1.08 'Bebas Neue',sans-serif;letter-spacing:.5px;margin:0 0 8px;outline:none}
 #gp .g-q{font-size:18px;font-weight:700;line-height:1.35;margin:0 0 14px;outline:none}
 #gp .g-p{margin:0 0 18px;color:var(--mu);font-size:16px}
-#gp form{display:grid;gap:12px;margin:0}#gp .g-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#gp form{display:grid;gap:12px;margin:0}#gp form.g-plain{display:block}#gp .g-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #gp .g-l{display:grid;gap:5px;font-size:14px;font-weight:500;margin:0;color:inherit}
 #gp .g-in{display:block;width:100%;height:48px;padding:0 13px;border:1px solid #BCC6D1;border-radius:8px;background:#fff;font-size:16px}
 #gp .g-ck{display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:1.45;color:var(--mu);margin:0;font-weight:400}
@@ -1350,11 +1350,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </style>
 <script>
 // Game Plan booking widget: application (left) + calendar (right). Source: D:/STRONG-STANDAR/GAME-PLAN-CALENDAR-STEP/widget (run build.py).
-// ?demo=1 = nothing is sent or booked. TEST page: no Meta conversion events, no backup sheet, no redirects yet.
+// ?demo=1 = nothing is sent, booked or tracked (gp.gpLog shows what would happen).
+// Same tracking as the live form: ViewContent (first touch), Lead (step 1), SubmitApplication + QFADTO (qualified, after
+// the address changes to /calendar/). Meta's URL rules add the rest: application-review = not qualified, confirmation = Schedule.
 (function(){
 var root=document.getElementById('gp');if(!root)return;
 var DEMO=/[?&]demo=1\b/.test(location.search), LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 var HOOK1='https://services.leadconnectorhq.com/hooks/cZF68TO3vzxTOnAdACdK/webhook-trigger/632d67e4-54f9-4813-b536-4b05812c9b3b', HOOK2='https://services.leadconnectorhq.com/hooks/cZF68TO3vzxTOnAdACdK/webhook-trigger/453b5731-f37c-4197-be96-48f70aa22837';
+var LOG_URL='https://script.google.com/macros/s/AKfycbwCnaGfNEdC51yP38k-SuxHoNfmDz3wXuiAP3Upm3zdSqzuIIHr12dcXgnE4adAcm3NtA/exec', PIXEL='1888596535084582';
+var URL_QF='/game-plan-call/calendar/', URL_DQ='/game-plan-call/application-review/', URL_OK='/game-plan-call/confirmation/';
 var BOOK=LOCAL?'/api/book':'https://ss-appt-api.vercel.app/api/book';
 var CAL='GVoM7ak5kbHihsFM9Ujg', SLOTS='https://backend.leadconnectorhq.com/calendars/'+CAL+'/free-slots';
 var DAYS=30, MIN_SCORE=4;
@@ -1387,6 +1391,18 @@ function utms(){var o={},q=new URLSearchParams(location.search),v={};try{v=JSON.
  ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(function(k){var x=q.get(k)||v[k];if(x)o[k]=x});return o}
 function person(){return {first_name:S.c.first,last_name:S.c.last,email:S.c.email,phone:S.c.phone,sms_consent:true}}
 var LOG=root.gpLog=[];
+function withUTMs(path){var u=new URL(path,location.origin),p=utms();Object.keys(p).forEach(function(k){u.searchParams.set(k,p[k])});return u.pathname+u.search}
+function pixel(kind,evt,data){LOG.push({pixel:evt,path:location.pathname,data:data});if(!DEMO&&!LOCAL&&typeof window.fbq==='function')window.fbq(kind,PIXEL,evt,data)}
+function redirect(path){LOG.push({redirect:path});if(!DEMO)location.href=path}
+try{var fb=new URLSearchParams(location.search).get('fbclid');if(fb)sessionStorage.setItem('ss_fbclid',fb);if(sessionStorage.getItem('ss_ref')===null)sessionStorage.setItem('ss_ref',document.referrer||'')}catch(e){}
+// Backup copy of every submit in the Google Sheet. Never blocks the form.
+function logSheet(payload){var x={};try{x.fbclid=sessionStorage.getItem('ss_fbclid')||'';x.referrer=sessionStorage.getItem('ss_ref')||''}catch(e){}
+ var d=Object.assign({},payload,x,{page_url:location.href});LOG.push({sheet:d});if(DEMO||LOCAL)return;
+ try{fetch(LOG_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d),keepalive:true}).catch(function(){})}catch(e){}}
+var touched=false,leadSent=false;
+root.addEventListener('focusin',function(e){if(touched||!e.target.closest('form'))return;touched=true;pixel('trackSingle','ViewContent',{content_name:'Game Plan Call Application Form'})});
+// Back button after qualifying: stay on the calendar.
+window.addEventListener('popstate',function(){if(S.open)try{history.pushState({ssStep:3},'',withUTMs(URL_QF))}catch(e){}});
 // Same two GHL webhooks as the live form. A slow or failed webhook never blocks the visitor.
 function send(url,payload){var row={payload:payload,status:'demo'};LOG.push(row);if(DEMO)return Promise.resolve();
  return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true,signal:timeout(8000)}).then(function(r){row.status=r.status},function(e){row.status='error '+e})}
@@ -1463,15 +1479,18 @@ function phoneSetup(form){
   return intlPhone;
 }
 function contact(move){
- left.innerHTML='<form novalidate><div class="g-h" role="heading" aria-level="3" style="margin:0">Your info</div><div class="g-two"><label class="g-l">First name<input class="g-in" name="first" autocomplete="given-name"></label><label class="g-l">Last name<input class="g-in" name="last" autocomplete="family-name"></label></div><label class="g-l">Email<input class="g-in" name="email" type="email" inputmode="email" autocapitalize="none" autocomplete="email"></label><div><label class="g-l" for="ss-phone" style="margin-bottom:5px">Phone</label><div class="g-tel"><div class="ss-cc"><span class="ss-cc-show" aria-hidden="true"></span><select id="ss-cc" aria-label="Country"></select></div><input class="g-in" id="ss-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"></div></div><label class="g-ck"><input type="checkbox" name="ok"><span>I agree to receive texts and calls from Strong Standard, including automated, pre-recorded or AI-voice calls and marketing messages. Reply STOP to opt out anytime.</span></label><p class="g-err" role="alert" hidden></p><button class="g-btn" type="submit">Continue</button></form>';
- var f=left.querySelector('form'),E=f.elements,K=['first','last','email','phone'];K.forEach(function(k){E[k].value=S.c[k]||''});E.ok.checked=!!S.c.ok;
+ left.innerHTML='<form id="ss-app" novalidate><div class="g-h" role="heading" aria-level="3" style="margin:0">Your info</div><div class="g-two"><label class="g-l">First name<input class="g-in" name="first_name" autocomplete="given-name"></label><label class="g-l">Last name<input class="g-in" name="last_name" autocomplete="family-name"></label></div><label class="g-l">Email<input class="g-in" name="email" type="email" inputmode="email" autocapitalize="none" autocomplete="email"></label><div><label class="g-l" for="ss-phone" style="margin-bottom:5px">Phone</label><div class="g-tel"><div class="ss-cc"><span class="ss-cc-show" aria-hidden="true"></span><select id="ss-cc" aria-label="Country"></select></div><input class="g-in" id="ss-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"></div></div><label class="g-ck"><input type="checkbox" name="sms_consent"><span>I agree to receive texts and calls from Strong Standard, including automated, pre-recorded or AI-voice calls and marketing messages. Reply STOP to opt out anytime.</span></label><p class="g-err" role="alert" hidden></p><button class="g-btn" type="submit">Continue</button></form>';
+ var f=left.querySelector('form'),E=f.elements,N={first:'first_name',last:'last_name',email:'email',phone:'phone'},K=Object.keys(N);K.forEach(function(k){E[N[k]].value=S.c[k]||''});E.sms_consent.checked=!!S.c.ok;
  var intl=phoneSetup(f);E.phone.dispatchEvent(new Event('input'));view('apply',move);
- f.onsubmit=function(e){e.preventDefault();var v={};K.forEach(function(k){v[k]=E[k].value.trim()});v.ok=E.ok.checked;
+ f.onsubmit=function(e){e.preventDefault();var v={};K.forEach(function(k){v[k]=E[N[k]].value.trim()});v.ok=E.sms_consent.checked;
   var m=!v.first||!v.last||!v.email||!v.phone?'Please fill in all fields.':!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)?'Please enter a valid email.':!intl(v.phone)?'Please enter a valid phone number (check the country code).':!v.ok?'Please check the box to continue.':'';
   var er=f.querySelector('.g-err');er.textContent=m;er.hidden=!m;if(m)return;
   v.phone=intl(v.phone);S.c=v;S.q=0;var j=JSON.stringify(v);if(j===S.sent)return question();S.sent=j;
   f.querySelector('.g-btn').disabled=true;
-  send(HOOK1,Object.assign({step:'application_started',source:'game-plan-call',page_url:location.href},person(),utms())).then(question)};
+  try{var sc=JSON.stringify(Object.assign(person(),{sms_consent:undefined,t:Date.now()}));sessionStorage.setItem('ss_contact',sc);localStorage.setItem('ss_contact',sc)}catch(e){}   // read by /confirmation/ and /calendar/
+  if(!leadSent){leadSent=true;pixel('trackSingle','Lead',{content_name:'Game Plan Call Application - Step 1'})}
+  var p1=Object.assign({step:'application_started',source:'game-plan-call',page_url:location.href},person(),utms());logSheet(p1);
+  send(HOOK1,p1).then(question)};
 }
 function question(){
  var list=seq(),q=list[S.q],bar=el('div','g-bar'),h=head('g-q',q[1]),out=[bar,h],opts=[];
@@ -1483,18 +1502,34 @@ function question(){
   S.a[q[0]]=i;if(S.a.age!==0&&S.a.location!==5)delete S.a.price;
   opts.forEach(function(z){z.className='g-opt'+(z===x?' g-sel':'')});
   if(S.q<seq().length-1){opts.forEach(function(z){z.disabled=true});setTimeout(function(){S.q++;question()},200)}
-  else{last();go.scrollIntoView({block:'nearest'})}});opts.push(x);out.push(x)});
- out.push(go);last();put(left,out);view('question',true);h.focus({preventScroll:true});
+  else{last();hidden();go.scrollIntoView({block:'nearest'})}});opts.push(x);out.push(x)});
+ out.push(go);last();
+ if(S.q===list.length-1){   // last question: a real form, so GHL's external tracking records step 2 like on the live page
+  var f=el('form');f.id='ss-app';f.noValidate=true;go.type='submit';go.onclick=null;
+  f.onsubmit=function(e){e.preventDefault();if(go.disabled||go.hidden)return;opts.concat(go).forEach(function(z){z.disabled=true});go.textContent='Sending…';finish()};
+  out.forEach(function(x){f.appendChild(x)});out=[f];f.className='g-plain';hidden()}
+ function hidden(){if(!f)return;var box=f.querySelector('.g-data');if(box)box.remove();box=el('div','g-data');box.style.display='none';f.appendChild(box);   // not type=hidden: GHL's tracker skips those
+  var d=Object.assign(person(),{sms_consent:'on'});Object.keys(S.a).forEach(function(k){Q.forEach(function(z){if(z[0]===k){var o=z[2][S.a[k]];d[k]=o[2]||o[0]}})});
+  Object.keys(d).forEach(function(k){var l=el('label','',k),x=el('input');x.type='text';x.name=k;x.value=d[k];l.appendChild(x);box.appendChild(l)})}
+ put(left,out);view('question',true);h.focus({preventScroll:true});
 }
-function finish(){
+function scoreIt(){
  var list=seq(),score=0,ans={},why=[];
  list.forEach(function(q){var o=q[2][S.a[q[0]]];score+=o[1];ans[q[0]]=o[2]||o[0]});
  if(S.a.location===5)why.push('Location = Other');if(S.a.price===1)why.push('Said No to price');if(S.a.value===2)why.push('Not valuable at all');
- var hard=why.length>0;if(score<MIN_SCORE)why.push('Score below '+MIN_SCORE);var no=why.length>0;
- // Sent whether or not the person qualifies, exactly like the live form.
- send(HOOK2,Object.assign({step:'application_submitted',source:'game-plan-call'},person(),ans,{lead_score:score,qualification:no?'Not Qualified':'Qualified',qualification_code:hard?'HDQ':no?'DQ':'QF',dq_reasons:why.join(', ')},utms())).then(function(){
-  if(no){put(left,[head('g-h','Application received'),el('p','g-p','[Test] On the final page this person goes to the current "application review" page.'),btn('g-link','Start over',reset)]);view('question',true);return}
-  S.open=true;draw();book(true)});
+ var hard=why.length>0;if(score<MIN_SCORE)why.push('Score below '+MIN_SCORE);
+ return {score:score,answers:ans,qualified:!why.length,reasons:why,code:hard?'HDQ':why.length?'DQ':'QF'};
+}
+function finish(){
+ var r=scoreIt(),p2=Object.assign({step:'application_submitted',source:'game-plan-call'},person(),r.answers,{lead_score:r.score,qualification:r.qualified?'Qualified':'Not Qualified',qualification_code:r.code,dq_reasons:r.reasons.join(', ')},utms());
+ logSheet(p2);
+ // Sent whether or not the person qualifies.
+ send(HOOK2,p2).then(function(){
+  if(!r.qualified){redirect(withUTMs(URL_DQ));if(DEMO){put(left,[head('g-h','Not qualified'),el('p','g-p','[Demo] Here the person goes to the "application review" page. Score: '+r.score+' · '+r.code+' · '+r.reasons.join(', ')),btn('g-link','Start over',reset)]);view('question',true)}return}
+  S.open=true;draw();book(true);
+  if(!DEMO)try{history.pushState({ssStep:3},'',withUTMs(URL_QF))}catch(e){}   // address first, then the events
+  pixel('trackSingle','SubmitApplication',{content_name:'Game Plan Call Application',lead_score:r.score,qualification:'Qualified'});
+  pixel('trackSingleCustom','QFADTO',{lead_score:r.score})});
 }
 function book(move){
  var out=[head('g-h',"You're a great fit, "+S.c.first+'.'),el('p','g-p',S.day?'Choose the time that works for you.':'Last step: pick a day for your free Game Plan Call.')];
@@ -1525,7 +1560,7 @@ function book(move){
 function done(){
  var s=el('div','g-sum');s.appendChild(el('b','',fmt(S.time,{weekday:'long',month:'long',day:'numeric'})));s.appendChild(el('span','',fmt(S.time,{hour:'numeric',minute:'2-digit',timeZoneName:'short'})));
  S.open=false;draw();veil.hidden=true;
- put(left,[head('g-h',"You're booked"),s,el('p','g-p',DEMO?'[Demo] Nothing was booked.':'[Test] The call is booked. On the final page this goes to the current confirmation page.'),btn('g-link','Start over',reset)]);view('done',true);
+ put(left,[head('g-h',"You're booked"),s,el('p','g-p',DEMO?'[Demo] Nothing was booked. Here the person goes to the confirmation page.':'Taking you to the confirmation page…')].concat(DEMO?[btn('g-link','Start over',reset)]:[]));view('done',true);redirect(URL_OK);
 }
 function reset(){S.c={};S.a={};S.q=0;S.sent=S.msg='';S.open=false;S.day=S.time=null;contact(true);load()}
 
