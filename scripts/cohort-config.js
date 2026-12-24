@@ -35,7 +35,7 @@ window.SS_COHORT = {
   // portal to show start/end/kickoff-call dates — keep these in sync with
   // the dates written on the challenge page and the kickoff/closing call
   // registration pages.
-  REGISTRATION_CLOSE_DATE: '2026-10-30', // doors close (shown on 21dc-offer)
+  REGISTRATION_CLOSE_DATE: '2027-01-02', // last day to register (until 11:59 PM ET). Updated by the Launch Checklist (day before Kickoff). Used by the waitlist page.
   CHALLENGE_START_DATE: '2027-01-04',
   CHALLENGE_END_DATE: '2027-01-24',
   KICKOFF_CALL_DATE: '2027-01-03',

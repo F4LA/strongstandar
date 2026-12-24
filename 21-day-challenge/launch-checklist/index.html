@@ -1435,14 +1435,19 @@ Don't wait too long, these spots fill up fast. Let me know if you have any quest
     return `Starts ${months[dobj.getMonth()]} ${dobj.getDate()}, ${dobj.getFullYear()}`;
   }
 
-  function formatCountdownDeadline(dt) {
-    // e.g. "2026-07-12T14:00:00Z" (kickoff in UTC, treat local as ET = UTC-4 summer)
-    const d = new Date(dt);
-    // Convert to UTC assuming input is ET (UTC-4 in summer, UTC-5 in winter)
-    const offset = 4; // EDT
-    const utc = new Date(d.getTime() + offset * 3600000);
-    const pad = n => String(n).padStart(2,'0');
-    return `${utc.getFullYear()}-${pad(utc.getMonth()+1)}-${pad(utc.getDate())}T${pad(utc.getHours())}:${pad(utc.getMinutes())}:00Z`;
+  // Registration closes the day BEFORE the Kickoff Call, at 11:59 PM ET.
+  function registrationCloseISO(kickoffVal) {
+    return addDays(kickoffVal.split('T')[0], -1);
+  }
+
+  function formatCountdownDeadline(kickoffVal) {
+    // Returns 11:59 PM ET of the registration close date, in UTC (handles EST/EDT).
+    const closeISO = registrationCloseISO(kickoffVal);
+    for (const offset of [4, 5]) {
+      const utc = new Date(Date.parse(closeISO + 'T23:59:00Z') + offset * 3600000);
+      const etHour = utc.toLocaleString('en-US', { timeZone: 'America/New_York', hour: '2-digit', hourCycle: 'h23' });
+      if (parseInt(etHour, 10) === 23) return utc.toISOString().replace('.000Z', 'Z');
+    }
   }
 
   function formatChallengeMonthDate(dt) {
@@ -1512,8 +1517,8 @@ Don't wait too long, these spots fill up fast. Let me know if you have any quest
         `$1${formatHomePageDate(day1Val)}$2`
       );
 
-      // Update countdown deadline — this one DOES stay tied to the Kickoff
-      // Call, since "Registration Closes In" counts down to Kickoff, not Day 1.
+      // Update countdown deadline: "Registration Closes In" ends at 11:59 PM ET
+      // the day before the Kickoff Call.
       updated = updated.replace(
         /const deadline = new Date\('[^']+'\);/,
         `const deadline = new Date('${formatCountdownDeadline(kickoffVal)}');`
@@ -1576,6 +1581,7 @@ Don't wait too long, these spots fill up fast. Let me know if you have any quest
         updated = updated.replace(/CHALLENGE_START_DATE:\s*'[^']+'/, `CHALLENGE_START_DATE: '${day1Val}'`);
         updated = updated.replace(/CHALLENGE_END_DATE:\s*'[^']+'/, `CHALLENGE_END_DATE: '${addDays(day1Val, 20)}'`);
       }
+      updated = updated.replace(/REGISTRATION_CLOSE_DATE:\s*'[^']+'/, `REGISTRATION_CLOSE_DATE: '${registrationCloseISO(kickoffVal)}'`);
       updated = updated.replace(/KICKOFF_CALL_DATE:\s*'[^']+'/, `KICKOFF_CALL_DATE: '${kickoffDateISO}'`);
       updated = updated.replace(/KICKOFF_CALL_TIME:\s*'[^']+'/, `KICKOFF_CALL_TIME: '${kickoffTimeStr}'`);
       // Closing Call date/time — used by the live Welcome Guide page

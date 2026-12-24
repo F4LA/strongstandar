@@ -4,8 +4,8 @@
 <script src="/scripts/utm-persist.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lean &amp; Strong 21-Day Challenge Waitlist | Strong Standard</title>
-<meta name="description" content="Join the waitlist for the November Lean &amp; Strong 21-Day Challenge and get early access to grab your spot before registration opens to everyone.">
+<title>Shred the New Year 21-Day Challenge Waitlist | Strong Standard</title>
+<meta name="description" content="Join the waitlist for the next Shred the New Year 21-Day Challenge and get early access to grab your spot before registration opens to everyone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
@@ -308,7 +308,24 @@ footer {
   .footer__copy { font-size: 12px; }
   .footer__bottom { justify-content: center; padding-top: 16px; }
 }
+
+/* Registration open vs. waitlist: decided from cohort-config.js */
+.when-open { display: none !important; }
+.reg-open .when-open { display: block !important; }
+.reg-open .when-closed { display: none !important; }
+.open-cta { width: 100%; max-width: 480px; }
+.open-cta .subheadline { margin-bottom: 28px; }
 </style>
+<script src="/scripts/cohort-config.js"></script>
+<script>
+// While registration is open (through REGISTRATION_CLOSE_DATE, 11:59 PM ET) this page
+// sends people to the challenge. After that date it shows the waitlist form again.
+(function () {
+  var close = (window.SS_COHORT || {}).REGISTRATION_CLOSE_DATE;
+  var todayET = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+  if (close && todayET <= close) document.documentElement.classList.add('reg-open');
+})();
+</script>
 <script src="https://link.msgsndr.com/js/external-tracking.js" data-tracking-id="tk_64a7d969aad242139fef91e0e9c35c84" defer></script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -336,22 +353,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <div class="eyebrow">
       <span class="line"></span>
-      <span>November Cohort</span>
+      <span class="when-closed">Next Cohort</span>
+      <span class="when-open">Registration Is Open</span>
       <span class="line"></span>
     </div>
 
     <h1>
-      The Lean &amp; Strong
+      Shred the New Year
       <span class="accent">21-Day Challenge</span>
     </h1>
 
-    <p class="subheadline">
-      Join the <strong>November waitlist</strong> and get <strong>early access</strong>
+    <div class="when-open open-cta">
+      <p class="subheadline">
+        No need to wait. The challenge is <strong>open right now</strong> and spots are limited.
+      </p>
+      <a href="/21-day-challenge/" class="btn-submit" id="openCta">
+        Join the Challenge
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <p class="subheadline when-closed">
+      Join the <strong>waitlist</strong> and get <strong>early access</strong>
       to grab your spot before registration opens to everyone.
     </p>
 
-    <div class="form-card">
-      <p class="form-card__heading">Enter your name and email to join the November waitlist</p>
+    <div class="form-card when-closed">
+      <p class="form-card__heading">Enter your name and email to join the waitlist</p>
 
       <form id="waitlistForm" novalidate>
         <div class="form-group">
@@ -408,7 +436,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </form>
     </div>
 
-    <div class="trust-bullets">
+    <div class="trust-bullets when-closed">
       <div class="trust-bullet">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
         Early access before public launch
