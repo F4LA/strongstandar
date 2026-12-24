@@ -407,6 +407,20 @@ h3 {
   display: block;
 }
 
+/* Desktop: the headline is always exactly 3 lines, never a lone word on its own line */
+@media (min-width: 961px) {
+  .hero h1 {
+    max-width: none;
+    width: max-content;
+    margin-left: 50%;
+    margin-right: 0;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 960px) { .hero h1 { text-wrap: balance; } }
+.offer__box > h2 { text-wrap: balance; }
+
 .hero__sub {
   font-size: 18px;
   color: var(--muted);
