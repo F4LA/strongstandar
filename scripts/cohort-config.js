@@ -38,7 +38,7 @@ window.SS_COHORT = {
   REGISTRATION_CLOSE_DATE: '2027-01-02', // last day to register (until 11:59 PM ET). Updated by the Launch Checklist (day before Kickoff). Used by the waitlist page.
   CHALLENGE_START_DATE: '2027-01-04',
   CHALLENGE_END_DATE: '2027-01-24',
-  KICKOFF_CALL_DATE: '2027-01-02',
+  KICKOFF_CALL_DATE: '2027-01-03',
   KICKOFF_CALL_TIME: '10:00 AM ET',
   CLOSING_CALL_DATE: '2027-01-25',
   CLOSING_CALL_TIME: '6:30 PM ET'
