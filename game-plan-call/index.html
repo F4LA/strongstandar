@@ -1281,6 +1281,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <button class="btn" type="submit">Continue</button>
       </div>
 
+      <div class="ss-fit ss-onfile" tabindex="-1" role="status" hidden><b>Thanks, we already have your information.</b><span>There's no need to apply again.</span></div>
+
       <div class="ss-step" data-step="2" hidden>
         <div class="ss-nav"><button type="button" class="ss-back">&larr; Back</button><span class="ss-count"></span></div>
         <fieldset data-q="age" class="ss-q"><legend>Age</legend>
@@ -1401,6 +1403,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     // GHL workflow "Inbound Webhook" trigger URLs. Empty = that step is mocked (nothing sent; payload shown on screen).
     WEBHOOK_STEP1: 'https://services.leadconnectorhq.com/hooks/cZF68TO3vzxTOnAdACdK/webhook-trigger/632d67e4-54f9-4813-b536-4b05812c9b3b',
     WEBHOOK_STEP2: 'https://services.leadconnectorhq.com/hooks/cZF68TO3vzxTOnAdACdK/webhook-trigger/453b5731-f37c-4197-be96-48f70aa22837',
+    // Read-only history check (missed calls, disqualified, tag "do not book"). Empty = off.
+    CHECK_URL: 'https://ss-appt-api.vercel.app/api/check',
     PIXEL_ID: '1888596535084582',
     MIN_SCORE: 4,
     URL_QUALIFIED: '/game-plan-call/calendar/',   // address shown during step 3 (and the fallback calendar page)
@@ -1632,6 +1636,39 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var code = hard ? 'HDQ' : (reasons.length ? 'DQ' : 'QF');
     return { score: score, answers: answers, qualified: reasons.length === 0, reasons: reasons, code: code };
   }
+
+  // Repeat no-shows: check the person's history BEFORE anything is sent (GHL, Slack, Meta, backup sheet).
+  // GHL's external-tracking script sends the form by itself 50 ms after a click on the button, so this listens on
+  // window in the capture phase: it runs before every other script. Once cleared, the click is replayed as normal.
+  // If the check is slow (5 s) or fails, the visitor continues as usual.
+  var cleared = {}, checking = false;
+  function guard(ev) {
+    if (!CONFIG.CHECK_URL || step1.hidden) return;
+    var b = step1.querySelector('button[type="submit"]');
+    if (ev.type === 'click' ? !(ev.target.closest && ev.target.closest('button') === b) : ev.target !== form) return;
+    var em = form.email.value.trim().toLowerCase(), ph = intlPhone(form.phone.value.trim());
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) em = '';
+    var key = em + '|' + ph;
+    if ((!em && !ph) || cleared[key]) return;
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    if (checking) return;
+    checking = true;
+    var label = b.textContent; b.textContent = 'One moment...'; b.setAttribute('aria-busy', 'true'); showErr(step1, '');
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); done(true); }, 5000), finished = false;
+    function done(allow) {
+      if (finished) return; finished = true; clearTimeout(timer); checking = false;
+      b.textContent = label; b.removeAttribute('aria-busy');
+      if (allow) { cleared[key] = true; b.click(); return; }
+      try { sessionStorage.removeItem('ss_contact'); localStorage.removeItem('ss_contact'); } catch (e) {}
+      step1.hidden = true; form.querySelector('.ss-steps').hidden = true;
+      var msg = form.querySelector('.ss-onfile'); msg.hidden = false; msg.focus();
+    }
+    fetch(CONFIG.CHECK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: em, phone: ph }), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json(); }).then(function (j) { done(j.allow !== false); }).catch(function () { done(true); });
+  }
+  window.addEventListener('click', guard, true);
+  window.addEventListener('submit', guard, true);
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
