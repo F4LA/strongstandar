@@ -125,6 +125,10 @@ select:focus{border-color:var(--steel-mid);}
 .custom-item-row.editing{gap:8px;padding:6px 8px;}
 .custom-item-row.editing .config-input{margin:0;}
 .custom-item-save{background:var(--green);border:none;color:#fff;cursor:pointer;font-size:13px;font-weight:700;padding:6px 10px;border-radius:6px;line-height:1;}
+.custom-item-calc{font-family:var(--font-mono);font-size:13px;color:var(--text-muted);white-space:nowrap;}
+.custom-add-calc{min-width:88px;color:var(--text);}
+.custom-add-save{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);cursor:pointer;}
+.custom-panel-add [hidden]{display:none;}
 .custom-empty{font-size:12px;color:var(--text-dim);padding:6px 2px;}
 .custom-panel-add{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
 
@@ -592,6 +596,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div id="ps-people"></div>
 
+      <div class="ps-acc" data-sec="presets" id="ps-presets-sec">
+        <button type="button" class="ps-acc-head" onclick="psToggleSection('presets')" aria-expanded="false">
+          <span class="ps-sec-title"><span></span> Saved Custom Items</span>
+          <span class="ps-acc-sum"><span id="ps-presets-count"></span><span class="ps-chev">▾</span></span>
+        </button>
+        <div class="ps-acc-body">
+        <div class="ps-meta" style="margin-top:0">These show in the Custom Items drop-down with their price per unit. Changes here save right away and don't touch items already added to a payroll.</div>
+        <div id="ps-preset-list"></div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <input type="text" class="setting-input" style="flex:1;font-family:var(--font-body)" id="ps-preset-name" maxlength="120" placeholder="New item name" onkeydown="if(event.key==='Enter')psAddPreset()"/>
+          <input type="text" class="setting-input" style="width:110px" id="ps-preset-price" placeholder="$0.00" onkeydown="if(event.key==='Enter')psAddPreset()"/>
+          <button class="btn-save" onclick="psAddPreset()">Add</button>
+        </div>
+        <div class="ps-msg" id="ps-preset-msg"></div>
+        </div>
+      </div>
+
       <div class="ps-acc" data-sec="admins" id="ps-admins-sec">
         <button type="button" class="ps-acc-head" onclick="psToggleSection('admins')" aria-expanded="false">
           <span class="ps-sec-title"><span></span> Payroll Admins</span>
@@ -673,11 +694,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </span>
         </div>
         <div class="custom-panel-list" id="cl-custom-list"></div>
-        <div class="custom-panel-add">
-          <input type="text" class="config-input" id="cl-custom-concept" placeholder="Concept (e.g. Purchase refund)" style="width:300px" onkeydown="if(event.key==='Enter')addCustomItem('cl')"/>
-          <input type="text" class="config-input" id="cl-custom-amount" placeholder="$0.00" style="width:110px" onkeydown="if(event.key==='Enter')addCustomItem('cl')"/>
-          <button class="hbtn" onclick="addCustomItem('cl')">+ Add Item</button>
-        </div>
+        <div class="custom-panel-add" id="cl-custom-add"></div>
       </div>
       <div id="closer-slip"></div>
     </div>
@@ -703,11 +720,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </span>
         </div>
         <div class="custom-panel-list" id="co-custom-list"></div>
-        <div class="custom-panel-add">
-          <input type="text" class="config-input" id="co-custom-concept" placeholder="Concept (e.g. Client referral bonus)" style="width:300px" onkeydown="if(event.key==='Enter')addCustomItem()"/>
-          <input type="text" class="config-input" id="co-custom-amount" placeholder="$0.00" style="width:110px" onkeydown="if(event.key==='Enter')addCustomItem()"/>
-          <button class="hbtn" onclick="addCustomItem()">+ Add Item</button>
-        </div>
+        <div class="custom-panel-add" id="co-custom-add"></div>
       </div>
       <div id="coach-slip"></div>
     </div>
@@ -727,11 +740,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </span>
         </div>
         <div class="custom-panel-list" id="st-custom-list"></div>
-        <div class="custom-panel-add">
-          <input type="text" class="config-input" id="st-custom-concept" placeholder="Concept (e.g. Purchase refund)" style="width:300px" onkeydown="if(event.key==='Enter')addCustomItem('st')"/>
-          <input type="text" class="config-input" id="st-custom-amount" placeholder="$0.00" style="width:110px" onkeydown="if(event.key==='Enter')addCustomItem('st')"/>
-          <button class="hbtn" onclick="addCustomItem('st')">+ Add Item</button>
-        </div>
+        <div class="custom-panel-add" id="st-custom-add"></div>
       </div>
       <div id="setter-slip"></div>
     </div>
@@ -751,11 +760,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </span>
         </div>
         <div class="custom-panel-list" id="ad-custom-list"></div>
-        <div class="custom-panel-add">
-          <input type="text" class="config-input" id="ad-custom-concept" placeholder="Concept (e.g. Purchase refund)" style="width:300px" onkeydown="if(event.key==='Enter')addCustomItem('ad')"/>
-          <input type="text" class="config-input" id="ad-custom-amount" placeholder="$0.00" style="width:110px" onkeydown="if(event.key==='Enter')addCustomItem('ad')"/>
-          <button class="hbtn" onclick="addCustomItem('ad')">+ Add Item</button>
-        </div>
+        <div class="custom-panel-add" id="ad-custom-add"></div>
       </div>
       <div id="admin-slip"></div>
     </div>
@@ -808,6 +813,8 @@ let adminSalaries  = {};
 let closerSalaries = {};
 let coachSort   = 'name';
 let customItems = {};
+// Items offered in the Custom Items drop-down: { name: price per unit }. Starting list until one is saved.
+let customPresets = { '21 DC Call':50, '21 DC Technique Feedback':200, 'GC Call':20 };
 
 // ── SERVER SETTINGS ───────────────────────────────────────────
 // Salaries, approvals, custom items, pay date and Slack data are saved in Neon
@@ -840,7 +847,7 @@ async function psLoad(){
   psEmail=r.email||''; psAdmins=r.admins||[];
   psMeta={}; for(const k in s) psMeta[k]={updated_at:s[k].updated_at,updated_by:s[k].updated_by};
   salaries=v('coach_salaries',{}); setterSalaries=v('setter_salaries',{}); adminSalaries=v('admin_salaries',{}); closerSalaries=v('closer_salaries',{});
-  approvedMap=v('approved',{}); customItems=v('custom_items',{});
+  approvedMap=v('approved',{}); customItems=v('custom_items',{}); customPresets=v('custom_presets',customPresets);
   psShared={ paydate:(s.paydate&&typeof s.paydate.value==='string')?s.paydate.value:'', slack_map:v('slack_map',{}), slack_templates:v('slack_templates',{}), slack_sent:v('slack_sent',{}),
     setter_per_show:v('setter_per_show',{ Lakisha:50, Joyce:50 }), people_added:v('people_added',{}), people_hidden:v('people_hidden',{}), team_roster:v('team_roster',{}) };
   psApplyPeople();
@@ -1197,6 +1204,7 @@ function buildSalaryGrid() {
   if(tH){ tH.classList.toggle('active',psSettingsView==='hidden'); tH.textContent=`Hidden (${hiddenCount})`; }
   const btn=document.getElementById('settings-save-btn'); if(btn) btn.style.display=psSettingsView==='active'?'':'none';
   const adm=document.getElementById('ps-admins-sec'); if(adm) adm.style.display=psSettingsView==='active'?'':'none';
+  const pre=document.getElementById('ps-presets-sec'); if(pre) pre.style.display=psSettingsView==='active'?'':'none';
   const amt=v=>v?fmtSal(v):'';
 
   if(psSettingsView==='hidden'){
@@ -1360,6 +1368,7 @@ function openSettings() {
   psSettingsView='active'; psDraft={}; psOpenSec=null;
   buildSalaryGrid();
   psRenderAdmins();
+  psRenderPresets();
   const msg=document.getElementById('settings-save-msg'); if(msg) msg.textContent='';
   document.getElementById('settings-overlay').classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -1623,12 +1632,19 @@ function customPerson(prefix){
   const sel={co:'co-coach-select',st:'st-setter-select',ad:'ad-member-select'}[prefix];
   return document.getElementById(sel)?.value;
 }
+// Saved items are { concept, amount, qty, rate }; amount is always the line total. Older ones only have concept and amount.
+function itemQty(it){ return it.qty>0?it.qty:1; }
+function itemRate(it){ return it.qty>0&&it.rate?it.rate:parseAmt(it.amount); }
+function itemLabel(it){ return itemQty(it)!==1?`${it.concept} (${itemQty(it)} x ${money(itemRate(it))})`:it.concept; }
+function parseQty(v){ const n=Number(String(v??'').trim()); return Number.isFinite(n)&&n>0?n:0; }
+function lineTotal(qty,rate){ return Math.round(qty*rate*100)/100; }
 function customRerender(prefix){ ({cl:renderCloser,co:renderCoach,st:renderSetter,ad:renderAdmin}[prefix]||renderCoach)(); }
-function customRows(items){ return items.map(it=>`<div class="sum-row"><span class="sum-label">${it.concept}</span><span class="sum-val gold">${money(it.amount)}</span></div>`).join(''); }
+function customRows(items){ return items.map(it=>`<div class="sum-row"><span class="sum-label">${psEsc(itemLabel(it))}</span><span class="sum-val gold">${money(it.amount)}</span></div>`).join(''); }
 
 function renderCustomPanel(prefix='co'){
   const list=document.getElementById(prefix+'-custom-list');
   if(!list) return;
+  fillPresets(prefix);
   const person=customPerson(prefix);
   const pd=document.getElementById(prefix+'-pay-date')?.value;
   if(!person||!pd){ list.innerHTML='<div class="custom-empty">Select a person and pay date first.</div>'; return; }
@@ -1638,12 +1654,15 @@ function renderCustomPanel(prefix='co'){
   list.innerHTML=items.map((it,i)=>i===editing?`
     <div class="custom-item-row editing">
       <input type="text" class="config-input" id="${prefix}-custom-edit-concept" style="flex:1;min-width:140px" value="${psEsc(it.concept)}" onkeydown="if(event.key==='Enter')saveCustomEdit('${prefix}');if(event.key==='Escape'){event.stopPropagation();cancelCustomEdit('${prefix}');}"/>
-      <input type="text" class="config-input" id="${prefix}-custom-edit-amount" style="width:110px" value="${psEsc(money(it.amount))}" onkeydown="if(event.key==='Enter')saveCustomEdit('${prefix}');if(event.key==='Escape'){event.stopPropagation();cancelCustomEdit('${prefix}');}"/>
+      <input type="number" min="1" step="1" class="config-input" id="${prefix}-custom-edit-qty" aria-label="Quantity" title="Quantity" style="width:72px" value="${itemQty(it)}" onkeydown="if(event.key==='Enter')saveCustomEdit('${prefix}');if(event.key==='Escape'){event.stopPropagation();cancelCustomEdit('${prefix}');}"/>
+      <span class="custom-item-calc">x</span>
+      <input type="text" class="config-input" id="${prefix}-custom-edit-amount" aria-label="Price per unit" title="Price per unit" style="width:110px" value="${psEsc(money(itemRate(it)))}" onkeydown="if(event.key==='Enter')saveCustomEdit('${prefix}');if(event.key==='Escape'){event.stopPropagation();cancelCustomEdit('${prefix}');}"/>
       <button class="custom-item-save" onclick="saveCustomEdit('${prefix}')" title="Save">✓</button>
       <button class="custom-item-remove" onclick="cancelCustomEdit('${prefix}')" title="Cancel">Cancel</button>
     </div>`:`
     <div class="custom-item-row">
       <span class="custom-item-concept">${psEsc(it.concept)}</span>
+      ${itemQty(it)!==1?`<span class="custom-item-calc">${itemQty(it)} x ${money(itemRate(it))}</span>`:''}
       <span class="custom-item-amount">${money(it.amount)}</span>
       <button class="custom-item-edit" onclick="editCustomItem(${i},'${prefix}')" title="Edit">✎ Edit</button>
       <button class="custom-item-remove" onclick="removeCustomItem(${i},'${prefix}')" title="Remove">✕</button>
@@ -1667,10 +1686,12 @@ function saveCustomEdit(prefix='co'){
   const item=customItems[key]&&customItems[key][i];
   if(!item){ customEditing=null; renderCustomPanel(prefix); return; }
   const concept=(document.getElementById(prefix+'-custom-edit-concept')?.value||'').trim();
-  const amount=parseAmt(document.getElementById(prefix+'-custom-edit-amount')?.value);
+  const qty=parseQty(document.getElementById(prefix+'-custom-edit-qty')?.value);
+  const rate=parseAmt(document.getElementById(prefix+'-custom-edit-amount')?.value);
   if(!concept){ alert('Enter a concept/description.'); return; }
-  if(!amount){ alert('Enter a valid amount.'); return; }
-  customItems[key][i]={...item,concept,amount};
+  if(!qty){ alert('Enter a valid quantity.'); return; }
+  if(!rate){ alert('Enter a valid amount.'); return; }
+  customItems[key][i]={...item,concept,amount:lineTotal(qty,rate),qty,rate};
   customEditing=null;
   saveCustomItems(key);
   customRerender(prefix);
@@ -1680,19 +1701,98 @@ function addCustomItem(prefix='co'){
   const person=customPerson(prefix);
   const pd=document.getElementById(prefix+'-pay-date')?.value;
   if(!person||!pd){ alert('Select a person and pay date first.'); return; }
-  const conceptInp=document.getElementById(prefix+'-custom-concept');
-  const amountInp=document.getElementById(prefix+'-custom-amount');
-  const concept=(conceptInp.value||'').trim();
-  const amount=parseAmt(amountInp.value);
+  const el=k=>document.getElementById(`${prefix}-custom-${k}`);
+  const pick=el('pick').value, isNew=pick===PRESET_NEW;
+  if(!pick){ alert('Choose an item from the list, or "+ New item".'); return; }
+  const concept=(isNew?el('concept').value:pick).trim();
+  const qty=parseQty(el('qty').value), rate=parseAmt(el('amount').value);
   if(!concept){ alert('Enter a concept/description.'); return; }
-  if(!amount){ alert('Enter a valid amount.'); return; }
+  if(!qty){ alert('Enter a valid quantity.'); return; }
+  if(!rate){ alert('Enter a valid amount.'); return; }
+  const savePreset=isNew&&el('save').checked;
+  if(savePreset&&rate<0){ alert('Items in the list need a positive price. Uncheck "Save to list" to add it only here.'); return; }
+  if(savePreset&&!setPreset(concept,rate)) return;
   const key=customKey(person,pd,prefix);
   if(!customItems[key]) customItems[key]=[];
-  customItems[key].push({concept,amount});
+  customItems[key].push({concept,amount:lineTotal(qty,rate),qty,rate});
   saveCustomItems(key);
-  conceptInp.value=''; amountInp.value='';
+  el('pick').value=''; customPick(prefix);
   customRerender(prefix);
 }
+
+// ---- Drop-down of saved items ----
+const PRESET_NEW='__new__';
+function buildCustomAdd(prefix){
+  const box=document.getElementById(prefix+'-custom-add'); if(!box) return;
+  const enter=`onkeydown="if(event.key==='Enter')addCustomItem('${prefix}')"`, calc=`oninput="customCalc('${prefix}')"`, id=k=>`id="${prefix}-custom-${k}"`;
+  box.innerHTML=`
+    <select ${id('pick')} aria-label="Custom item" style="min-width:260px" onchange="customPick('${prefix}')"></select>
+    <input type="text" class="config-input" ${id('concept')} aria-label="Concept" placeholder="Concept (e.g. Purchase refund)" maxlength="500" style="width:280px" ${enter} hidden/>
+    <input type="number" min="1" step="1" class="config-input" ${id('qty')} aria-label="Quantity" title="Quantity" style="width:72px" value="1" ${calc} ${enter}/>
+    <span class="custom-item-calc">x</span>
+    <input type="text" class="config-input" ${id('amount')} aria-label="Price per unit" title="Price per unit" placeholder="$0.00" style="width:110px" ${calc} ${enter}/>
+    <span class="custom-item-calc custom-add-calc" ${id('calc')}></span>
+    <label class="custom-add-save" ${id('save-wrap')} hidden><input type="checkbox" ${id('save')}> Save to list</label>
+    <button class="hbtn" onclick="addCustomItem('${prefix}')">+ Add Item</button>`;
+  fillPresets(prefix);
+}
+function fillPresets(prefix){
+  const sel=document.getElementById(prefix+'-custom-pick'); if(!sel) return;
+  const cur=sel.value;
+  sel.innerHTML='<option value="">Choose an item…</option>'
+    +Object.keys(customPresets).sort((a,b)=>a.localeCompare(b)).map(n=>`<option value="${psEsc(n)}">${psEsc(n)} (${money(customPresets[n])})</option>`).join('')
+    +`<option value="${PRESET_NEW}">+ New item…</option>`;
+  sel.value=cur; if(sel.selectedIndex<0) sel.value='';
+}
+// Fills the price of the chosen item (it can still be changed for this one payment).
+function customPick(prefix){
+  const el=k=>document.getElementById(`${prefix}-custom-${k}`), pick=el('pick').value, isNew=pick===PRESET_NEW;
+  el('concept').hidden=el('save-wrap').hidden=!isNew;
+  el('concept').value=''; el('save').checked=false; el('qty').value='1';
+  el('amount').value=pick&&!isNew?money(customPresets[pick]):'';
+  customCalc(prefix);
+  if(isNew) el('concept').focus(); else if(pick){ el('qty').focus(); el('qty').select(); }
+}
+function customCalc(prefix){
+  const el=k=>document.getElementById(`${prefix}-custom-${k}`), t=lineTotal(parseQty(el('qty').value),parseAmt(el('amount').value));
+  el('calc').textContent=t?'= '+money(t):'';
+}
+// Adds or updates one saved item (same name in other case = same item) and saves the list.
+function setPreset(name,price){
+  const same=Object.keys(customPresets).find(n=>n.toLowerCase()===name.toLowerCase());
+  if(same&&customPresets[same]!==price&&!confirm(`"${same}" is already in the list at ${money(customPresets[same])}. Change it to ${money(price)}?`)) return false;
+  if(!same&&(name.length>120||name===PRESET_NEW)){ alert('Use a shorter name (120 characters max) to save it to the list.'); return false; }
+  customPresets[same||name]=price;
+  savePresets(); return true;
+}
+function savePresets(){ psSet('custom_presets',{...customPresets},0); ['cl','co','st','ad'].forEach(fillPresets); psRenderPresets(); }
+function psRenderPresets(){
+  const box=document.getElementById('ps-preset-list'); if(!box) return;
+  const names=Object.keys(customPresets).sort((a,b)=>a.localeCompare(b));
+  document.getElementById('ps-presets-count').textContent=`${names.length} ${names.length===1?'item':'items'}`;
+  box.innerHTML=names.length?names.map(n=>`<div class="ps-admin-row"><span style="flex:1">${psEsc(n)}</span>
+    <input type="text" class="setting-input" style="width:110px;margin-right:10px" aria-label="Price of ${psEsc(n)}" data-name="${psEsc(n)}" value="${money(customPresets[n])}" onchange="psPresetPrice(this)"/>
+    <button type="button" class="ps-link" data-name="${psEsc(n)}" onclick="psRemovePreset(this)">Remove</button></div>`).join(''):'<div class="ps-note">No saved items yet.</div>';
+}
+function psPresetMsg(t,bad){ const m=document.getElementById('ps-preset-msg'); m.style.color=bad?'var(--red)':'var(--text-muted)'; m.textContent=t; }
+function psPresetPrice(inp){
+  const n=inp.dataset.name, price=parseAmt(inp.value);
+  if(!(price>0)){ inp.value=money(customPresets[n]); psPresetMsg('Enter a price above $0.',true); return; }
+  customPresets[n]=price; psPresetMsg(`${n} is now ${money(price)}.`); savePresets();
+}
+function psRemovePreset(btn){
+  const n=btn.dataset.name;
+  if(!confirm(`Remove "${n}" from the list? Payrolls that already use it don't change.`)) return;
+  delete customPresets[n]; psPresetMsg(`${n} removed.`); savePresets();
+}
+function psAddPreset(){
+  const a=document.getElementById('ps-preset-name'), b=document.getElementById('ps-preset-price');
+  const name=a.value.trim(), price=parseAmt(b.value);
+  if(!name||!(price>0)){ psPresetMsg('Enter a name and a price above $0.',true); return; }
+  if(!setPreset(name,price)) return;
+  a.value=b.value=''; psPresetMsg(`${name} added.`);
+}
+['cl','co','st','ad'].forEach(buildCustomAdd);
 
 function removeCustomItem(i,prefix='co'){
   const person=customPerson(prefix);
@@ -1830,7 +1930,7 @@ function renderCoach() {
         <div class="sum-row"><span class="sum-label">Active Client Pay</span><span class="sum-val green">${money(activeClientPay)}</span></div>
         <div class="sum-row"><span class="sum-label">Retention Commission</span><span class="sum-val purple">${money(retCommPay)}</span></div>
         <div class="sum-row"><span class="sum-label">Base Salary</span><span class="sum-val">${money(baseSalary)}</span></div>
-        ${customItemsArr.map(it=>`<div class="sum-row"><span class="sum-label">${it.concept}</span><span class="sum-val gold">${money(it.amount)}</span></div>`).join('')}
+        ${customItemsArr.map(it=>`<div class="sum-row"><span class="sum-label">${psEsc(itemLabel(it))}</span><span class="sum-val gold">${money(it.amount)}</span></div>`).join('')}
         <div class="sum-row total"><span class="sum-label" style="font-weight:600;color:var(--text)">Total Payment</span><span class="sum-val big">${money(totalPayment)}</span></div>
       </div>
       <div class="slip-right">
@@ -2374,7 +2474,7 @@ function pctChangeAlert(label,cur,prev){
 // On Approve, the slip's numbers are saved as one row in the "Ledger" tab via the Coach Portal.
 let lastSlip={};
 function ledgerPeriodOf(start){ return `${start.getFullYear()}-${String(start.getMonth()+1).padStart(2,'0')}`; }
-function ledgerItems(items){ return (items||[]).map(it=>`${it.concept}: ${money(parseAmt(it.amount))}`); }
+function ledgerItems(items){ return (items||[]).map(it=>`${itemLabel(it)}: ${money(parseAmt(it.amount))}`); }
 async function saveToLedger(type){
   const slip=lastSlip[type];
   if(!slip) throw new Error('Slip data not ready. Regenerate the slip and try again.');
