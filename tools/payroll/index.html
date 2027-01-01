@@ -125,6 +125,15 @@ select:focus{border-color:var(--steel-mid);}
 .custom-item-row.editing{gap:8px;padding:6px 8px;}
 .custom-item-row.editing .config-input{margin:0;}
 .custom-item-save{background:var(--green);border:none;color:#fff;cursor:pointer;font-size:13px;font-weight:700;padding:6px 10px;border-radius:6px;line-height:1;}
+/* Where this person's slip is: send, waiting for reply, approved */
+.flow-status{flex-basis:100%;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:8px 12px;border-radius:10px;font-size:13px;background:var(--navy);border:1px solid var(--border);color:var(--text);}
+.flow-status.wait{background:rgba(224,150,20,.12);border-color:rgba(224,150,20,.5);}
+.flow-status.done{background:rgba(46,204,113,.12);border-color:rgba(46,204,113,.5);}
+.flow-now{font-weight:600;}
+.flow-detail{color:var(--text-muted);}
+.flow-steps{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin-left:auto;font-size:12px;color:var(--text-muted);}
+.flow-steps .on{color:var(--text);font-weight:600;}
+.flow-steps .ok{color:var(--green);font-weight:600;}
 .custom-item-calc{font-family:var(--font-mono);font-size:13px;color:var(--text-muted);white-space:nowrap;}
 .custom-add-calc{min-width:88px;color:var(--text);}
 .custom-add-save{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted);cursor:pointer;}
@@ -1458,7 +1467,7 @@ function renderCloser() {
   lastSlip.closer={period:ledgerPeriodOf(start),payDate:pd,person:closer,role:'Closer',base:baseSalary,commission:tierComm,retention:0,
     extras:dcSetComm+clCustomTotal,extrasDetail:[...(dcSetComm?[`21 DC Set Commission (${dcCalls.length} x $100): ${money(dcSetComm)}`]:[]),...ledgerItems(clCustom)].join('; '),total:totalPayment};
   const notes=document.getElementById('cl-notes')?.value||'';
-  const approveKey=closer==='Deniz'?`closer|${pd}`:`closer|${closer}|${pd}`;
+  const approveKey=approveKeyOf('closer',closer,pd);
   const approved=!!approvedMap[approveKey];
   const periodLabel=start.toLocaleDateString('en-US',{month:'long',year:'numeric'});
 
@@ -1613,7 +1622,7 @@ function renderCloser() {
       <div class="status-wrap"><div class="status-dot ${approved?'approved':''}"></div><span class="status-text">${approved?'✓ Approved · Ready to send payment':'Pending approval'}</span></div>
       <div class="footer-btns">
         <button class="btn-pdf" onclick="generatePDF(this)" >Generate PDF</button>
-        <button class="btn-pdf" id="slack-btn-closer" onclick="openSlackSend('closer')">Send via Slack</button>
+        <button class="btn-pdf" id="slack-btn-closer" onclick="openSlackSend('closer')">${slackSentAt('closer',closer)?'✓ Sent via Slack':'Send via Slack'}</button>
         <button class="btn-approve ${approved?'approved':''}" onclick="doApprove('${approveKey}','closer')" id="cl-approve-btn">${approved?'✓ Approved':'✓ Approve & Send'}</button>
       </div>
     </div>
@@ -1645,6 +1654,7 @@ function renderCustomPanel(prefix='co'){
   const list=document.getElementById(prefix+'-custom-list');
   if(!list) return;
   fillPresets(prefix);
+  renderFlowStatus();
   const person=customPerson(prefix);
   const pd=document.getElementById(prefix+'-pay-date')?.value;
   if(!person||!pd){ list.innerHTML='<div class="custom-empty">Select a person and pay date first.</div>'; return; }
@@ -1861,7 +1871,7 @@ function renderCoach() {
   lastSlip.coach={period:ledgerPeriodOf(start),payDate:pd,person:coach,role:'Coach',base:baseSalary,commission:activeClientPay,retention:retCommPay,
     extras:customTotal,extrasDetail:ledgerItems(customItemsArr).join('; '),total:totalPayment};
   const notes=document.getElementById('co-notes')?.value||'';
-  const approveKey=`coach|${coach}|${pd}`;
+  const approveKey=approveKeyOf('coach',coach,pd);
   const approved=!!approvedMap[approveKey];
   const periodLabel=start.toLocaleDateString('en-US',{month:'long',year:'numeric'});
 
@@ -1962,7 +1972,7 @@ function renderCoach() {
       <div class="status-wrap"><div class="status-dot ${approved?'approved':''}"></div><span class="status-text">${approved?'✓ Approved · Ready to send payment':'Pending approval'}</span></div>
       <div class="footer-btns">
         <button class="btn-pdf" onclick="generatePDF(this)" >Generate PDF</button>
-        <button class="btn-pdf" id="slack-btn-coach" onclick="openSlackSend('coach')">Send via Slack</button>
+        <button class="btn-pdf" id="slack-btn-coach" onclick="openSlackSend('coach')">${slackSentAt('coach',coach)?'✓ Sent via Slack':'Send via Slack'}</button>
         <button class="btn-approve ${approved?'approved':''}" onclick="doApprove('${approveKey}','coach')" id="co-approve-btn">${approved?'✓ Approved':'✓ Approve & Send'}</button>
       </div>
     </div>
@@ -1998,7 +2008,7 @@ function renderSetter() {
     }).join('');
 
   const notes=document.getElementById('st-notes')?.value||'';
-  const approveKey=`setter|${setter}|${pd}`;
+  const approveKey=approveKeyOf('setter',setter,pd);
   const approved=!!approvedMap[approveKey];
   const periodLabel=start.toLocaleDateString('en-US',{month:'long',year:'numeric'});
 
@@ -2113,7 +2123,7 @@ function renderSetter() {
       <div class="status-wrap"><div class="status-dot ${approved?'approved':''}"></div><span class="status-text">${approved?'✓ Approved · Ready to send payment':'Pending approval'}</span></div>
       <div class="footer-btns">
         <button class="btn-pdf" onclick="generatePDF(this)" >Generate PDF</button>
-        <button class="btn-pdf" id="slack-btn-setter" onclick="openSlackSend('setter')">Send via Slack</button>
+        <button class="btn-pdf" id="slack-btn-setter" onclick="openSlackSend('setter')">${slackSentAt('setter',setter)?'✓ Sent via Slack':'Send via Slack'}</button>
         <button class="btn-approve ${approved?'approved':''}" onclick="doApprove('${approveKey}','setter')" id="st-approve-btn">${approved?'✓ Approved':'✓ Approve & Send'}</button>
       </div>
     </div>
@@ -2136,7 +2146,7 @@ function renderAdmin() {
   const adTotal=base+adCustom.reduce((s,it)=>s+parseAmt(it.amount),0);
   lastSlip.admin={period:ledgerPeriodOf(start),payDate:pd,person:member,role:'Admin',base,commission:0,retention:0,
     extras:adTotal-base,extrasDetail:ledgerItems(adCustom).join('; '),total:adTotal};
-  const approveKey=`admin|${member}|${pd}`;
+  const approveKey=approveKeyOf('admin',member,pd);
   const approved=!!approvedMap[approveKey];
 
   const adAlerts=[];
@@ -2172,7 +2182,7 @@ function renderAdmin() {
       <div class="status-wrap"><div class="status-dot ${approved?'approved':''}"></div><span class="status-text">${approved?'✓ Approved · Ready to send payment':'Pending approval'}</span></div>
       <div class="footer-btns">
         <button class="btn-pdf" onclick="generatePDF(this)" >Generate PDF</button>
-        <button class="btn-pdf" id="slack-btn-admin" onclick="openSlackSend('admin')">Send via Slack</button>
+        <button class="btn-pdf" id="slack-btn-admin" onclick="openSlackSend('admin')">${slackSentAt('admin',member)?'✓ Sent via Slack':'Send via Slack'}</button>
         <button class="btn-approve ${approved?'approved':''}" onclick="doApprove('${approveKey}','admin')" id="ad-approve-btn">${approved?'✓ Approved':'✓ Approve & Send'}</button>
       </div>
     </div>
@@ -2357,6 +2367,26 @@ function slackGuess(person){
   return slackMembers.find(m=>slackNorm(m.realName)===p||slackNorm(m.displayName)===p)
       || slackMembers.find(m=>alias.some(a=>slackNorm(m.realName).split(/\s+/)[0]===a||slackNorm(m.displayName).split(/\s+/)[0]===a));
 }
+function slackSentAt(type,person){ return slackStore('slack_sent')[slackSentKey(type,person)]; }
+function approveKeyOf(type,person,pd){ return type==='closer'&&person==='Deniz'?`closer|${pd}`:`${type}|${person}|${pd}`; }
+
+// ---- Status strip in the top bar: which step this person's slip is on for the selected pay date ----
+function renderFlowStatus(){
+  const bar=document.getElementById('controls-bar'); if(!bar) return;
+  const type={closer:'closer',coaches:'coach',setter:'setter',admin:'admin'}[currentTab], person=slackPerson(type), pd=getSharedPayDate();
+  let el=document.getElementById('flow-status');
+  if(!person||!pd){ el?.remove(); return; }
+  if(!el){ el=document.createElement('div'); el.id='flow-status'; el.setAttribute('role','status'); bar.appendChild(el); }
+  const sent=slackSentAt(type,person), approved=!!approvedMap[approveKeyOf(type,person,pd)];
+  const when=sent?`Sent via Slack ${psWhen(sent)}`:'';
+  const [cls,now,detail]=approved?['done','✓ Approved',when||'Slip was not sent via Slack']
+    :sent?['wait','Waiting for reply',`${when}. Approve it when ${person} confirms.`]
+    :['','Slip not sent yet','Review it and send it via Slack.'];
+  const step=(n,label,ok,on)=>`<span class="${ok?'ok':on?'on':''}">${ok?'✓':n+'.'} ${label}</span>`;
+  el.className='flow-status '+cls;
+  el.innerHTML=`<span class="flow-now">${psEsc(person)}: ${now}</span><span class="flow-detail">${psEsc(detail)}</span>
+    <span class="flow-steps">${step(1,'Send slip',!!sent,!sent&&!approved)}${step(2,'Reply',approved&&!!sent,!!sent&&!approved)}${step(3,'Approved',approved,false)}</span>`;
+}
 function slackSentKey(type,person){ return `${type}|${person}|${getSharedPayDate()}`; }
 function slackEsc(v){ return String(v||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function closeSlackSend(){ document.getElementById('slack-overlay')?.remove(); }
@@ -2447,6 +2477,7 @@ async function doSlackSend(type){
     slackSet('slack_sent',slackSentKey(type,person),Date.now());
     status.innerHTML='<span style="color:var(--green)">✓ Sent!</span>';
     const b=document.getElementById('slack-btn-'+type); if(b) b.textContent='✓ Sent via Slack';
+    renderFlowStatus();
     setTimeout(closeSlackSend,1200);
   }catch(e){
     status.innerHTML=`<span style="color:var(--red)">${slackEsc(e.message)}</span>`;
@@ -2512,6 +2543,7 @@ async function doApprove(key, type) {
   if(btn){btn.textContent='✓ Approved';btn.classList.add('approved');btn.disabled=false;}
   if(dot) dot.classList.add('approved');
   if(txt) txt.textContent='✓ Approved · Saved to Payroll Ledger';
+  renderFlowStatus();
 }
 
 // ── INIT ──────────────────────────────────────────────────────
