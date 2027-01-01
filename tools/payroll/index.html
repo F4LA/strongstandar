@@ -129,6 +129,13 @@ select:focus{border-color:var(--steel-mid);}
 .flow-status{flex-basis:100%;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:8px 12px;border-radius:10px;font-size:13px;background:var(--navy);border:1px solid var(--border);color:var(--text);}
 .flow-status.wait{background:rgba(224,150,20,.12);border-color:rgba(224,150,20,.5);}
 .flow-status.done{background:rgba(46,204,113,.12);border-color:rgba(46,204,113,.5);}
+/* Everyone in this tab with their status; click to open that person's slip */
+.flow-team{flex-basis:100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.flow-chip{height:30px;padding:0 11px;border-radius:8px;border:1px solid var(--border-bright);background:var(--navy);color:var(--text-muted);font-family:var(--font-body);font-size:13px;font-weight:500;cursor:pointer;}
+.flow-chip.wait{background:rgba(224,150,20,.14);border-color:rgba(224,150,20,.55);color:var(--text);}
+.flow-chip.done{background:rgba(46,204,113,.14);border-color:rgba(46,204,113,.55);color:var(--green);}
+.flow-chip[aria-pressed="true"]{outline:2px solid var(--steel-mid);outline-offset:1px;font-weight:600;}
+.flow-count{margin-left:auto;font-size:12px;color:var(--text-muted);}
 .flow-now{font-weight:600;}
 .flow-detail{color:var(--text-muted);}
 .flow-steps{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin-left:auto;font-size:12px;color:var(--text-muted);}
@@ -2370,12 +2377,32 @@ function slackGuess(person){
 function slackSentAt(type,person){ return slackStore('slack_sent')[slackSentKey(type,person)]; }
 function approveKeyOf(type,person,pd){ return type==='closer'&&person==='Deniz'?`closer|${pd}`:`${type}|${person}|${pd}`; }
 
+function flowState(type,person,pd){ return approvedMap[approveKeyOf(type,person,pd)]?'done':slackSentAt(type,person)?'wait':''; }
+// ---- Team summary in the top bar: one chip per person in this tab ----
+function renderFlowTeam(bar,type,person,pd){
+  const people={closer:CLOSERS,coach:COACHES,setter:SETTERS,admin:ADMIN_TEAM}[type];
+  let el=document.getElementById('flow-team');
+  if(!el){ el=document.createElement('div'); el.id='flow-team'; el.className='flow-team'; bar.appendChild(el); }
+  const focused=el.contains(document.activeElement)?document.activeElement.dataset.name:null;
+  const n={done:0,wait:0,'':0}, word={done:'Approved',wait:'Waiting for feedback','':'Slip not sent yet'}, icon={done:'✓ ',wait:'… ','':''};
+  el.innerHTML=people.map(p=>{ const st=flowState(type,p,pd); n[st]++;
+    return `<button type="button" class="flow-chip ${st}" data-name="${psEsc(p)}" title="${psEsc(p)}: ${word[st]}" aria-label="${psEsc(p)}: ${word[st]}" aria-pressed="${p===person}" onclick="flowPick(this.dataset.name)">${icon[st]}${psEsc(p)}</button>`; }).join('')
+    +`<span class="flow-count">${n.done} approved, ${n.wait} waiting, ${n['']} to send</span>`;
+  if(focused) [...el.children].find(b=>b.dataset.name===focused)?.focus({preventScroll:true});
+}
+function flowPick(name){
+  const sel=document.getElementById({closer:'cl-closer-select',coaches:'co-coach-select',setter:'st-setter-select',admin:'ad-member-select'}[currentTab]);
+  if(!sel||sel.value===name) return;
+  sel.value=name; sel.dispatchEvent(new Event('change'));
+}
+
 // ---- Status strip in the top bar: which step this person's slip is on for the selected pay date ----
 function renderFlowStatus(){
   const bar=document.getElementById('controls-bar'); if(!bar) return;
   const type={closer:'closer',coaches:'coach',setter:'setter',admin:'admin'}[currentTab], person=slackPerson(type), pd=getSharedPayDate();
   let el=document.getElementById('flow-status');
-  if(!person||!pd){ el?.remove(); return; }
+  if(!person||!pd){ el?.remove(); document.getElementById('flow-team')?.remove(); return; }
+  renderFlowTeam(bar,type,person,pd);
   if(!el){ el=document.createElement('div'); el.id='flow-status'; el.setAttribute('role','status'); bar.appendChild(el); }
   const sent=slackSentAt(type,person), approved=!!approvedMap[approveKeyOf(type,person,pd)];
   const when=sent?`Sent via Slack ${psWhen(sent)}`:'';
