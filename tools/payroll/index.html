@@ -2379,8 +2379,8 @@ function renderFlowStatus(){
   if(!el){ el=document.createElement('div'); el.id='flow-status'; el.setAttribute('role','status'); bar.appendChild(el); }
   const sent=slackSentAt(type,person), approved=!!approvedMap[approveKeyOf(type,person,pd)];
   const when=sent?`Sent via Slack ${psWhen(sent)}`:'';
-  const [cls,now,detail]=approved?['done','✓ Approved',when||'Slip was not sent via Slack']
-    :sent?['wait','Waiting for reply',`${when}. Approve it when ${person} confirms.`]
+  const [cls,now,detail]=approved?['done','✓ Approved','Nothing left to do here.'+(when?' '+when+'.':'')]
+    :sent?['wait','Slip sent, waiting for feedback',`${when}. Approve it when ${person} confirms.`]
     :['','Slip not sent yet','Review it and send it via Slack.'];
   const step=(n,label,ok,on)=>`<span class="${ok?'ok':on?'on':''}">${ok?'✓':n+'.'} ${label}</span>`;
   el.className='flow-status '+cls;
