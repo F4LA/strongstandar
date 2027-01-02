@@ -2197,115 +2197,23 @@ function renderAdmin() {
 }
 
 // ── GENERATE PDF ─────────────────────────────────────────────
-async function generatePDF(btn) {
-  const slip = document.querySelector('.tab-pane.active .slip');
-  if (!slip) return;
-
-  // Button feedback
-  const orig = btn.innerHTML;
-  btn.innerHTML = 'Generating…';
-  btn.disabled = true;
-
-  // Temporarily hide footer so it doesn't appear in PDF
-  const footer = slip.querySelector('.slip-footer');
-  if (footer) footer.style.display = 'none';
-
-  try {
-    await document.fonts.ready;
-
-    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-    const bgColor = isDark ? '#0f1729' : '#ffffff';
-
-    // Temporarily expand slip so html2canvas captures full height
-    const prevOverflow = slip.style.overflow;
-    slip.style.overflow = 'visible';
-
-    const canvas = await html2canvas(slip, {
-      scale: 2,
-      useCORS: true,
-      allowTaint: true,
-      backgroundColor: bgColor,
-      logging: false,
-      scrollX: 0,
-      scrollY: 0,
-      width:  slip.scrollWidth,
-      height: slip.scrollHeight,
-    });
-
-    slip.style.overflow = prevOverflow;
-
-    const { jsPDF } = window.jspdf;
-    const imgData = canvas.toDataURL('image/png');
-
-    // A4: 210 x 297 mm, margins 12mm
-    const margin  = 12;
-    const pageW   = 210, pageH = 297;
-    const usableW = pageW - margin * 2;
-    const imgW    = canvas.width, imgH = canvas.height;
-    const ratio   = imgH / imgW;
-    const printH  = usableW * ratio;
-
-    const pdf = new jsPDF({ unit:'mm', format:'a4', orientation:'portrait' });
-
-    if (printH <= pageH - margin * 2) {
-      // Fits on one page
-      pdf.addImage(imgData, 'PNG', margin, margin, usableW, printH);
-    } else {
-      // Multi-page: slice canvas into page-height chunks
-      const pageImgH = Math.floor(imgH * ((pageH - margin * 2) / printH)); // pixels per page
-      let yPos = 0, pageNum = 0;
-      while (yPos < imgH) {
-        const sliceH  = Math.min(pageImgH, imgH - yPos);
-        const sliceC  = document.createElement('canvas');
-        sliceC.width  = imgW;
-        sliceC.height = sliceH;
-        sliceC.getContext('2d').drawImage(canvas, 0, -yPos);
-        const sliceImg = sliceC.toDataURL('image/png');
-        if (pageNum > 0) pdf.addPage();
-        pdf.addImage(sliceImg, 'PNG', margin, margin, usableW, usableW * (sliceH / imgW));
-        yPos += pageImgH;
-        pageNum++;
-      }
-    }
-
-    // Build filename: "Coach Payroll Brent - June 2026" or "Closer Payroll Deniz - June 2026"
-    const nameEl    = slip.querySelector('.slip-name');
-    const personName = (nameEl?.textContent || '').trim();
-    const periodEl  = slip.querySelector('.slip-period');
-    const period    = (periodEl?.textContent || '').trim();
-    const typeMap   = { coaches:'Coach Payroll', setter:'Setter Payroll', admin:'Admin Payroll' };
-    const type      = typeMap[currentTab] || 'Closer Payroll';
-    pdf.save(`${type} ${personName} - ${period}.pdf`);
-
-  } catch(e) {
-    console.error(e);
-    alert('PDF generation failed: ' + e.message);
-  } finally {
-    if (footer) footer.style.display = '';
-    slip.style.overflow = '';
-    btn.innerHTML = orig;
-    btn.disabled  = false;
-  }
+// Downloads the same PDF that goes out via Slack, already named (no print window).
+function slipFilename(type,person,period){
+  return `${({closer:'Closer Payroll',coach:'Coach Payroll',setter:'Setter Payroll',admin:'Admin Payroll'})[type]} ${person} - ${period}.pdf`;
 }
-
-// ── GENERATE PDF (print with custom filename) ─────────────────
+async function downloadSlip(){
+  const slip=document.querySelector('.tab-pane.active .slip');
+  if(!slip) throw new Error('Generate the slip first.');
+  const type={closer:'closer',coaches:'coach',setter:'setter',admin:'admin'}[currentTab];
+  const name=slipFilename(type,slackPerson(type),(slip.querySelector('.slip-period')?.textContent||'').trim());
+  (await buildSlipPdf(slip)).save(name);
+}
 async function generatePDF(btn) {
-  const slip = document.querySelector('.tab-pane.active .slip');
-  if (!slip) return;
-
-  const nameEl   = slip.querySelector('.slip-name');
-  const personName = (nameEl?.textContent || '').trim();
-  const periodEl = slip.querySelector('.slip-period');
-  const period   = (periodEl?.textContent || '').trim();
-  const typeMap  = { coaches:'Coach Payroll', setter:'Setter Payroll', admin:'Admin Payroll' };
-  const type     = typeMap[currentTab] || 'Closer Payroll';
-  const filename = `${type} ${personName} - ${period}`;
-
-  const origTitle    = document.title;
-  document.title     = filename;
-  window.print();
-  // Restore after a short delay (print dialog is async)
-  setTimeout(() => { document.title = origTitle; }, 1000);
+  const orig=btn.innerHTML;
+  btn.disabled=true; btn.innerHTML='Generating…';
+  try{ await downloadSlip(); }
+  catch(e){ console.error(e); alert('Could not create the PDF.\n\n'+e.message); }
+  finally{ btn.disabled=false; btn.innerHTML=orig; }
 }
 
 // ── GENERATE ALL COACH PDFs ───────────────────────────────────
@@ -2316,37 +2224,21 @@ async function generateAllPDFs() {
 
   const select    = document.getElementById('co-coach-select');
   const origCoach = select.value;
-  const origTitle = document.title;
   const origText  = btn.innerHTML;
+  const list      = [...COACHES], failed = [];
   btn.disabled    = true;
-
-  for (let i = 0; i < COACHES.length; i++) {
-    const coach = COACHES[i];
-    btn.innerHTML = `${i+1}/${COACHES.length} · ${coach}…`;
-
-    // Switch coach and render
-    select.value = coach;
+  for (let i = 0; i < list.length; i++) {
+    btn.innerHTML = `${i+1}/${list.length} · ${psEsc(list[i])}…`;
+    select.value = list[i];
     renderCoach();
-    await new Promise(r => setTimeout(r, 500));
-
-    // Set filename via title and print
-    const slip     = document.querySelector('.tab-pane.active .slip');
-    const periodEl = slip?.querySelector('.slip-period');
-    const period   = (periodEl?.textContent || '').trim();
-    document.title = `Coach Payroll ${coach} - ${period}`;
-    window.print();
-
-    // Wait for user to interact with print dialog before next one
-    await new Promise(r => setTimeout(r, 1500));
+    try { await downloadSlip(); } catch(e) { console.error(e); failed.push(list[i]); }
+    await new Promise(r => setTimeout(r, 400)); // give the browser time to start each download
   }
-
-  // Restore
-  document.title  = origTitle;
   select.value    = origCoach;
   renderCoach();
-  btn.innerHTML   = '✓ All Done!';
-  btn.style.background = 'linear-gradient(135deg,#1a9e55,#2ECC71)';
-  setTimeout(() => { btn.innerHTML=origText; btn.style.background=''; btn.disabled=false; }, 2500);
+  if (failed.length) alert('Could not create the PDF for: '+failed.join(', '));
+  btn.innerHTML   = failed.length ? origText : '✓ All Done!';
+  setTimeout(() => { btn.innerHTML=origText; btn.disabled=false; }, 2500);
 }
 
 // ── APPROVE ───────────────────────────────────────────────────
@@ -2454,7 +2346,8 @@ async function openSlackSend(type){
   }catch(e){ sel.innerHTML='<option value="">Couldn\'t load members</option>'; status.innerHTML=`<span style="color:var(--red)">${slackEsc(e.message)}</span>`; }
 }
 
-async function buildSlipPdfBase64(slip){
+async function buildSlipPdfBase64(slip){ return (await buildSlipPdf(slip)).output('datauristring').split(',')[1]; }
+async function buildSlipPdf(slip){
   if(!window.html2canvas||!window.jspdf) throw new Error('PDF library failed to load. Reload the page.');
   const html=document.documentElement, prevTheme=html.getAttribute('data-theme');
   const footer=slip.querySelector('.slip-footer'), prevFooter=footer?.style.display, prevOverflow=slip.style.overflow;
@@ -2473,7 +2366,7 @@ async function buildSlipPdfBase64(slip){
       if(page>0) pdf.addPage();
       pdf.addImage(c.toDataURL('image/jpeg',0.85),'JPEG',margin,margin,usableW,usableW*(h/canvas.width));
     }
-    return pdf.output('datauristring').split(',')[1];
+    return pdf;
   } finally {
     if(prevTheme===null) html.removeAttribute('data-theme'); else html.setAttribute('data-theme',prevTheme);
     if(footer) footer.style.display=prevFooter||''; slip.style.overflow=prevOverflow;
@@ -2491,10 +2384,9 @@ async function doSlackSend(type){
   try{
     const slip=document.querySelector('.tab-pane.active .slip');
     const period=(slip.querySelector('.slip-period')?.textContent||'').trim();
-    const typeName={closer:'Closer Payroll',coach:'Coach Payroll',setter:'Setter Payroll',admin:'Admin Payroll'}[type];
     const pdfBase64=await buildSlipPdfBase64(slip);
     status.textContent='Sending to Slack…';
-    await ssAuth.api('/api/payroll-slack',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId,message,filename:`${typeName} ${person} - ${period}.pdf`,pdfBase64})});
+    await ssAuth.api('/api/payroll-slack',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId,message,filename:slipFilename(type,person,period),pdfBase64})});
     slackSet('slack_map',person,userId);
     if(document.getElementById('slack-save-tpl')?.checked){
       const first=person.split(/\s+/)[0];
